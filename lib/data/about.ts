@@ -148,7 +148,7 @@ export const HOME_ABOUT_CONTENT = {
   title: "Focused studio model.",
   highlightedText: "Clear project decisions.",
   description:
-    "Projects bring strategy, interface design and production engineering into one scoped delivery process, from discovery through the agreed handover.",
+    "Projects bring strategy, interface design and production engineering into one scoped delivery process. Based in Kanakkampalayam near Udumalpet, we work with businesses across Tiruppur, Coimbatore, Tamil Nadu and India.",
   cta: "Discover our approach",
   panelEyebrow: "Operating standard",
   panelTitle: "Enterprise discipline. Studio agility.",

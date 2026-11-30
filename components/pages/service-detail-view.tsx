@@ -31,7 +31,7 @@ export function ServiceDetailView({
             </span>
           </>
         }
-        description={service.shortTagline}
+        description={seo.description}
       />
       <Explorer service={service} />
       <ServiceFaq faqs={service.faqs} relatedServices={relatedServices} />

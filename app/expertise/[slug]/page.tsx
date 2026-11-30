@@ -11,7 +11,12 @@ import {
   SERVICES_LIST,
 } from "@/lib/data/services";
 import { createPageMetadata } from "@/lib/metadata";
-import { getBreadcrumbSchema, getFaqPageSchema, getServiceSchema } from "@/lib/schema";
+import {
+  getBreadcrumbSchema,
+  getBusinessEntitySchema,
+  getFaqPageSchema,
+  getServiceSchema,
+} from "@/lib/schema";
 
 type ExpertisePageProps = {
   params: Promise<{ slug: string }>;
@@ -57,6 +62,7 @@ export default async function ExpertiseDetailPage({ params }: ExpertisePageProps
             { name: COMMON.pages.expertise, path: "/expertise" },
             { name: service.name, path },
           ]),
+          getBusinessEntitySchema(),
           getServiceSchema(service),
           getFaqPageSchema(service.faqs),
         ]}

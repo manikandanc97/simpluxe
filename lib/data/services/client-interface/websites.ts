@@ -109,9 +109,9 @@ export const WEBSITES_SERVICE: ServiceData = {
         "Where content editing is required, we can configure a headless CMS or structured content blocks based on the agreed scope.",
     },
     {
-      question: "Will the website be fast and rank well on Google?",
+      question: "Can you guarantee website speed or Google rankings?",
       answer:
-        "We use performance-focused rendering, caching and asset optimization. Search visibility and Core Web Vitals results depend on content, hosting, third-party scripts and real-user conditions.",
+        "No agency can guarantee rankings or every real-user performance result. We use performance-focused rendering, caching and asset optimization, while search visibility also depends on content, competition, hosting and third-party scripts.",
     },
     {
       question: "Do you help with domain setup and SSL certificates?",

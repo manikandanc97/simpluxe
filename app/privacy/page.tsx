@@ -47,6 +47,7 @@ export default function PrivacyPolicyPage() {
           <section className="flex flex-col gap-3">
             <h2 className="text-xl font-bold text-foreground">{PRIVACY_PAGE_COPY.analyticsHeading}</h2>
             <p>{PRIVACY_PAGE_COPY.analyticsDescription}</p>
+            <p>{PRIVACY_PAGE_COPY.vercelAnalyticsDescription}</p>
             <p>{PRIVACY_PAGE_COPY.analyticsControls}</p>
           </section>
 

@@ -13,13 +13,19 @@ export interface BreadcrumbEntry {
   path: string;
 }
 
-export function getOrganizationSchema() {
+const BUSINESS_ENTITY_ID = `${SITE.url}/#organization`;
+
+export function getBusinessEntityReference() {
+  return { "@id": BUSINESS_ENTITY_ID };
+}
+
+export function getBusinessEntitySchema() {
   const sameAs = Object.values(BUSINESS_ENTITY.socialProfiles).filter(Boolean);
 
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE.url}/#organization`,
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": BUSINESS_ENTITY_ID,
     name: BUSINESS_ENTITY.name,
     alternateName: BUSINESS_ENTITY.alternateName,
     url: BUSINESS_ENTITY.url,
@@ -46,6 +52,11 @@ export function getOrganizationSchema() {
       longitude: BUSINESS_ENTITY.geo.longitude,
     },
     hasMap: BUSINESS_ENTITY.mapUrl,
+    areaServed: BUSINESS_ENTITY.serviceAreas.map((area) => ({
+      "@type": area.type,
+      name: area.name,
+      ...("identifier" in area ? { identifier: area.identifier } : {}),
+    })),
     ...(sameAs.length > 0 ? { sameAs } : {}),
     contactPoint: [
       {
@@ -70,7 +81,7 @@ export function getWebSiteSchema() {
     url: SITE.url,
     description: BUSINESS_ENTITY.description,
     publisher: {
-      "@id": `${SITE.url}/#organization`,
+      "@id": BUSINESS_ENTITY_ID,
     },
     inLanguage: "en-US",
   };
@@ -112,18 +123,20 @@ export function getServiceSchema(service: ServiceData) {
       "@id": `${SITE.url}/#website`,
     },
     provider: {
-      "@id": `${SITE.url}/#organization`,
+      "@id": BUSINESS_ENTITY_ID,
     },
     serviceType: seo?.heading ?? service.name,
-    areaServed: {
-      "@type": "Country",
-      identifier: BUSINESS_ENTITY.serviceArea.countryCode,
-      name: BUSINESS_ENTITY.serviceArea.name,
-    },
+    areaServed: BUSINESS_ENTITY.serviceAreas.map((area) => ({
+      "@type": area.type,
+      name: area.name,
+      ...("identifier" in area ? { identifier: area.identifier } : {}),
+    })),
   };
 }
 
-export function getFaqPageSchema(faqs: ServiceData["faqs"]) {
+export function getFaqPageSchema(
+  faqs: readonly { question: string; answer: string }[]
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -153,7 +166,7 @@ export function getAboutPageSchema() {
       "@id": `${SITE.url}/inside#breadcrumb`,
     },
     mainEntity: {
-      "@id": `${SITE.url}/#organization`,
+      "@id": BUSINESS_ENTITY_ID,
     },
   };
 }
@@ -173,7 +186,7 @@ export function getContactPageSchema() {
       "@id": `${SITE.url}/connect#breadcrumb`,
     },
     mainEntity: {
-      "@id": `${SITE.url}/#organization`,
+      "@id": BUSINESS_ENTITY_ID,
     },
   };
 }

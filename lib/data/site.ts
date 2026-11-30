@@ -12,6 +12,18 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simpluxe.in").repl
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "connect@simpluxe.in";
 const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 8675748207";
 
+function verifiedHttpsUrl(value: string | undefined) {
+  const candidate = value?.trim();
+  if (!candidate) return "";
+
+  try {
+    const url = new URL(candidate);
+    return url.protocol === "https:" ? url.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
 export const BUSINESS_ENTITY = {
   name: "Simpluxe Technologies",
   alternateName: "Simpluxe",
@@ -33,17 +45,20 @@ export const BUSINESS_ENTITY = {
     longitude: 77.2514531,
   },
   mapUrl: "https://maps.app.goo.gl/32fMW3cbY1o16SKG9",
-  serviceArea: {
-    countryCode: "IN",
-    name: "India",
-  },
+  serviceAreas: [
+    { type: "City", name: "Udumalpet" },
+    { type: "City", name: "Tiruppur" },
+    { type: "City", name: "Coimbatore" },
+    { type: "AdministrativeArea", name: "Tamil Nadu" },
+    { type: "Country", name: "India", identifier: "IN" },
+  ],
   languages: ["en"],
   socialProfiles: {
-    twitter: process.env.NEXT_PUBLIC_TWITTER_URL ?? "",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
-    youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "",
-    github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "",
+    twitter: verifiedHttpsUrl(process.env.NEXT_PUBLIC_TWITTER_URL),
+    linkedin: verifiedHttpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+    instagram: verifiedHttpsUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    youtube: verifiedHttpsUrl(process.env.NEXT_PUBLIC_YOUTUBE_URL),
+    github: verifiedHttpsUrl(process.env.NEXT_PUBLIC_GITHUB_URL),
   },
 } as const;
 

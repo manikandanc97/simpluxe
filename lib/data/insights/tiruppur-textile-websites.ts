@@ -12,10 +12,9 @@ export const TIRUPPUR_TEXTILE_WEBSITES_INSIGHT: InsightPost = {
     "Learn how Tiruppur textile and garment businesses can use a website to showcase products, build buyer trust and simplify B2B enquiries.",
   category: "Website Development",
   publishedAt: "2026-11-20",
-  modifiedAt: "2026-11-25",
+  modifiedAt: "2026-11-30",
   publishedLabel: "20 November 2026",
   readingTime: "6 min",
-  wordCount: 1129,
   author: "Simpluxe Technologies",
   icon: "globe",
   tone: "sky",
@@ -23,13 +22,14 @@ export const TIRUPPUR_TEXTILE_WEBSITES_INSIGHT: InsightPost = {
     "https://res.cloudinary.com/drdl4pdnx/image/upload/v1795160452/simpluxe/insights/How_Tiruppur_Textile_Businesses_Can_Get_More_B2B_Enquiries_Through_a_Website_idugkk.png",
   showSectionLabels: false,
   introduction: [
-    "Tiruppur is a textile and garment hub. Many manufacturers and suppliers in the area use phone calls, WhatsApp, referrals and business networks to connect with buyers. While these methods work well. It is also true that when a new buyer is interested in your company it is helpful to have a clear business website.", "A website gives buyers a single source to see your products, to learn about your business and to send in a query. It may not bring in new orders but it does support what you are doing. Also here are some practical tips on how to make your website a tool for your textile or garment business."
+    "Tiruppur is a textile and garment hub. Many manufacturers and suppliers use phone calls, WhatsApp, referrals and business networks to connect with buyers. These channels remain useful, but a clear business website gives a new buyer one reliable place to understand the company.",
+    "A website can present products, explain capabilities and provide a structured enquiry route. It does not guarantee new orders, but it can support the sales process. The following sections outline a practical starting point for a textile or garment business website.",
   ],
   sections: [
     {
-      heading: "1. Help consumers know what we offer.",
+      heading: "1. Help Buyers Understand What You Supply",
       paragraphs: [
-        "In Tiruppur we see buyers which are in search of a garment manufacturer.",
+        "A buyer looking for a garment manufacturer needs to understand the supplier’s capabilities quickly.",
         "They may want to know:",
       ],
       bullets: [
@@ -124,11 +124,11 @@ export const TIRUPPUR_TEXTILE_WEBSITES_INSIGHT: InsightPost = {
       ],
     },
     {
-      heading: "5. Make a mobile friendly site.",
+      heading: "5. Make the Website Mobile-Friendly",
       paragraphs: [
-        "Not all of your buyers will use a desktop to access your site.",
-        "Some may see your product catalog from a phone or forward your site’s link via WhatsApp.",
-        "A mobile friendly site should out to:",
+        "Not every buyer will use a desktop to access your website.",
+        "Some may view your product catalogue on a phone or receive its link through WhatsApp.",
+        "A mobile-friendly website should make it easy to:",
       ],
       bullets: [
         "Read product information",
@@ -138,7 +138,16 @@ export const TIRUPPUR_TEXTILE_WEBSITES_INSIGHT: InsightPost = {
         "Send an enquiry",
       ],
       closingParagraphs: [
-        "Keep it simple and out of the way for the buyer before they get to the enquiry form.",
+        "Keep the path from product information to the enquiry form simple.",
+        [
+          "Google uses the mobile version of a page for indexing and recommends mobile-friendly implementation. See Google Search Central’s ",
+          {
+            type: "link",
+            text: "mobile-first indexing guidance",
+            href: "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+          },
+          ".",
+        ],
       ],
     },
     {
@@ -150,6 +159,17 @@ export const TIRUPPUR_TEXTILE_WEBSITES_INSIGHT: InsightPost = {
         "Use natural descriptions instead of repeating keywords such as \"best textile manufacturer in Tiruppur\" across every page.",
         "Accurate page titles, helpful content, clear navigation and appropriate technical SEO can improve search visibility over time.",
         "However, appearing at the top of Google is not guaranteed.",
+      ],
+      closingParagraphs: [
+        [
+          "For the underlying principles, review Google Search Central’s ",
+          {
+            type: "link",
+            text: "SEO Starter Guide",
+            href: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          },
+          ", which emphasizes useful content, crawlable pages and clear site organization rather than ranking guarantees.",
+        ],
       ],
     },
     {

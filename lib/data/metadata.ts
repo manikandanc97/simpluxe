@@ -3,7 +3,8 @@ import { BUSINESS_ENTITY, SITE } from "./site";
 // metadata
 export const HOME_PAGE_COPY = {
   title: `Custom Software & Web Development Company · ${SITE.name}`,
-  description: BUSINESS_ENTITY.description,
+  description:
+    "Custom software, websites and digital products for businesses in Udumalpet, Tiruppur, Coimbatore and across Tamil Nadu.",
 } as const;
 
 export const ABOUT_PAGE_COPY = {
@@ -35,8 +36,8 @@ export const WORK_PAGE_COPY = {
 export const LAYOUT_COPY = {
   title: `Custom Software & Web Development Company · ${SITE.name}`,
   titleTemplate: `%s · ${SITE.name}`,
-  description: BUSINESS_ENTITY.description,
-  socialDescription: BUSINESS_ENTITY.description,
+  description: HOME_PAGE_COPY.description,
+  socialDescription: HOME_PAGE_COPY.description,
   siteName: SITE.name,
   skipToContent: "Skip to content",
 } as const;

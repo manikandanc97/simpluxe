@@ -11,7 +11,12 @@ import {
 } from "@/lib/data/insights";
 import { SITE } from "@/lib/data/site";
 import { createPageMetadata } from "@/lib/metadata";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import {
+  getBreadcrumbSchema,
+  getBusinessEntityReference,
+  getBusinessEntitySchema,
+  getFaqPageSchema,
+} from "@/lib/schema";
 
 type InsightPageProps = {
   params: Promise<{ slug: string }>;
@@ -85,6 +90,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
   if (!post || !isPublishedInsight(post)) notFound();
 
   const path = INSIGHTS_PAGE_COPY.articlePath(post.slug);
+  const articleFaqs = post.sections.flatMap((section) => section.faqs ?? []);
 
   return (
     <>
@@ -95,6 +101,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
             { name: INSIGHTS_PAGE_COPY.currentPage, path: "/insights" },
             { name: post.title, path },
           ]),
+          getBusinessEntitySchema(),
           {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
@@ -102,8 +109,8 @@ export default async function InsightPage({ params }: InsightPageProps) {
             description: post.seoDescription ?? post.excerpt,
             datePublished: post.publishedAt,
             dateModified: post.modifiedAt,
-            author: { "@type": "Organization", name: post.author },
-            publisher: { "@id": `${SITE.url}/#organization` },
+            author: getBusinessEntityReference(),
+            publisher: getBusinessEntityReference(),
             mainEntityOfPage: `${SITE.url}${path}`,
             ...(post.image && post.imageAlt
               ? {
@@ -116,6 +123,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
               ? { wordCount: post.wordCount, inLanguage: "en-US" }
               : {}),
           },
+          ...(articleFaqs.length ? [getFaqPageSchema(articleFaqs)] : []),
         ]}
       />
       <InsightDetailView post={post} />

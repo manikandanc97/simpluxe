@@ -1,5 +1,5 @@
 import { type FAQItem } from "@/types/faq";
-import { FAQS, FAQ_SECTION_CONTENT } from "@/lib/data/faq";
+import { FAQ_SECTION_CONTENT, HOME_FAQS } from "@/lib/data/faq";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ContactCard } from "@/components/sections/faq/contact-card";
 import { AccordionList } from "@/components/sections/faq/accordion-list";
@@ -56,7 +56,7 @@ export function FAQ() {
     <SharedFaqSection
       id="faq"
       className="border-t border-border/60"
-      faqs={FAQS.slice(0, 4)}
+      faqs={HOME_FAQS}
       defaultOpenId="faq-pricing"
       eyebrow={FAQ_SECTION_CONTENT.eyebrow}
       title={FAQ_SECTION_CONTENT.titleLine1}

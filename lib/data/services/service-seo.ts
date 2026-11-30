@@ -7,21 +7,21 @@ export interface ServiceSeoData {
 
 export const SERVICE_DESCRIPTIONS = {
   websites:
-    "Custom website design and development for businesses in Udumalpet and across Tamil Nadu that need a fast, credible and easy-to-manage marketing site built around clear customer journeys.",
+    "Custom website design and development in Udumalpet and Tamil Nadu, focused on fast performance, clear customer journeys and easy content updates.",
   webApps:
-    "Custom web application development in Coimbatore and across Tamil Nadu for customer portals, internal tools, dashboards and business platforms designed around your workflows and integrations.",
+    "Custom web application development in Coimbatore and Tamil Nadu for portals, dashboards, internal tools and workflow integrations.",
   ecommerce:
-    "Custom e-commerce development in Tiruppur and across Tamil Nadu for fast storefronts, practical checkout flows, payment integrations, inventory workflows and subscription commerce.",
+    "Custom e-commerce development in Tiruppur and Tamil Nadu for fast storefronts, practical checkout, payments and inventory workflows.",
   mobileApps:
-    "Mobile app design and development across Tamil Nadu for iOS and Android, including offline workflows, device integrations, notifications and app-store release support.",
+    "Mobile app design and development across Tamil Nadu for iOS and Android, including offline workflows, device features and store release support.",
   saas:
-    "SaaS product development in Coimbatore and across Tamil Nadu for subscription platforms with multi-tenant architecture, billing, permissions and scalable web application foundations.",
+    "SaaS product development in Coimbatore and Tamil Nadu for subscription platforms with billing, permissions and multi-tenant foundations.",
   branding:
-    "Brand identity design in Udumalpet and across Tamil Nadu for businesses that need a distinctive logo system, practical visual guidelines and production-ready digital brand assets.",
+    "Brand identity design in Udumalpet and Tamil Nadu, covering logo systems, practical visual guidelines and production-ready digital assets.",
   uiUx:
-    "UI/UX design in Tiruppur and across Tamil Nadu for web and mobile products, from user flows and responsive interfaces to prototypes, design systems and developer-ready Figma files.",
+    "UI/UX design in Tiruppur and Tamil Nadu for web and mobile products, including user flows, prototypes, design systems and Figma handoff.",
   customSoftware:
-    "Custom software development across Tamil Nadu, including Udumalpet, Tiruppur and Coimbatore, for business applications, workflow platforms, system integrations and modernization projects built around complex requirements.",
+    "Custom software development in Udumalpet, Tiruppur, Coimbatore and across Tamil Nadu for workflows, integrations and system modernization.",
 } as const;
 
 const SERVICE_SEO: Record<string, ServiceSeoData> = {

@@ -62,11 +62,19 @@ export function ProjectTemplateCard({ project }: ProjectTemplateCardProps) {
         )}
       </div>
 
-      {/* ── Bottom Bar: Name + Link only ── */}
+      {/* ── Bottom Bar: Verified project context + Link ── */}
       <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border-t border-surface-elevated">
-        <h2 className="text-sm font-semibold text-foreground tracking-tight truncate">
-          {project.name}
-        </h2>
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 className="truncate text-sm font-semibold tracking-tight text-foreground">
+            {project.name}
+          </h2>
+          <p className="truncate text-xs text-muted-foreground">
+            {project.category} · {project.year}
+          </p>
+          <p className="truncate text-2xs font-medium text-primary">
+            {project.stack.join(" · ")}
+          </p>
+        </div>
         <a
           href={project.url}
           data-analytics-portfolio="open_project"

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { HOME_PAGE_COPY } from "@/lib/data/metadata";
 import { createPageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/shared/json-ld";
-import { getOrganizationSchema, getWebSiteSchema } from "@/lib/schema";
+import { getBusinessEntitySchema, getFaqPageSchema, getWebSiteSchema } from "@/lib/schema";
+import { HOME_FAQS } from "@/lib/data/faq";
 import { Hero } from "@/components/sections/hero/hero";
 import { SelectedWork } from "@/components/sections/selected-work";
 import { WhatWeBuild } from "@/components/sections/what-we-build";
@@ -23,7 +24,13 @@ export const metadata: Metadata = createPageMetadata({
 export default function Home() {
   return (
     <>
-      <JsonLd data={[getOrganizationSchema(), getWebSiteSchema()]} />
+      <JsonLd
+        data={[
+          getBusinessEntitySchema(),
+          getWebSiteSchema(),
+          getFaqPageSchema(HOME_FAQS),
+        ]}
+      />
       <Hero />
       <AboutPreview />
       <WhatWeBuild />

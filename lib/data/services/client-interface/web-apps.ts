@@ -112,7 +112,7 @@ export const WEB_APPS_SERVICE: ServiceData = {
         "Role-based access, audit trails and tenant isolation can be designed where required by the product scope and security model.",
     },
     {
-      question: "What happens after launch? Maintenance & support?",
+      question: "Do you provide maintenance and support after launch?",
       answer:
         "Post-launch support and ongoing maintenance are agreed separately, including coverage, response expectations and included work.",
     },

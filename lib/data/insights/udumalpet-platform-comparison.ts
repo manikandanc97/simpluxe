@@ -7,15 +7,14 @@ export const UDUMALPET_PLATFORM_COMPARISON_INSIGHT: InsightPost = {
   title: "Website vs Instagram vs WhatsApp: What Should a Small Business in Udumalpet Choose?",
   seoTitle: "Website vs Instagram vs WhatsApp: What Should a Small Business in Udumalpet Choose?",
   seoDescription:
-    "If you run a small business in Udumalpet, you may already use WhatsApp to communicate with customers. You might also have an Instagram page where you share products, offers or updates.",
+    "Compare websites, Instagram and WhatsApp for a small business in Udumalpet, including discovery, customer communication and enquiry needs.",
   excerpt:
-    "If you run a small business in Udumalpet, you may already use WhatsApp to communicate with customers. You might also have an Instagram page where you share products, offers or updates.",
+    "A practical comparison of websites, Instagram and WhatsApp for small businesses in Udumalpet.",
   category: "Website Development",
   publishedAt: "2026-11-25",
-  modifiedAt: "2026-11-25",
+  modifiedAt: "2026-11-30",
   publishedLabel: "25 November 2026",
   readingTime: "9 min",
-  wordCount: 1643,
   author: "Simpluxe Technologies",
   icon: "globe",
   tone: "sky",
@@ -23,11 +22,9 @@ export const UDUMALPET_PLATFORM_COMPARISON_INSIGHT: InsightPost = {
   imageAlt: "Website vs Instagram vs WhatsApp: What Should a Small Business in Udumalpet Choose?",
   showSectionLabels: false,
   introduction: [
-    "In Udumalpet if you run a small business you may already be using WhatsApp to get in touch with customers. Also you may have an Instagram which you use to put out product info, promotions or updates.",
-    "But do you really need a website with what we have now?",
-    "It depends on what your business is and what you want out of it.",
-    "A local bakery, a clothing store and a construction company may all have different strategies to reach out to customers. What works for one may not work for the other.",
-    "Instead of jumping on the band wagon of what everyone else is using, let us see what each of these platforms can do for your business.",
+    "A small business in Udumalpet may already use WhatsApp for customer conversations and Instagram for products, offers or updates.",
+    "Whether it also needs a website depends on what customers need to know, how they discover the business and how enquiries are handled.",
+    "A bakery, clothing store and construction company will not use every channel in the same way. This comparison explains the role each platform can play before you invest in another tool.",
   ],
   sections: [
     {
@@ -123,6 +120,15 @@ export const UDUMALPET_PLATFORM_COMPARISON_INSIGHT: InsightPost = {
         "A website also provides search engines with more structured info about your business.",
         "When someone searches for a product or service in Udumalpet, a relevant website may appear in search results if it is indexed and considered useful for that search.",
         "However, simply creating a website does not guarantee visitors or customers. The content, search visibility and enquiry experience also matter.",
+        [
+          "Google’s ",
+          {
+            type: "link",
+            text: "SEO Starter Guide",
+            href: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          },
+          " explains how useful content, crawlable pages and clear links help search engines understand a website without guaranteeing inclusion or rankings.",
+        ],
         "Start with what your business actually needs.",
         "A simple, useful website can be a better starting point than an expensive website with features your customers never use.",
         "You can add features such as online payments, appointment booking or customer accounts later if your business needs them.",
@@ -200,8 +206,8 @@ export const UDUMALPET_PLATFORM_COMPARISON_INSIGHT: InsightPost = {
     {
       heading: "7. Do Not Forget Your Google Business Profile",
       paragraphs: [
-        "For in the town of Udumalpet a Google Business Profile is also a good option for a local business which meets the requirements for one.",
-        "It can put forward information like:",
+        "An eligible local business in Udumalpet may also benefit from a Google Business Profile.",
+        "A profile can present information such as:",
       ],
       bullets: [
         "Business location.",
@@ -212,8 +218,17 @@ export const UDUMALPET_PLATFORM_COMPARISON_INSIGHT: InsightPost = {
         "Customer reviews.",
       ],
       closingParagraphs: [
-        "We ask that this info be accurate and consistent with your website and other business profiles.",
-        "A website and a Google Business Profile may work well together. While a website is a given, a Google Business Profile doesn’t guarantee a front place in Google Search or Maps.",
+        "Keep this information accurate and consistent with your website and other business profiles.",
+        [
+          "Eligibility depends on how the business serves customers. Check Google’s official ",
+          {
+            type: "link",
+            text: "Business Profile eligibility and ownership guidelines",
+            href: "https://support.google.com/business/answer/13763036",
+          },
+          " before creating or claiming a profile.",
+        ],
+        "A website and an eligible Google Business Profile can work together, but neither guarantees a leading position in Google Search or Maps.",
       ],
     },
     {

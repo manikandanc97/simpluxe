@@ -20,6 +20,20 @@ function RichText({ content }: { content: InsightRichText }) {
     if (typeof part === "string") return part;
     if (part.type === "strong") return <strong key={index}>{part.text}</strong>;
 
+    if (part.href.startsWith("http")) {
+      return (
+        <a
+          key={index}
+          href={part.href}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-primary underline underline-offset-4"
+        >
+          {part.text}
+        </a>
+      );
+    }
+
     return (
       <Link key={index} href={part.href} className="font-semibold text-primary underline underline-offset-4">
         {part.text}

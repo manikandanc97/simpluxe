@@ -20,15 +20,15 @@ import { ZapIcon } from "@animateicons/react/lucide/zap-icon";
 import type { FAQItem, FAQSectionContent } from "@/types/faq";
 
 // faq
-export const FAQS: FAQItem[] = [
+const FAQS: FAQItem[] = [
   {
     id: "faq-pricing",
     num: "01",
     category: "Project & scope",
     icon: FolderOpenIcon,
-    question: "How do you scope and price a project?",
+    question: "What affects the cost of a website or software project?",
     answer:
-      "We scope each project around its requirements, dependencies and review process. Before work begins, the proposal sets out the agreed deliverables, commercial terms and delivery plan.",
+      "Cost depends on the agreed deliverables, technical complexity, integrations, content readiness and review process. Before work begins, the proposal sets out the scope, commercial terms and delivery plan.",
     highlights: [
       { text: "Clear Milestones", icon: CircleCheckIcon },
       { text: "Transparent Pricing", icon: CalendarIcon },
@@ -40,7 +40,7 @@ export const FAQS: FAQItem[] = [
     num: "02",
     category: "Delivery & timeline",
     icon: ClockIcon,
-    question: "How long does a typical build take from kickoff to launch?",
+    question: "How long will a website or software project take?",
     answer:
       "Timing depends on scope, content readiness, integrations and review cycles. After discovery, we provide a phased delivery plan with milestones and an agreed preview cadence.",
     highlights: [
@@ -68,7 +68,7 @@ export const FAQS: FAQItem[] = [
     num: "04",
     category: "Support & maintenance",
     icon: WrenchIcon,
-    question: "What happens after launch? Do you provide ongoing maintenance?",
+    question: "Do you provide support and maintenance after launch?",
     answer:
       "Launch assistance, defect coverage and ongoing maintenance are defined in the project agreement or a separate support plan, including coverage, response expectations and included work.",
     highlights: [
@@ -100,6 +100,8 @@ export const FAQ_SECTION_CONTENT: FAQSectionContent = {
   highlightedText: "Confident next steps.",
   description: "Honest answers to common questions founders and teams ask about our software engineering process, pricing, project handover, and timelines.",
 };
+
+export const HOME_FAQS = FAQS.slice(0, 4);
 
 // faq
 export const FAQ_CONTACT_CARD_COPY = {
