@@ -53,6 +53,7 @@ jobs:
         shell: bash
         run: |
           if [ -d ".indexnow-state" ]; then
+            cp vercel.json .indexnow-state/vercel.json
             cd .indexnow-state
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
