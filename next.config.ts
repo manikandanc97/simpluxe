@@ -113,20 +113,20 @@ const analyze = withBundleAnalyzer({
 });
 
 export default function config(phase: string) {
-  // Prevent a production deployment whose lead form cannot save submissions.
+  // Prevent a production deployment whose lead form cannot deliver submissions.
   if (phase === PHASE_PRODUCTION_BUILD && process.env.VERCEL_ENV === "production") {
     const missing = [
-      !(process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim())
-        && "SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL",
-      !(process.env.SUPABASE_SECRET_KEY?.trim() || process.env.SUPABASE_SERVICE_ROLE_KEY?.trim())
-        && "SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY",
       !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() && "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
       !process.env.TURNSTILE_SECRET_KEY?.trim() && "TURNSTILE_SECRET_KEY",
+      !process.env.ZOHO_SMTP_HOST?.trim() && "ZOHO_SMTP_HOST",
+      !process.env.ZOHO_SMTP_USER?.trim() && "ZOHO_SMTP_USER",
+      !process.env.ZOHO_SMTP_PASSWORD?.trim() && "ZOHO_SMTP_PASSWORD",
+      !process.env.ZOHO_TEAM_EMAIL?.trim() && "ZOHO_TEAM_EMAIL",
     ].filter(Boolean);
 
     if (missing.length) {
       throw new Error(
-        `Lead capture requires ${missing.join(", ")}. Add these to Vercel's Production environment and redeploy. See README.md for Supabase setup.`
+        `Lead delivery requires ${missing.join(", ")}. Add these to Vercel's Production environment and redeploy. See README.md for form setup.`
       );
     }
   }

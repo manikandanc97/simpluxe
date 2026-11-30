@@ -5,15 +5,20 @@ import { Controls } from "@/components/work/controls";
 import { FILTER_SERVICES, WORK_VIEW_COPY } from "@/lib/data/projects";
 import { type Project } from "@/types/project";
 import { AnimatePresence, m as motion } from "motion/react";
-import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 type SortOption = "latest" | "oldest" | "name";
 
+const subscribeToUrl = () => () => {};
+const getDefaultFilter = () => "websites";
+
+function getRequestedFilter() {
+  const requestedService = new URLSearchParams(window.location.search).get("service")?.toLowerCase();
+  return FILTER_SERVICES.find((item) => item.id === requestedService)?.id ?? getDefaultFilter();
+}
+
 export function ProjectBrowser({ projects }: { projects: Project[] }) {
-  const searchParams = useSearchParams();
-  const requestedService = searchParams.get("service")?.toLowerCase();
-  const initialFilter = FILTER_SERVICES.find((item) => item.id === requestedService)?.id ?? "websites";
+  const initialFilter = useSyncExternalStore(subscribeToUrl, getRequestedFilter, getDefaultFilter);
 
   return <ProjectResults key={initialFilter} initialFilter={initialFilter} projects={projects} />;
 }

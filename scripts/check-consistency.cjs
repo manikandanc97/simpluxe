@@ -84,7 +84,7 @@ for (const file of publicFiles) {
 
 const example = fs.readFileSync(".env.example", "utf8");
 const documentedKeys = new Set([...example.matchAll(/^([A-Z][A-Z0-9_]*)=/gm)].map((match) => match[1]));
-for (const match of content.matchAll(/process\.env\.((?:NEXT_PUBLIC_|SUPABASE_)[A-Z0-9_]+)/g)) {
+for (const match of content.matchAll(/process\.env\.(NEXT_PUBLIC_[A-Z0-9_]+)/g)) {
   if (!documentedKeys.has(match[1])) failures.push(`.env.example: missing ${match[1]}`);
 }
 

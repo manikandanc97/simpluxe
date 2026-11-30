@@ -85,7 +85,7 @@ assert(
 );
 assert(
   /return \{ ok: true, accepted: true \};/.test(allSource),
-  "The persisted lead success path does not expose the acceptance flag."
+  "The accepted lead-delivery path does not expose the acceptance flag."
 );
 
 const expectedEvents = [

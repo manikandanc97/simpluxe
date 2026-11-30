@@ -1,4 +1,4 @@
-// Exercise rejection paths without contacting Cloudflare, Supabase, or email services.
+// Exercise rejection and delivery paths without contacting Cloudflare or email services.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -33,31 +33,28 @@ async function check() {
   const env = {
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: "test-site", TURNSTILE_SECRET_KEY: "test-secret",
     NEXT_PUBLIC_SITE_URL: "https://simpluxe.in", NODE_ENV: "production",
-    SUPABASE_URL: "https://example.supabase.co", SUPABASE_SECRET_KEY: "test-only",
   };
   let result = { success: true, action: "lead", hostname: "simpluxe.in" };
-  let count = 0;
-  let limitError = null;
-  let inserts = 0;
+  let teamDeliveries = 0;
+  let customerAcknowledgements = 0;
+  let teamDeliveryError = null;
   let verificationCalls = 0;
   let verificationSecret;
-  let insertError = null;
   const mocks = {
     "server-only": {},
-    "next/server": { after: () => {} },
-    "./notifications": { deliverLeadNotifications: async () => {} },
+    "next/server": { after: (callback) => callback() },
+    "./notifications": {
+      sendTeamEnquiry: async () => {
+        teamDeliveries++;
+        if (teamDeliveryError) throw teamDeliveryError;
+      },
+      sendCustomerAcknowledgement: async () => { customerAcknowledgements++; },
+    },
     fetch: async (_url, options) => {
       verificationCalls++;
       verificationSecret = options.body.get("secret");
       return { ok: true, json: async () => result };
     },
-    "@supabase/supabase-js": { createClient: () => ({ from: () => ({
-      select: () => ({ ilike: () => ({ gte: () => ({ abortSignal: async () => ({ count, error: limitError }) }) }) }),
-      insert: () => {
-        inserts++;
-        return { select: () => ({ abortSignal: () => ({ single: async () => ({ data: insertError ? null : { id: "test-id" }, error: insertError }) }) }) };
-      },
-    }) }) },
   };
   const { verifyLeadChallenge } = load("lib/leads/security.ts", env, mocks);
   assert.equal(await verifyLeadChallenge(null), "invalid");
@@ -119,29 +116,74 @@ async function check() {
   assert.equal((await submitLead({ ok: false }, form({ website: "spam.example" }))).ok, true);
   result = { success: false };
   assert.equal((await submitLead({ ok: false }, form())).ok, false);
-  assert.equal(inserts, 0);
-  // A forged, absent, expired, or replayed token must never reach database insert.
+  assert.equal(teamDeliveries, 0);
+  // A forged, absent, expired, or replayed token must never reach email delivery.
   for (const token of [null, "forged-token", "expired-token", "reused-token"]) {
     result = { success: false, "error-codes": ["timeout-or-duplicate"] };
     assert.equal((await submitLead({ ok: false }, form({ "cf-turnstile-response": token }))).ok, false);
-    assert.equal(inserts, 0);
+    assert.equal(teamDeliveries, 0);
   }
   result = { success: true, action: "lead", hostname: "simpluxe.in" };
-  count = 3;
-  assert.equal((await submitLead({ ok: false }, form())).ok, false);
-  assert.equal(inserts, 0);
-  count = 0;
-  limitError = { code: "unavailable" };
-  assert.equal((await submitLead({ ok: false }, form())).ok, false);
-  assert.equal(inserts, 0);
-  limitError = null;
-  assert.equal((await submitLead({ ok: false }, form())).ok, true);
-  assert.equal(inserts, 1);
-  insertError = { code: "P0001", message: "lead_rate_limit_exceeded" };
-  const atomicLimit = await submitLead({ ok: false }, form());
-  assert.equal(atomicLimit.ok, false);
-  assert.equal(atomicLimit.message, "Too many enquiries. Please wait 15 minutes before trying again.");
-  console.log("Lead security checks passed: consent, input bounds, honeypot, timing, token validation, hostname/action checks, outage handling, and repeated enquiries. No external requests sent.");
+  const accepted = await submitLead({ ok: false }, form());
+  assert.equal(accepted.ok, true);
+  assert.equal(accepted.accepted, true);
+  assert.equal(teamDeliveries, 1);
+  assert.equal(customerAcknowledgements, 1);
+  teamDeliveryError = new Error("email unavailable");
+  const rejected = await submitLead({ ok: false }, form());
+  assert.equal(rejected.ok, false);
+  assert.equal(rejected.accepted, undefined);
+  assert.equal(customerAcknowledgements, 1);
+
+  // Verify sendTeamEnquiry requires acceptance of the intended team recipient, not just messageId.
+  const smtpEnv = {
+    ...env,
+    ZOHO_SMTP_HOST: "smtp.zoho.in",
+    ZOHO_SMTP_PORT: "465",
+    ZOHO_SMTP_USER: "connect@simpluxe.in",
+    ZOHO_SMTP_PASSWORD: "test-password",
+    ZOHO_TEAM_EMAIL: "connect@simpluxe.in",
+  };
+  let smtpResult = { messageId: "<id@zoho.in>", accepted: ["connect@simpluxe.in"], rejected: [] };
+  let smtpError = null;
+  const { sendTeamEnquiry } = load("lib/leads/notifications.ts", smtpEnv, {
+    "server-only": {},
+    nodemailer: {
+      __esModule: true,
+      default: {
+        createTransport: () => ({
+          sendMail: async () => {
+            if (smtpError) throw smtpError;
+            return smtpResult;
+          },
+        }),
+      },
+    },
+  });
+  const sampleLead = {
+    id: "lead-1",
+    name: "Test User",
+    email: "test@example.com",
+    phone: "9876543210",
+    company: null,
+    project_type: "Not Sure Yet",
+    goal: null,
+    stage: null,
+    description: "A test project enquiry",
+    source: "contact",
+    blueprint_summary: null,
+  };
+  await sendTeamEnquiry(sampleLead);
+  smtpResult = { messageId: "<id@zoho.in>", accepted: [], rejected: ["connect@simpluxe.in"] };
+  await assert.rejects(() => sendTeamEnquiry(sampleLead), /Team email was not accepted/);
+  smtpResult = { messageId: "<id@zoho.in>", accepted: ["other@example.com"], rejected: [] };
+  await assert.rejects(() => sendTeamEnquiry(sampleLead), /Team email was not accepted/);
+  smtpResult = { messageId: "", accepted: ["connect@simpluxe.in"], rejected: [] };
+  await assert.rejects(() => sendTeamEnquiry(sampleLead), /Team email was not accepted/);
+  smtpError = new Error("Connection timeout");
+  await assert.rejects(() => sendTeamEnquiry(sampleLead), /Connection timeout/);
+
+  console.log("Lead security checks passed: consent, input bounds, honeypot, timing, token validation, hostname/action checks, outage handling, recipient acceptance, and accepted-delivery gating. No external requests sent.");
 }
 
 check().catch((error) => { console.error(error); process.exitCode = 1; });

@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import { ShowcaseSkeleton } from "@/components/ui/skeleton";
 import { Hero } from "@/components/work/hero";
 import { ProjectBrowser } from "@/components/work/project-browser";
 import { Container } from "@/components/ui/container";
@@ -17,9 +15,7 @@ export function WorkView() {
         className="flex flex-col gap-16 py-12 md:py-16 lg:py-24"
       >
         {/* ── 2. Showcase Controls and Split View ── */}
-        <Suspense fallback={<ShowcaseSkeleton />}>
-          <ProjectBrowser projects={PROJECTS} />
-        </Suspense>
+        <ProjectBrowser projects={PROJECTS} />
       </Container>
     </>
   );

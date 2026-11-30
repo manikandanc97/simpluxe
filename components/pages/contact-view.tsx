@@ -4,6 +4,16 @@ import { LeadForm } from "@/components/leads/lead-form";
 import { Container } from "@/components/ui/container";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { CONTACT_SECTION_CONTENT } from "@/lib/data/contact";
+import { LEAD_FORM_COPY } from "@/lib/data/leads";
+import { Suspense } from "react";
+
+function LeadFormFallback() {
+  return (
+    <p role="status" className="text-sm text-muted-foreground">
+      {LEAD_FORM_COPY.loadingSecureForm}
+    </p>
+  );
+}
 
 export function ContactView() {
   return (
@@ -37,7 +47,9 @@ export function ContactView() {
                 </CardTitle>
               </CardHeader>
 
-              <LeadForm />
+              <Suspense fallback={<LeadFormFallback />}>
+                <LeadForm />
+              </Suspense>
             </Card>
           </div>
 

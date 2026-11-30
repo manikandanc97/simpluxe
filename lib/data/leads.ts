@@ -46,6 +46,7 @@ export const LEAD_FORM_COPY = {
   descriptionPlaceholder: "Tell us about your project, goals, and timeline *",
   sendingScopingRequest: "Sending...",
   sendProjectScopingRequest: "Send enquiry",
+  loadingSecureForm: "Preparing the secure enquiry form…",
   consentDescription: "I agree to Simpluxe using my personal data to respond to this enquiry, as described in the",
   privacyPolicy: COMMON.pages.privacy,
   verificationFailed: "Verification could not load. Check your connection and try again.",
@@ -59,15 +60,13 @@ export const LEAD_FORM_COPY = {
 export const LEAD_ACTIONS_COPY = {
   verificationRequired: "Please complete the security verification and try again.",
   verificationUnavailable: "Security verification is temporarily unavailable. Please try again shortly.",
-  tooManyRequests: "Too many enquiries. Please wait 15 minutes before trying again.",
   submittedTooQuickly: "Please take a moment to complete the form and try again.",
   unavailable: "Our submission service is temporarily unavailable. Please try again later.",
   unavailableWithContacts: (channels: string[]) => `Our submission service is temporarily unavailable. Please reach us directly via ${channels.join(" or ")}.`,
   whatsappChannel: COMMON.channels.whatsapp,
   emailChannel: (email: string) => `email (${email})`,
   pleaseCorrectTheHighlightedErrors: "Please correct the highlighted errors.",
-  failedToSaveYourSubmissionPlease: "Failed to save your submission. Please reach out to us directly.",
-  anUnexpectedErrorOccurredPleaseReach: "An unexpected error occurred. Please reach out to us directly.",
+  failedToSendYourSubmission: "We could not send your enquiry. Please reach out to us directly.",
 } as const;
 
 export const LEAD_SCHEMA_COPY = {

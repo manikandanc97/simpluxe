@@ -1,7 +1,7 @@
 import { CLOUDINARY_BRAND_MARK, cloudinaryImageUrl } from "../cloudinary";
 import { SITE } from "./site";
 
-type Enquiry = {
+export type Enquiry = {
   id: string;
   name: string;
   email: string;
