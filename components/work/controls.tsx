@@ -4,7 +4,16 @@ import { WORK_CONTROLS_COPY } from "@/lib/data/projects";
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDownIcon } from "@animateicons/react/lucide/chevron-down-icon";
-import { AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon";
+import { GlobeIcon } from "@animateicons/react/lucide/globe-icon";
+import { LayoutGridIcon } from "@animateicons/react/lucide/layout-grid-icon";
+import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
+import { AnimatedIcon } from "@/components/ui/animated-icon";
+
+const WORK_FILTER_ICONS = {
+  globe: GlobeIcon,
+  grid: LayoutGridIcon,
+  smartphone: SmartphoneIcon,
+} as const;
 import { SearchInput } from "@/components/ui/search-input";
 import { cn } from "@/lib/utils";
 import { FILTER_SERVICES } from "@/lib/data/projects";
@@ -81,7 +90,7 @@ export function Controls({
             >
               {Icon && (
                 <AnimatedIcon
-                  name={Icon as AnimatedIconName}
+                  icon={WORK_FILTER_ICONS[Icon as keyof typeof WORK_FILTER_ICONS] ?? GlobeIcon}
                   size={14}
                   className={cn(
                     "transition-transform",

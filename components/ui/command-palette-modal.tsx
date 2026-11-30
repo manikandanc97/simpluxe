@@ -12,17 +12,25 @@ import { useLead } from "@/components/leads/lead-provider";
 import { NAV_ITEMS } from "@/lib/data/layout";
 import { cn } from "@/lib/utils";
 
-import { AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon";
+import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { BriefcaseIcon } from "@animateicons/react/lucide/briefcase-icon";
+import { HouseIcon } from "@animateicons/react/lucide/house-icon";
+import { InfoIcon } from "@animateicons/react/lucide/info-icon";
+import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
+import { LightbulbIcon } from "@animateicons/react/lucide/lightbulb-icon";
+import { MailIcon } from "@animateicons/react/lucide/mail-icon";
+import { PencilIcon } from "@animateicons/react/lucide/pencil-icon";
+import { SparklesIcon } from "@animateicons/react/lucide/sparkles-icon";
 
-const CMD_NAV_ICONS: Record<string, AnimatedIconName> = {
-  "/": "home",
-  "/creations": "briefcase",
-  "/expertise": "layers",
-  "/lab": "lightbulb",
-  "/inside": "info",
-  "/insights": "pencil",
-  "/connect": "mail",
-};
+const CMD_NAV_ICONS = {
+  "/": HouseIcon,
+  "/creations": BriefcaseIcon,
+  "/expertise": LayersIcon,
+  "/lab": LightbulbIcon,
+  "/inside": InfoIcon,
+  "/insights": PencilIcon,
+  "/connect": MailIcon,
+} as const;
 
 interface CommandPaletteModalProps {
   open: boolean;
@@ -47,17 +55,17 @@ export function CommandPaletteModal({ open, onOpenChange, onStartProject }: Comm
     }
   };
 
-  const commands: { id: string; label: string; iconName: AnimatedIconName; action: () => void }[] = [
+  const commands: { id: string; label: string; icon: typeof SparklesIcon; action: () => void }[] = [
     ...NAV_ITEMS.map((item) => ({
       id: `nav-${item.route.replace("/", "") || "home"}`,
       label: item.commandName,
-      iconName: CMD_NAV_ICONS[item.route] || "sparkles",
+      icon: CMD_NAV_ICONS[item.route as keyof typeof CMD_NAV_ICONS] || SparklesIcon,
       action: () => router.push(item.route),
     })),
     {
       id: "cmd-start-project",
       label: COMMAND_PALETTE_MODAL_COPY.startAProject,
-      iconName: "sparkles",
+      icon: SparklesIcon,
       action: () => {
         if (onStartProject) onStartProject();
         else openLead({ source: "navbar" });
@@ -145,7 +153,7 @@ export function CommandPaletteModal({ open, onOpenChange, onStartProject }: Comm
                   )}
                 >
                   <AnimatedIcon
-                    name={cmd.iconName}
+                    icon={cmd.icon}
                     size={15}
                     className={cn(
                       "shrink-0 transition-colors",

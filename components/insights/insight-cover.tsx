@@ -1,7 +1,29 @@
 import Image from "next/image";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
+import { GlobeIcon } from "@animateicons/react/lucide/globe-icon";
+import { LaptopIcon } from "@animateicons/react/lucide/laptop-icon";
+import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
+import { LightbulbIcon } from "@animateicons/react/lucide/lightbulb-icon";
+import { PaletteIcon } from "@animateicons/react/lucide/palette-icon";
+import { RefreshCwIcon } from "@animateicons/react/lucide/refresh-cw-icon";
+import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
 import { cn } from "@/lib/utils";
 import type { PublishedInsightPost } from "@/types/insight";
+
+const INSIGHT_ICONS = {
+  globe: GlobeIcon,
+  laptop: LaptopIcon,
+  layers: LayersIcon,
+  lightbulb: LightbulbIcon,
+  palette: PaletteIcon,
+  refresh: RefreshCwIcon,
+  smartphone: SmartphoneIcon,
+} as const;
+
+export function getInsightIcon(name: PublishedInsightPost["icon"]) {
+  return INSIGHT_ICONS[name as keyof typeof INSIGHT_ICONS] ?? GlobeIcon;
+}
 
 const TONE_STYLES: Record<PublishedInsightPost["tone"], string> = {
   ocean: "bg-dark text-white",
@@ -58,7 +80,7 @@ export function InsightCover({
         <div className="relative flex w-full flex-col justify-between gap-12">
           <div className="flex items-center justify-end">
             <span className="flex size-10 items-center justify-center rounded-2xl border border-white/20 bg-dark/60 text-white backdrop-blur-md">
-              <AnimatedIcon name={post.icon} size={18} />
+              <AnimatedIcon icon={getInsightIcon(post.icon)} size={18} />
             </span>
           </div>
 
@@ -103,7 +125,7 @@ export function InsightCover({
       {/* Floating interactive action indicator */}
       <div className="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full border border-white/30 bg-white/90 text-foreground shadow-md backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:bg-white">
         <AnimatedIcon
-          name="arrow-up-right"
+          icon={ArrowUpRightIcon}
           size={14}
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />

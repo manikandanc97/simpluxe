@@ -3,102 +3,16 @@
 import { cn } from "@/lib/utils";
 import React, { useCallback, useEffect, useRef } from "react";
 
-import { ArrowLeftIcon } from "@animateicons/react/lucide/arrow-left-icon";
-import { ArrowRightIcon } from "@animateicons/react/lucide/arrow-right-icon";
-import { ArrowUpIcon } from "@animateicons/react/lucide/arrow-up-icon";
-import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
-import { BriefcaseIcon } from "@animateicons/react/lucide/briefcase-icon";
-import { CheckIcon } from "@animateicons/react/lucide/check-icon";
-import { ChevronDownIcon } from "@animateicons/react/lucide/chevron-down-icon";
-import { ChevronRightIcon } from "@animateicons/react/lucide/chevron-right-icon";
-import { CodeIcon } from "@animateicons/react/lucide/code-icon";
-import { ContactIcon } from "@animateicons/react/lucide/contact-icon";
-import { CpuIcon } from "@animateicons/react/lucide/cpu-icon";
-import { ExternalLinkIcon } from "@animateicons/react/lucide/external-link-icon";
-import { FolderIcon } from "@animateicons/react/lucide/folder-icon";
-import { GlobeIcon } from "@animateicons/react/lucide/globe-icon";
-import { HouseIcon } from "@animateicons/react/lucide/house-icon";
-import { InfoIcon } from "@animateicons/react/lucide/info-icon";
-import { LaptopIcon } from "@animateicons/react/lucide/laptop-icon";
-import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
-import { LayoutGridIcon } from "@animateicons/react/lucide/layout-grid-icon";
-import { LightbulbIcon } from "@animateicons/react/lucide/lightbulb-icon";
-import { ListChecksIcon } from "@animateicons/react/lucide/list-checks-icon";
-import { MailIcon } from "@animateicons/react/lucide/mail-icon";
-import { MenuIcon } from "@animateicons/react/lucide/menu-icon";
-import { MessageSquareIcon } from "@animateicons/react/lucide/message-square-icon";
-import { MoonIcon } from "@animateicons/react/lucide/moon-icon";
-import { PaletteIcon } from "@animateicons/react/lucide/palette-icon";
-import { PencilIcon } from "@animateicons/react/lucide/pencil-icon";
-import { PhoneIcon } from "@animateicons/react/lucide/phone-icon";
-import { RefreshCwIcon } from "@animateicons/react/lucide/refresh-cw-icon";
-import { SearchIcon } from "@animateicons/react/lucide/search-icon";
-import { SendIcon } from "@animateicons/react/lucide/send-icon";
-import { SlidersHorizontalIcon } from "@animateicons/react/lucide/sliders-horizontal-icon";
-import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
-import { SparklesIcon } from "@animateicons/react/lucide/sparkles-icon";
-import { SunMediumIcon } from "@animateicons/react/lucide/sun-medium-icon";
-import { TypeIcon } from "@animateicons/react/lucide/type-icon";
-import { XIcon } from "@animateicons/react/lucide/x-icon";
-import { ZapIcon } from "@animateicons/react/lucide/zap-icon";
-import { PlayIcon } from "@animateicons/react/lucide/play-icon";
-
 import {
-  type AnimatedIconName,
   type AnimateIconHandle,
   type IconBaseProps,
   type AnimatedIconProps,
 } from "./animated-icons/types";
 
-// Re-export types & icons for complete backwards compatibility
+// Re-export types for backwards compatibility
 export * from "./animated-icons/types";
 
-const ICON_COMPONENT_MAP: Record<AnimatedIconName, React.ComponentType<IconBaseProps>> = {
-  "arrow-right": ArrowRightIcon as unknown as React.ComponentType<IconBaseProps>,
-  "arrow-left": ArrowLeftIcon as unknown as React.ComponentType<IconBaseProps>,
-  "arrow-up": ArrowUpIcon as unknown as React.ComponentType<IconBaseProps>,
-  "arrow-up-right": ArrowUpRightIcon as unknown as React.ComponentType<IconBaseProps>,
-  sparkles: SparklesIcon as unknown as React.ComponentType<IconBaseProps>,
-  home: HouseIcon as unknown as React.ComponentType<IconBaseProps>,
-  briefcase: BriefcaseIcon as unknown as React.ComponentType<IconBaseProps>,
-  layers: LayersIcon as unknown as React.ComponentType<IconBaseProps>,
-  lightbulb: LightbulbIcon as unknown as React.ComponentType<IconBaseProps>,
-  info: InfoIcon as unknown as React.ComponentType<IconBaseProps>,
-  palette: PaletteIcon as unknown as React.ComponentType<IconBaseProps>,
-  type: TypeIcon as unknown as React.ComponentType<IconBaseProps>,
-  sun: SunMediumIcon as unknown as React.ComponentType<IconBaseProps>,
-  moon: MoonIcon as unknown as React.ComponentType<IconBaseProps>,
-  send: SendIcon as unknown as React.ComponentType<IconBaseProps>,
-  check: CheckIcon as unknown as React.ComponentType<IconBaseProps>,
-  "rotate-ccw": RefreshCwIcon as unknown as React.ComponentType<IconBaseProps>,
-  mail: MailIcon as unknown as React.ComponentType<IconBaseProps>,
-  phone: PhoneIcon as unknown as React.ComponentType<IconBaseProps>,
-  "message-square": MessageSquareIcon as unknown as React.ComponentType<IconBaseProps>,
-  x: XIcon as unknown as React.ComponentType<IconBaseProps>,
-  menu: MenuIcon as unknown as React.ComponentType<IconBaseProps>,
-  grid: LayoutGridIcon as unknown as React.ComponentType<IconBaseProps>,
-  "chevron-down": ChevronDownIcon as unknown as React.ComponentType<IconBaseProps>,
-  "chevron-right": ChevronRightIcon as unknown as React.ComponentType<IconBaseProps>,
-  "external-link": ExternalLinkIcon as unknown as React.ComponentType<IconBaseProps>,
-  zap: ZapIcon as unknown as React.ComponentType<IconBaseProps>,
-  pencil: PencilIcon as unknown as React.ComponentType<IconBaseProps>,
-  "list-checks": ListChecksIcon as unknown as React.ComponentType<IconBaseProps>,
-  globe: GlobeIcon as unknown as React.ComponentType<IconBaseProps>,
-  smartphone: SmartphoneIcon as unknown as React.ComponentType<IconBaseProps>,
-  laptop: LaptopIcon as unknown as React.ComponentType<IconBaseProps>,
-  cpu: CpuIcon as unknown as React.ComponentType<IconBaseProps>,
-  "help-circle": InfoIcon as unknown as React.ComponentType<IconBaseProps>,
-  folder: FolderIcon as unknown as React.ComponentType<IconBaseProps>,
-  sliders: SlidersHorizontalIcon as unknown as React.ComponentType<IconBaseProps>,
-  search: SearchIcon as unknown as React.ComponentType<IconBaseProps>,
-  code: CodeIcon as unknown as React.ComponentType<IconBaseProps>,
-  contact: ContactIcon as unknown as React.ComponentType<IconBaseProps>,
-  play: PlayIcon as unknown as React.ComponentType<IconBaseProps>,
-  refresh: RefreshCwIcon as unknown as React.ComponentType<IconBaseProps>,
-};
-
 export function AnimatedIcon({
-  name = "sparkles",
   icon,
   size = 16,
   className,
@@ -110,7 +24,7 @@ export function AnimatedIcon({
   style,
   ...props
 }: AnimatedIconProps) {
-  const IconComponent = (icon || ICON_COMPONENT_MAP[name]) as React.ElementType<IconBaseProps>;
+  const IconComponent = icon as React.ElementType<IconBaseProps>;
   const iconRef = useRef<AnimateIconHandle>(null);
   const containerRef = useRef<HTMLSpanElement>(null);
 
@@ -237,7 +151,6 @@ export function AnimatedIcon({
     <span
       ref={containerRef}
       data-slot="animated-icon"
-      data-icon-name={name}
       className={cn(
         "animated-icon-frame inline-flex items-center justify-center shrink-0 select-none",
         className

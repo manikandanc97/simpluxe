@@ -7,6 +7,10 @@ import { m as motion } from "motion/react";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { Button } from "@/components/ui/button";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
+import { MenuIcon } from "@animateicons/react/lucide/menu-icon";
+import { PhoneIcon } from "@animateicons/react/lucide/phone-icon";
+import { XIcon } from "@animateicons/react/lucide/x-icon";
 import { useLead } from "@/components/leads/lead-provider";
 import {
   NAV_ITEMS,
@@ -137,7 +141,7 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
           >
             <span>{NAVBAR_CONTENT.ctaText}</span>
             <AnimatedIcon
-              name="arrow-up-right"
+              icon={ArrowUpRightIcon}
               size={14}
               className="shrink-0 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
@@ -151,7 +155,7 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
             className="inline-flex size-10 items-center justify-center rounded-xl bg-primary text-white shadow-sm outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:hidden"
           >
-            <AnimatedIcon name="phone" size={18} />
+            <AnimatedIcon icon={PhoneIcon} size={18} />
           </motion.a>
 
           <motion.button
@@ -169,7 +173,7 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
               transition={{ type: "spring", stiffness: 420, damping: 28 }}
               className="inline-flex"
             >
-              <AnimatedIcon name={mobileOpen ? "x" : "menu"} size={20} />
+              <AnimatedIcon icon={mobileOpen ? XIcon : MenuIcon} size={20} />
             </motion.span>
           </motion.button>
         </div>

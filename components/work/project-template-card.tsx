@@ -9,9 +9,10 @@ import { WORK_VIEW_COPY } from "@/lib/data/projects";
 
 interface ProjectTemplateCardProps {
   project: Project;
+  priority?: boolean;
 }
 
-export function ProjectTemplateCard({ project }: ProjectTemplateCardProps) {
+export function ProjectTemplateCard({ project, priority = false }: ProjectTemplateCardProps) {
   return (
     <article
       className="project-card group flex flex-col overflow-hidden rounded-xl border border-surface-elevated bg-white shadow-card transition-all duration-300 hover:border-primary/30 hover:shadow-xl"
@@ -41,11 +42,17 @@ export function ProjectTemplateCard({ project }: ProjectTemplateCardProps) {
       <div className="project-screenshot-window relative bg-slate-100">
         {project.previewImage ? (
           <ThemeImage
-            src={cloudinaryImageUrl(project.previewImage)}
+            src={cloudinaryImageUrl(project.previewImage, {
+              width: 750,
+              height: 1050,
+              crop: "fill",
+              gravity: "north",
+            })}
             alt={WORK_VIEW_COPY.previewAlt(project.name)}
-            width={project.previewImage.width}
-            height={project.previewImage.height}
-            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            width={750}
+            height={1050}
+            priority={priority}
+            sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 384px"
             variant="window"
             containerClassName="w-full relative"
             skeletonClassName="h-80 sm:h-88 top-0"

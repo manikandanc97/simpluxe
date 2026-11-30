@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m as motion } from "motion/react";
-import { AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon";
+import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
+import { BriefcaseIcon } from "@animateicons/react/lucide/briefcase-icon";
+import { ChevronDownIcon } from "@animateicons/react/lucide/chevron-down-icon";
+import { HouseIcon } from "@animateicons/react/lucide/house-icon";
+import { InfoIcon } from "@animateicons/react/lucide/info-icon";
+import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
+import { MailIcon } from "@animateicons/react/lucide/mail-icon";
+import { PencilIcon } from "@animateicons/react/lucide/pencil-icon";
 import { Button } from "@/components/ui/button";
 import {
   NAV_ITEMS,
@@ -20,14 +28,14 @@ interface NavbarMobileMenuProps {
   onStartProject: () => void;
 }
 
-const MOBILE_NAV_ICONS: Record<string, AnimatedIconName> = {
-  "/": "home",
-  "/creations": "briefcase",
-  "/expertise": "layers",
-  "/inside": "info",
-  "/insights": "pencil",
-  "/connect": "mail",
-};
+const MOBILE_NAV_ICONS = {
+  "/": HouseIcon,
+  "/creations": BriefcaseIcon,
+  "/expertise": LayersIcon,
+  "/inside": InfoIcon,
+  "/insights": PencilIcon,
+  "/connect": MailIcon,
+} as const;
 
 export function NavbarMobileMenu({
   isOpen,
@@ -103,7 +111,7 @@ export function NavbarMobileMenu({
                                 isActive ? "bg-primary text-white" : "bg-primary/10 text-primary"
                               )}
                             >
-                              <AnimatedIcon name="layers" size={16} />
+                              <AnimatedIcon icon={LayersIcon} size={16} />
                             </span>
                             <span>{item.label}</span>
                           </span>
@@ -112,7 +120,7 @@ export function NavbarMobileMenu({
                             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                             className="inline-flex shrink-0"
                           >
-                            <AnimatedIcon name="chevron-down" size={15} />
+                            <AnimatedIcon icon={ChevronDownIcon} size={15} />
                           </motion.span>
                         </button>
                       ) : (
@@ -133,7 +141,7 @@ export function NavbarMobileMenu({
                               isActive ? "bg-primary text-white" : "bg-primary/10 text-primary"
                             )}
                           >
-                            <AnimatedIcon name={MOBILE_NAV_ICONS[item.route] ?? "home"} size={16} />
+                            <AnimatedIcon icon={MOBILE_NAV_ICONS[item.route as keyof typeof MOBILE_NAV_ICONS] ?? HouseIcon} size={16} />
                           </span>
                           <span>{item.label}</span>
                         </Link>
@@ -213,7 +221,7 @@ export function NavbarMobileMenu({
                 >
                   <span>{NAVBAR_CONTENT.ctaText}</span>
                   <AnimatedIcon
-                    name="arrow-up-right"
+                    icon={ArrowUpRightIcon}
                     size={15}
                     className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />

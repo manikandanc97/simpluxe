@@ -87,7 +87,7 @@ function ProjectResults({ initialFilter, projects }: { initialFilter: string; pr
           ) : (
             <motion.div
               key={activeFilter + searchQuery + sortOption}
-              initial="hidden"
+              initial={false}
               animate="visible"
               exit="hidden"
               variants={{
@@ -99,8 +99,8 @@ function ProjectResults({ initialFilter, projects }: { initialFilter: string; pr
               }}
               className="grid grid-cols-1 gap-6 items-stretch md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
             >
-              {filteredProjects.map((project) => (
-                <ProjectTemplateCard key={project.id} project={project} />
+              {filteredProjects.map((project, index) => (
+                <ProjectTemplateCard key={project.id} project={project} priority={index === 0} />
               ))}
             </motion.div>
           )}

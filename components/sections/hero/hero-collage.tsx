@@ -61,6 +61,7 @@ function ShowcaseSideCard({
         sizes="(max-width: 1023px) 240px, 320px"
         className="object-cover object-center"
         loading={loading}
+        fetchPriority="low"
       />
     </div>
   );
@@ -84,7 +85,6 @@ export function HeroCollage() {
           src={HERO_SHOWCASE_IMAGES.pagoda}
           alt={HERO_SHOWCASE_COPY.cardTitles.pagoda}
           className="hero-card-inner-left z-20"
-          loading="eager"
         />
 
         <div className="hero-card-center absolute z-30 overflow-hidden rounded-3xl border border-slate-200/90 bg-white sm:rounded-4xl">
@@ -93,7 +93,8 @@ export function HeroCollage() {
             alt={HERO_SHOWCASE_COPY.cardTitles.studio}
             fill
             preload
-            sizes="(max-width: 1023px) 100vw, 960px"
+            fetchPriority="high"
+            sizes="(max-width: 639px) 75vw, (max-width: 1023px) 70vw, 960px"
             className="object-cover object-center"
           />
         </div>
@@ -102,7 +103,6 @@ export function HeroCollage() {
           src={HERO_SHOWCASE_IMAGES.gradient}
           alt={HERO_SHOWCASE_COPY.cardTitles.gradient}
           className="hero-card-inner-right z-20"
-          loading="eager"
         />
         <ShowcaseSideCard
           src={HERO_SHOWCASE_IMAGES.creator}

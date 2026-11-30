@@ -27,7 +27,7 @@ export function PageHero({
       <Container className="py-12 sm:py-16 lg:py-20">
         <motion.div
           variants={staggerContainer(0.08, 0.1)}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="flex flex-col items-center gap-8 text-center sm:gap-10"
         >

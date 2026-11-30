@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { SearchIcon } from "@animateicons/react/lucide/search-icon";
 import { AnimatedX } from "@/components/ui/animated-icons/convenience-icons";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ export function SearchInput({
   return (
     <div data-animated-icon-target className={cn("relative w-full", className)}>
       <AnimatedIcon
-        name="search"
+        icon={SearchIcon}
         size={15}
         aria-hidden="true"
         className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"

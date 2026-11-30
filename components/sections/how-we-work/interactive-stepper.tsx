@@ -10,6 +10,9 @@ import {
   STEPS,
 } from "@/lib/data/how-we-work";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ArrowRightIcon } from "@animateicons/react/lucide/arrow-right-icon";
+import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
+import { CheckIcon } from "@animateicons/react/lucide/check-icon";
 import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
@@ -85,7 +88,7 @@ function StepSelector({
                 isActive ? "bg-primary text-white" : "text-muted-foreground/60"
               )}
             >
-              <AnimatedIcon name="arrow-right" size={15} />
+              <AnimatedIcon icon={ArrowRightIcon} size={15} />
             </span>
 
             {/* Active step dynamic progress line */}
@@ -282,7 +285,7 @@ export function InteractiveStepper() {
                   : STEP_NARRATIVE_COPY.nextStep(currentStep.nextStepName)}
               </span>
               <AnimatedIcon
-                name={activeStepIndex === STEPS.length - 1 ? "arrow-up-right" : "arrow-right"}
+                icon={activeStepIndex === STEPS.length - 1 ? ArrowUpRightIcon : ArrowRightIcon}
                 size={16}
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
@@ -295,7 +298,7 @@ export function InteractiveStepper() {
         {HOW_WE_WORK_TRUST_POINTS.map((point) => (
           <div key={point} className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
             <span aria-hidden="true" className="text-primary">
-              <AnimatedIcon name="check" size={15} />
+              <AnimatedIcon icon={CheckIcon} size={15} />
             </span>
             <span>{point}</span>
           </div>

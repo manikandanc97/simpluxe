@@ -1,8 +1,21 @@
 import { TECH_CATEGORY_TABS_COPY } from "@/lib/data/tech-stack";
 
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { CpuIcon } from "@animateicons/react/lucide/cpu-icon";
+import { LaptopIcon } from "@animateicons/react/lucide/laptop-icon";
+import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
+import { PaletteIcon } from "@animateicons/react/lucide/palette-icon";
+import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
 import { CATEGORIES, CATEGORY_ICONS, type Category } from "@/lib/data/tech-stack";
 import { m as motion } from "motion/react";
+
+const TECH_TAB_ICONS = {
+  laptop: LaptopIcon,
+  smartphone: SmartphoneIcon,
+  cpu: CpuIcon,
+  layers: LayersIcon,
+  palette: PaletteIcon,
+} as const;
 
 const SPRING = { type: "spring" as const, stiffness: 340, damping: 28 };
 
@@ -54,7 +67,7 @@ export function CategoryTabs({
 
               {/* Category Icon */}
               <AnimatedIcon
-                name={Icon}
+                icon={TECH_TAB_ICONS[Icon as keyof typeof TECH_TAB_ICONS] ?? LaptopIcon}
                 size={15}
                 className={`relative z-10 ${
                   isActive ? "text-white" : "text-slate-500"

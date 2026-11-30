@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { RefreshCwIcon } from "@animateicons/react/lucide/refresh-cw-icon";
 import { ERROR_COPY } from "@/lib/data/ui";
 
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export default function ErrorPage({
           {ERROR_COPY.weEncounteredAnUnexpectedError}</p>
       </div>
       <Button onClick={() => reset()} className="gap-2">
-        <AnimatedIcon name="refresh" size={16} />
+        <AnimatedIcon icon={RefreshCwIcon} size={16} />
         <span>{ERROR_COPY.tryAgain}</span>
       </Button>
     </div>

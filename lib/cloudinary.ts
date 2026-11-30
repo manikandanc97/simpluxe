@@ -8,6 +8,9 @@ interface CloudinaryAsset {
 
 interface CloudinaryDeliveryOptions {
   width: number;
+  height?: number;
+  crop?: "limit" | "fill";
+  gravity?: "north" | "center";
   format?: "auto" | "png";
   quality?: "auto" | "auto:eco";
 }
@@ -18,9 +21,17 @@ export function cloudinaryImageUrl(
 ) {
   const normalizedPublicId = publicId.replace(/^\/+/, "");
   const versionSegment = version ? `${version.replace(/^v?/, "v")}/` : "";
-  const transformation = options
-    ? `c_limit,w_${options.width}/f_${options.format ?? "auto"}/q_${options.quality ?? "auto:eco"}/`
-    : "";
+  let transformation = "";
+  if (options) {
+    const crop = options.crop ?? "limit";
+    const dimensions = [
+      `c_${crop}`,
+      `w_${options.width}`,
+      options.height ? `h_${options.height}` : null,
+      options.gravity ? `g_${options.gravity}` : null,
+    ].filter(Boolean).join(",");
+    transformation = `${dimensions}/f_${options.format ?? "auto"}/q_${options.quality ?? "auto:eco"}/`;
+  }
   return `${deliveryBaseUrl}/${transformation}${versionSegment}${normalizedPublicId}`;
 }
 

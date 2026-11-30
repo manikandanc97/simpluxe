@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ChevronDownIcon } from "@animateicons/react/lucide/chevron-down-icon";
 import {
   NAVBAR_SERVICES_MENU_COPY,
   type NavItem,
@@ -63,7 +64,7 @@ export function NavbarServicesMenu({ item, pathname }: NavbarServicesMenuProps) 
       >
         <span>{item.label}</span>
         <AnimatedIcon
-          name="chevron-down"
+          icon={ChevronDownIcon}
           size={13}
           className={cn("transition-transform", menuOpen && "rotate-180")}
         />

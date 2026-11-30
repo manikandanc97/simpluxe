@@ -1,4 +1,6 @@
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ArrowLeftIcon } from "@animateicons/react/lucide/arrow-left-icon";
+import { ArrowRightIcon } from "@animateicons/react/lucide/arrow-right-icon";
 import { INSIGHTS_PAGE_COPY } from "@/lib/data/insights";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +37,7 @@ export function Pagination({
           )}
           aria-label={INSIGHTS_PAGE_COPY.firstPage}
         >
-          <AnimatedIcon name="arrow-left" size={13} />
+          <AnimatedIcon icon={ArrowLeftIcon} size={13} />
           <span className="hidden sm:inline">{INSIGHTS_PAGE_COPY.firstPage}</span>
         </button>
 
@@ -70,7 +72,7 @@ export function Pagination({
           aria-label={INSIGHTS_PAGE_COPY.lastPage}
         >
           <span className="hidden sm:inline">{INSIGHTS_PAGE_COPY.lastPage}</span>
-          <AnimatedIcon name="arrow-right" size={13} />
+          <AnimatedIcon icon={ArrowRightIcon} size={13} />
         </button>
       </div>
     </nav>

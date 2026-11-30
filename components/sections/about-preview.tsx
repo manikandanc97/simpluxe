@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
 import { HOME_ABOUT_CONTENT } from "@/lib/data/about";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +34,7 @@ export function AboutPreview() {
             >
               {HOME_ABOUT_CONTENT.cta}
               <AnimatedIcon
-                name="arrow-up-right"
+                icon={ArrowUpRightIcon}
                 size={16}
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
