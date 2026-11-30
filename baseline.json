@@ -1,0 +1,31 @@
+{
+  "commitSha": "df6737feb483c74d7382c4b07a7c634dc97db129",
+  "updatedAt": "2026-11-30T13:28:55.513Z",
+  "lastSubmission": {
+    "totalUrls": 19,
+    "statuses": [
+      202
+    ]
+  },
+  "fingerprints": {
+    "https://simpluxe.in": "a93523c72cbf31971a340584ed196b6e75ecc12a48cc2cdb29c8c152e4bfdf5c",
+    "https://simpluxe.in/creations": "13d8399f0610706b748d3e01b85c914c3e404a6c571df05e4543ab3550e094da",
+    "https://simpluxe.in/expertise": "7909477e1146a6e607b834e6e93a5e31d2cfe1ac80197e580ea774fde3e1941a",
+    "https://simpluxe.in/expertise/web-development": "68820bf62bf129a71b05276378e8eeed47e80066306ac096f7f7582ce6e5e096",
+    "https://simpluxe.in/expertise/web-application-development": "3e0df8d10695f71ad6eb0f824723b9ef764b14ba0748e019061cde219b1581e1",
+    "https://simpluxe.in/expertise/ecommerce-development": "ccae246344544b87a7ef8d75ab0f2a3eedfbc16d0e9c86c160dfb93cd83dd171",
+    "https://simpluxe.in/expertise/mobile-app-development": "91fb0b1fdf12a71c3457075ff47189ca331fe8572d8d1c58687a967df6827a1f",
+    "https://simpluxe.in/expertise/saas-development": "8eaaa1411bc893180b3cc877d71a23640cb0988ea8619d57d428dccc21508680",
+    "https://simpluxe.in/expertise/brand-identity": "c308981851fb5525834de05182d95892785dcefdb7c6d4b56f10825f8b37e266",
+    "https://simpluxe.in/expertise/ui-ux-design": "bd58ace4911b05694894de3eea2785fd0242c19614913469ae391ef22ee28aa0",
+    "https://simpluxe.in/expertise/custom-software-development": "3bbfab7ba2a03b1356e5313d0927ad711476984d5eb773515360e0095bfe15a8",
+    "https://simpluxe.in/inside": "10a58bddd4708a1869addd318f0356cc70e6ef3c899466e4bbb53e0094c1027a",
+    "https://simpluxe.in/connect": "055c14738558fc4e750852f0b578f5beaf8b73ae419d2a32877c20e26023ffb2",
+    "https://simpluxe.in/insights": "d9a2e939830dd345a4f17d0acd5d7e08605a96090ff59c262535cad08ea3ab49",
+    "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "d494b94e70615bb5e80e51e773b5fbe2418ebedf1d49c25f9e065fb530bf598c",
+    "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "90ddad030a447d2029d17d2dfd88345006f730b70f7a4f8a32d8304bda15f4e5",
+    "https://simpluxe.in/lab": "3a90885cd71cba27cc204f6c482eb2900313632501128d19668fffcb554ba15d",
+    "https://simpluxe.in/privacy": "a0883001e720402972e562be5b385b632a6cca75c811de2daa468c2eb39a8fd3",
+    "https://simpluxe.in/terms": "2f651b730e864aca4e6c0b0ff2020a3ba133a25d259683e8a15c4a0b90ec1b7c"
+  }
+}
