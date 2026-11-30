@@ -26,7 +26,7 @@ export function ServiceDetailView({
         heading={
           <>
             {seo.heading}.{" "}
-            <span className="text-white/80">
+            <span className="text-white/95">
               {SERVICE_DETAIL_PAGE_COPY.craftsmanship}
             </span>
           </>
@@ -34,7 +34,12 @@ export function ServiceDetailView({
         description={seo.description}
       />
       <Explorer service={service} />
-      <ServiceFaq faqs={service.faqs} relatedServices={relatedServices} />
+      <ServiceFaq
+        serviceId={service.id}
+        serviceName={service.name}
+        faqs={service.faqs}
+        relatedServices={relatedServices}
+      />
     </>
   );
 }

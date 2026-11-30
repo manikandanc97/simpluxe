@@ -17,7 +17,7 @@ export function InsightsView() {
         heading={
           <>
             {INSIGHTS_PAGE_COPY.heroTitle}{" "}
-            <span className="text-sky-200">{INSIGHTS_PAGE_COPY.heroHighlight}</span>
+            <span className="text-white/95">{INSIGHTS_PAGE_COPY.heroHighlight}</span>
           </>
         }
         description={INSIGHTS_PAGE_COPY.heroDescription}
