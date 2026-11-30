@@ -14,6 +14,7 @@
     "check:google-reviews": "node scripts/check-google-reviews.cjs",
     "check:unused": "knip --no-progress",
     "typecheck": "tsc --noEmit",
+    "test:indexnow": "node --test scripts/indexnow-test.mjs",
     "check": "npm run lint && npm run check:copy && npm run check:consistency && npm run typecheck && npm run check:unused"
   },
   "dependencies": {

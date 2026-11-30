@@ -1,0 +1,64 @@
+name: IndexNow Production Sync
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync-indexnow:
+    name: Verify Production & Notify IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle for fingerprinting
+        run: npm run build
+
+      - name: Checkout IndexNow state branch
+        shell: bash
+        run: |
+          git fetch origin indexnow-state || true
+          if git show-ref --verify --quiet refs/remotes/origin/indexnow-state; then
+            git worktree add .indexnow-state origin/indexnow-state
+          else
+            git worktree add --orphan -b indexnow-state .indexnow-state
+          fi
+
+      - name: Run IndexNow diff and submission
+        id: sync
+        run: node scripts/indexnow-sync.mjs --mode=ci --state-dir=.indexnow-state --commit=${{ github.sha }}
+
+      - name: Persist IndexNow baseline and pending state
+        if: always()
+        shell: bash
+        run: |
+          if [ -d ".indexnow-state" ]; then
+            cd .indexnow-state
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(indexnow): update state for ${{ github.sha }}"
+              git push origin HEAD:indexnow-state
+            fi
+          fi

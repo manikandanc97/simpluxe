@@ -72,11 +72,20 @@ for (const file of sources) {
   visit(ast);
 }
 
+const VERIFICATION_FILES = new Set([
+  "BingSiteAuth.xml",
+  "2323d31fba0f4792880ca570c95450b9.txt",
+]);
+
 for (const file of publicFiles) {
-  if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z0-9]+$/.test(path.basename(file))) {
-    failures.push(`${file}: use lowercase kebab-case asset filenames`);
+  const isRootVerificationFile =
+    path.dirname(file) === "public" && VERIFICATION_FILES.has(path.basename(file));
+  if (!isRootVerificationFile) {
+    if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z0-9]+$/.test(path.basename(file))) {
+      failures.push(`${file}: use lowercase kebab-case asset filenames`);
+    }
+    if (!referencedAssets.has(file)) failures.push(`${file}: public asset has no source reference`);
   }
-  if (!referencedAssets.has(file)) failures.push(`${file}: public asset has no source reference`);
   const hash = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
   if (assetHashes.has(hash)) failures.push(`${file}: duplicates ${assetHashes.get(hash)}`);
   else assetHashes.set(hash, file);
