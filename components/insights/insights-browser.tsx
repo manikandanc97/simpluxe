@@ -98,10 +98,15 @@ export function InsightsBrowser({ posts }: { posts: readonly PublishedInsightPos
         {paginatedInsights.length > 0 ? (
           <>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {paginatedInsights.map((post) => {
+              {paginatedInsights.map((post, displayIndex) => {
                 const overallIndex = posts.findIndex((item) => item.slug === post.slug);
                 return (
-                  <InsightCard key={post.slug} post={post} index={overallIndex} />
+                  <InsightCard
+                    key={post.slug}
+                    post={post}
+                    index={overallIndex}
+                    priority={displayIndex === 0}
+                  />
                 );
               })}
             </div>

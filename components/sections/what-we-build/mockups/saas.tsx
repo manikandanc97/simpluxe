@@ -74,10 +74,9 @@ export function SaaSProductsMockup({ isActive }: { isActive?: boolean }) {
               }`}
             >
               {isCurrent && (
-                <motion.div
-                  layoutId="saas-tab-pill"
-                  className="absolute inset-0 bg-white rounded-md shadow-2xs border border-black/5"
-                  transition={{ type: "spring", stiffness: 450, damping: 30 }}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-white rounded-md shadow-2xs border border-black/5 transition-opacity duration-200"
                 />
               )}
               <span className="relative z-10">{tab.label}</span>

@@ -63,11 +63,9 @@ function StepSelector({
             )}
           >
             {isActive && (
-              <motion.span
-                layoutId="how-we-work-active-step"
+              <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-xl border border-primary/25 bg-primary/10 shadow-2xs"
-                transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                className="absolute inset-0 rounded-xl border border-primary/25 bg-primary/10 shadow-2xs transition-opacity duration-200"
               />
             )}
             <span className="relative z-10 text-xs font-medium tabular-nums lg:text-sm">

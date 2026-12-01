@@ -57,7 +57,7 @@ export function GoogleReviews() {
   return (
     <Section
       id="google-reviews"
-      className="border-y border-border/60 bg-slate-50 font-satoshi"
+      className="cv-auto border-y border-border/60 bg-slate-50 font-satoshi"
       aria-labelledby="google-reviews-heading"
     >
       <Container className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-12 xl:gap-16">

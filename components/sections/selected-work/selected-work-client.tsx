@@ -127,7 +127,7 @@ export function SelectedWorkClient({
       id="selected-work"
       aria-labelledby="selected-work-heading"
       ref={heroRef}
-      className="relative overflow-hidden bg-background py-16 sm:py-20 lg:py-24"
+      className="cv-auto relative overflow-hidden bg-background py-16 sm:py-20 lg:py-24"
     >
       <Container className="relative flex flex-col items-center gap-6 sm:gap-10 lg:gap-12">
         <div className="w-full max-w-4xl">
@@ -317,7 +317,6 @@ export function SelectedWorkClient({
                         sizes="(max-width: 1023px) 100vw, 72vw"
                         variant="showcase"
                         className="object-cover object-top"
-                        priority={activeProjectIndex === 0}
                       />
                     </motion.div>
                   </AnimatePresence>

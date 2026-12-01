@@ -3,8 +3,6 @@ import { z } from "zod";
 
 import { PROJECT_TYPES } from "@/lib/data/leads";
 
-export { PROJECT_TYPES };
-
 const LEAD_SOURCES = [
   "cta",
   "cta-schedule",

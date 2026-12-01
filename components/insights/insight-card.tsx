@@ -1,6 +1,5 @@
-import { getInsightIcon, InsightCover } from "@/components/insights/insight-cover";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
-import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
+import { getInsightIconName, InsightCover } from "@/components/insights/insight-cover";
+import { StaticIcon } from "@/components/ui/static-icon";
 import { INSIGHTS_PAGE_COPY } from "@/lib/data/insights";
 import type { PublishedInsightPost } from "@/types/insight";
 import Link from "next/link";
@@ -8,9 +7,10 @@ import Link from "next/link";
 interface InsightCardProps {
   index: number;
   post: PublishedInsightPost;
+  priority?: boolean;
 }
 
-export function InsightCard({ index, post }: InsightCardProps) {
+export function InsightCard({ index, post, priority }: InsightCardProps) {
   const primaryTakeaway = post.takeaways?.[0];
   const articleHref = INSIGHTS_PAGE_COPY.articlePath(post.slug);
 
@@ -28,6 +28,7 @@ export function InsightCard({ index, post }: InsightCardProps) {
         <InsightCover
           index={index}
           post={post}
+          priority={priority}
           variant="card"
         />
 
@@ -36,7 +37,7 @@ export function InsightCard({ index, post }: InsightCardProps) {
           {/* Metadata: Category & Reading Time */}
           <div className="flex items-center justify-between text-xs">
             <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
-              <AnimatedIcon icon={getInsightIcon(post.icon)} size={14} />
+              <StaticIcon name={getInsightIconName(post.icon)} size={14} />
               {post.category}
             </span>
             <span className="font-mono text-2xs uppercase tracking-wider text-muted-foreground">
@@ -76,8 +77,8 @@ export function InsightCard({ index, post }: InsightCardProps) {
 
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors duration-200 group-hover:text-primary-hover">
           <span>{INSIGHTS_PAGE_COPY.readArticle}</span>
-          <AnimatedIcon
-            icon={ArrowUpRightIcon}
+          <StaticIcon
+            name="arrow-up-right"
             size={14}
             className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />

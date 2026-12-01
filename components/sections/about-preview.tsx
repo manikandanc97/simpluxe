@@ -3,8 +3,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
-import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
+import { StaticIcon } from "@/components/ui/static-icon";
 import { HOME_ABOUT_CONTENT } from "@/lib/data/about";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +12,7 @@ export function AboutPreview() {
     <Section
       id="about-simpluxe"
       aria-labelledby="about-simpluxe-heading"
-      className="border-b border-slate-200 bg-background font-satoshi"
+      className="cv-auto border-b border-slate-200 bg-background font-satoshi"
     >
       <Container className="flex flex-col gap-6 sm:gap-10 lg:gap-12">
         <div className="flex flex-col items-center gap-6 text-center">
@@ -33,8 +32,8 @@ export function AboutPreview() {
               className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group")}
             >
               {HOME_ABOUT_CONTENT.cta}
-              <AnimatedIcon
-                icon={ArrowUpRightIcon}
+              <StaticIcon
+                name="arrow-up-right"
                 size={16}
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />

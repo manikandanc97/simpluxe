@@ -16,15 +16,10 @@ import {
   FloatingTextarea,
 } from "@/components/ui/floating-field";
 import { FormField, FormMessage } from "@/components/ui/form";
-import { LEAD_FORM_COPY } from "@/lib/data/leads";
+import { LEAD_FORM_COPY, LEAD_SCHEMA_COPY, PROJECT_TYPES } from "@/lib/data/leads";
 import { SITE } from "@/lib/data/site";
 import { submitLead } from "@/lib/leads/actions";
-import {
-  leadSchema,
-  PROJECT_TYPES,
-  type LeadInput,
-  type LeadState,
-} from "@/lib/leads/schema";
+import type { LeadInput, LeadState } from "@/lib/leads/schema";
 import { getTurnstileSiteKey } from "@/lib/leads/turnstile";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics/events";
 import { LeadSuccess } from "./lead-success";
@@ -40,25 +35,56 @@ const initialState: LeadState = {
   ok: false,
 };
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^\+?[\d\s().-]+$/;
+
 /**
- * Validates the form data against the shared lead schema.
- * Extracts field-level validation errors for immediate inline feedback.
+ * Validates the form data on the client without bundling Zod.
+ * Server-side validation still enforces the full Zod leadSchema.
  */
 function validateLeadForm(form: HTMLFormElement): Record<string, string[]> {
   const data = new FormData(form);
-  const result = leadSchema.safeParse({
-    ...Object.fromEntries(data),
-    consent: data.get("consent") === "true" || data.get("consent") === "on",
-  });
-
-  if (result.success) return {};
-
+  const str = (key: string) => String(data.get(key) ?? "").trim();
   const errors: Record<string, string[]> = {};
-  for (const [field, messages] of Object.entries(result.error.flatten().fieldErrors)) {
-    if (messages && messages.length > 0) {
-      errors[field] = messages;
-    }
+
+  const firstName = str("firstName");
+  if (firstName.length < 2) errors.firstName = [LEAD_SCHEMA_COPY.firstNameMustBeAtLeast];
+  else if (firstName.length > 50) errors.firstName = [LEAD_SCHEMA_COPY.firstNameMustBeLessThan];
+
+  const lastName = str("lastName");
+  if (lastName.length < 1) errors.lastName = [LEAD_SCHEMA_COPY.lastNameIsRequired];
+  else if (lastName.length > 50) errors.lastName = [LEAD_SCHEMA_COPY.lastNameMustBeLessThan];
+
+  const email = str("email");
+  if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+    errors.email = [LEAD_SCHEMA_COPY.pleaseEnterAValidEmailAddress];
   }
+
+  const phone = str("phone");
+  const phoneDigits = phone.replace(/\D/g, "").length;
+  if (!phone) errors.phone = [LEAD_SCHEMA_COPY.phoneRequired];
+  else if (phone.length > 30) errors.phone = [LEAD_SCHEMA_COPY.phoneNumberMustBeAtMost];
+  else if (!PHONE_PATTERN.test(phone) || phoneDigits < 7 || phoneDigits > 15) {
+    errors.phone = [LEAD_SCHEMA_COPY.invalidPhone];
+  }
+
+  const company = str("company");
+  if (company.length > 100) errors.company = [LEAD_SCHEMA_COPY.companyNameMustBeAtMost];
+
+  const projectType = str("projectType");
+  if (!(PROJECT_TYPES as readonly string[]).includes(projectType)) {
+    errors.projectType = [LEAD_SCHEMA_COPY.projectCategoryRequired];
+  }
+
+  const description = str("description");
+  if (description.length < 10) errors.description = [LEAD_SCHEMA_COPY.pleaseDescribeYourProjectInAt];
+  else if (description.length > 2000) errors.description = [LEAD_SCHEMA_COPY.descriptionMustBeLessThan2000];
+
+  const consent = data.get("consent");
+  if (consent !== "true" && consent !== "on") {
+    errors.consent = [LEAD_SCHEMA_COPY.consentIsRequired];
+  }
+
   return errors;
 }
 

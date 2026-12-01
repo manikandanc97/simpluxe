@@ -73,6 +73,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={cn("h-full antialiased", geist.variable, "font-sans")}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+      </head>
       <body className="flex flex-col min-h-full">
         {/* Skip to main content for accessibility */}
         <a

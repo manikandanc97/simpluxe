@@ -3,7 +3,6 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { m as motion } from "motion/react";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { Button } from "@/components/ui/button";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
@@ -32,15 +31,12 @@ const subscribeToScroll = (onChange: () => void) => {
 };
 const getScrolledSnapshot = () => window.scrollY > 20;
 const getServerSnapshot = () => false;
-const subscribeToMount = () => () => {};
-const getMountedSnapshot = () => true;
 
 export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
   const { openLead } = useLead();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const scrolled = useSyncExternalStore(subscribeToScroll, getScrolledSnapshot, getServerSnapshot);
-  const mounted = useSyncExternalStore(subscribeToMount, getMountedSnapshot, getServerSnapshot);
 
   const handleStart = () => {
     setMobileOpen(false);
@@ -49,7 +45,7 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
   };
 
   return (
-    <motion.header
+    <header
       role="banner"
       className={cn(
         "fixed inset-x-0 top-0 z-50 flex w-full flex-col items-center border-b font-satoshi transition-all duration-500",
@@ -57,13 +53,6 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
           ? "border-slate-200/60 bg-background/80 shadow-sm backdrop-blur-2xl backdrop-saturate-150"
           : "border-slate-200/40 bg-background/80 shadow-none backdrop-blur-2xl backdrop-saturate-150"
       )}
-      initial={{ y: -8, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={
-        mounted
-          ? { type: "spring", stiffness: 380, damping: 38, mass: 0.8 }
-          : { duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
-      }
       onKeyDown={(event) => {
         if (event.key === "Escape") setMobileOpen(false);
       }}
@@ -147,35 +136,32 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
             />
           </Button>
 
-          <motion.a
+          <a
             href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
             aria-label={SITE_NAVBAR_COPY.callUs}
             title={SITE.phone}
-            whileTap={{ scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="inline-flex size-10 items-center justify-center rounded-xl bg-primary text-white shadow-sm outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-xl bg-primary text-white shadow-sm outline-none transition-all hover:bg-primary/90 active:scale-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:hidden"
           >
             <AnimatedIcon icon={PhoneIcon} size={18} />
-          </motion.a>
+          </a>
 
-          <motion.button
+          <button
             type="button"
             aria-controls="mobile-navigation"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? SITE_NAVBAR_COPY.closeMenu : SITE_NAVBAR_COPY.openMenu}
             onClick={() => setMobileOpen((open) => !open)}
-            whileTap={{ scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-2xs transition-colors hover:border-primary/30 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-2xs transition-all hover:border-primary/30 hover:bg-secondary active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
           >
-            <motion.span
-              animate={{ rotate: mobileOpen ? 90 : 0, scale: mobileOpen ? 0.94 : 1 }}
-              transition={{ type: "spring", stiffness: 420, damping: 28 }}
-              className="inline-flex"
+            <span
+              className={cn(
+                "inline-flex transition-transform duration-200",
+                mobileOpen ? "rotate-90 scale-95" : "rotate-0 scale-100"
+              )}
             >
               <AnimatedIcon icon={mobileOpen ? XIcon : MenuIcon} size={20} />
-            </motion.span>
-          </motion.button>
+            </span>
+          </button>
         </div>
       </div>
 
@@ -185,6 +171,6 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
         pathname={pathname}
         onStartProject={handleStart}
       />
-    </motion.header>
+    </header>
   );
 }

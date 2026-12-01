@@ -12,7 +12,7 @@ const CategoryMatrix = dynamic(
 );
 export function TechStack() {
   return (
-    <Section id="tech-stack" className="overflow-hidden bg-white font-satoshi">
+    <Section id="tech-stack" className="cv-auto overflow-hidden bg-white font-satoshi">
       <Container className="relative z-10 flex flex-col gap-6 sm:gap-10 lg:gap-12">
         {/* ── Top Header ─────────────────────────────────────────────────────── */}
         <SectionHeader

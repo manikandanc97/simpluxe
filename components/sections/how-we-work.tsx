@@ -13,7 +13,7 @@ export function HowWeWork() {
     <Section
       id="how-we-work"
       aria-labelledby="how-we-work-heading"
-      className="relative z-10 border-y border-primary/25 bg-secondary"
+      className="cv-auto relative z-10 border-y border-primary/25 bg-secondary"
     >
       <Container>
         <InteractiveStepper />

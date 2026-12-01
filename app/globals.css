@@ -13,6 +13,11 @@
   animation: ocean-shimmer 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 @keyframes success-card-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }

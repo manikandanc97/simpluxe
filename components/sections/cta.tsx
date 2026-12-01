@@ -10,8 +10,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { CTA_CONTENT } from "@/lib/data/cta";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
-import { useRef } from "react";
-import { m as motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { m as motion } from "motion/react";
 import { staggerRevealProps, fadeUpItem } from "@/lib/motion";
 
 interface CTAProps {
@@ -20,18 +19,6 @@ interface CTAProps {
 
 export function CTA({ onStartProject }: CTAProps) {
   const { openLead } = useLead();
-  const sectionRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "center center"],
-  });
-
-  const rawScale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
-  const rawGlowOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 0.7]);
-  const scale = useSpring(rawScale, { stiffness: 100, damping: 24, mass: 0.4 });
-  const glowOpacity = useSpring(rawGlowOpacity, { stiffness: 100, damping: 24, mass: 0.4 });
 
   const handleStart = () => {
     if (onStartProject) onStartProject();
@@ -44,19 +31,15 @@ export function CTA({ onStartProject }: CTAProps) {
 
   return (
     <Section
-      ref={sectionRef}
       id="cta"
-      className="relative select-none overflow-hidden bg-primary text-primary-foreground"
+      className="cv-auto relative select-none overflow-hidden bg-primary text-primary-foreground"
     >
-      <motion.div
+      <div
         aria-hidden="true"
-        style={prefersReduced ? undefined : { opacity: glowOpacity }}
-        className="pointer-events-none absolute -right-20 -top-20 size-96 rounded-full bg-cyan-300/20 blur-3xl"
+        className="pointer-events-none absolute -right-20 -top-20 size-96 rounded-full bg-cyan-300/20 opacity-60 blur-3xl"
       />
       <Container size="default" className="relative z-10">
-        <motion.div
-          style={prefersReduced ? undefined : { scale }}
-        >
+        <div>
           <motion.div
             {...staggerRevealProps(0.14)}
             className="grid grid-cols-1 gap-10 items-center lg:grid-cols-12 lg:gap-12 xl:gap-16"
@@ -112,7 +95,7 @@ export function CTA({ onStartProject }: CTAProps) {
             </div>
           </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
       </Container>
     </Section>
   );

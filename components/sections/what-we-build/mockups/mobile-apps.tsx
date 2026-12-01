@@ -40,7 +40,7 @@ function TabBar({ active }: { active: number }) {
           <AnimatedIcon icon={tab.icon} size={14} />
           <span className="text-micro font-semibold">{tab.label}</span>
           {i === active && (
-            <motion.div layoutId="tab-dot" className="w-1 h-1 rounded-full bg-purple-700" />
+            <div aria-hidden="true" className="w-1 h-1 rounded-full bg-purple-700" />
           )}
         </motion.div>
       ))}

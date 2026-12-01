@@ -6,11 +6,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
-import { ArrowLeftIcon } from "@animateicons/react/lucide/arrow-left-icon";
-import { CheckIcon } from "@animateicons/react/lucide/check-icon";
-import { LightbulbIcon } from "@animateicons/react/lucide/lightbulb-icon";
-import { ListChecksIcon } from "@animateicons/react/lucide/list-checks-icon";
+import { StaticIcon } from "@/components/ui/static-icon";
 import { INSIGHTS, INSIGHTS_PAGE_COPY } from "@/lib/data/insights";
 import { cn } from "@/lib/utils";
 import type { InsightRichText, PublishedInsightPost } from "@/types/insight";
@@ -83,7 +79,7 @@ export function InsightDetailView({ post }: { post: PublishedInsightPost }) {
                 <div className="flex flex-col gap-6 rounded-3xl border border-primary-hover/50 bg-primary p-6 text-white shadow-luxury sm:p-8">
                   <div className="flex items-center gap-4">
                     <span className="flex size-12 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-white backdrop-blur-sm shadow-xs">
-                      <AnimatedIcon icon={LightbulbIcon} size={20} />
+                      <StaticIcon name="lightbulb" size={20} />
                     </span>
                     <h2 className="text-xl font-bold text-white sm:text-2xl">
                       {INSIGHTS_PAGE_COPY.keyTakeaways}
@@ -93,7 +89,7 @@ export function InsightDetailView({ post }: { post: PublishedInsightPost }) {
                     {post.takeaways.map((takeaway) => (
                       <li key={takeaway} className="flex items-start gap-4 text-sm leading-relaxed text-white/90 sm:text-base">
                         <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/20 font-mono text-xs font-bold text-white shadow-2xs">
-                          <AnimatedIcon icon={CheckIcon} size={13} />
+                          <StaticIcon name="check" size={13} />
                         </span>
                         <span>{takeaway}</span>
                       </li>
@@ -108,7 +104,7 @@ export function InsightDetailView({ post }: { post: PublishedInsightPost }) {
               >
                 <div className="flex items-center gap-3 border-b border-border pb-4">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <AnimatedIcon icon={ListChecksIcon} size={18} />
+                    <StaticIcon name="list-checks" size={18} />
                   </span>
                   <span className="text-sm font-bold tracking-wider text-heading">
                     {INSIGHTS_PAGE_COPY.articleContents}
@@ -261,7 +257,7 @@ export function InsightDetailView({ post }: { post: PublishedInsightPost }) {
                   href="/insights"
                   className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}
                 >
-                  <AnimatedIcon icon={ArrowLeftIcon} size={15} />
+                  <StaticIcon name="arrow-left" size={15} />
                   {INSIGHTS_PAGE_COPY.backToInsights}
                 </Link>
               </div>

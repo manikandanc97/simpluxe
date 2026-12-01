@@ -5,7 +5,7 @@ export const UDUMALPET_PLATFORM_COMPARISON_INSIGHT: InsightPost = {
   status: "published",
   slug: "website-vs-instagram-vs-whatsapp-udumalpet",
   title: "Website vs Instagram vs WhatsApp: What Should a Small Business in Udumalpet Choose?",
-  seoTitle: "Website vs Instagram vs WhatsApp: What Should a Small Business in Udumalpet Choose?",
+  seoTitle: "Website vs Instagram vs WhatsApp in Udumalpet | Simpluxe",
   seoDescription:
     "Compare websites, Instagram and WhatsApp for a small business in Udumalpet, including discovery, customer communication and enquiry needs.",
   excerpt:

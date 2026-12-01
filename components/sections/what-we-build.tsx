@@ -91,14 +91,24 @@ export function WhatWeBuild() {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    updateSliderState();
-    const resizeObserver = new ResizeObserver(updateSliderState);
+    let rafId = 0;
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        updateSliderState();
+      });
+    };
+
+    scheduleUpdate();
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
     resizeObserver.observe(slider);
-    slider.addEventListener("scroll", updateSliderState, { passive: true });
+    slider.addEventListener("scroll", scheduleUpdate, { passive: true });
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      slider.removeEventListener("scroll", updateSliderState);
+      slider.removeEventListener("scroll", scheduleUpdate);
     };
   }, [updateSliderState]);
 
@@ -148,7 +158,7 @@ export function WhatWeBuild() {
   };
 
   return (
-    <Section id="capabilities" className="overflow-hidden bg-white font-satoshi">
+    <Section id="capabilities" className="cv-auto overflow-hidden bg-white font-satoshi">
       <div className="relative flex flex-col gap-8 lg:gap-10">
         <Container>
           <motion.div

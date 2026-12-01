@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { COMMON } from "@/lib/data/common";
-import { fadeUp, staggerContainer } from "@/lib/motion";
 import Link from "next/link";
-import * as motion from "motion/react-m";
 
 interface PageHeroProps {
   breadcrumbs?: { href: string; label: ReactNode }[];
@@ -25,14 +23,8 @@ export function PageHero({
   return (
     <section className="w-full border-b border-primary-hover/30 text-white bg-luxury-banner">
       <Container className="py-12 sm:py-16 lg:py-20">
-        <motion.div
-          variants={staggerContainer(0.08, 0.1)}
-          initial={false}
-          animate="visible"
-          className="flex flex-col items-center gap-8 text-center sm:gap-10"
-        >
-          <motion.nav
-            variants={fadeUp}
+        <div className="flex flex-col items-center gap-8 text-center sm:gap-10">
+          <nav
             aria-label={COMMON.labels.breadcrumb}
             className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-white/75"
           >
@@ -59,36 +51,23 @@ export function PageHero({
             >
               {currentPage}
             </span>
-          </motion.nav>
+          </nav>
 
           <div className="flex w-full max-w-3xl flex-col items-center gap-4 text-center sm:gap-5">
             {eyebrow ? (
-              <motion.div
-                variants={fadeUp}
-                className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold tracking-widest text-sky-300"
-              >
+              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold tracking-widest text-sky-300">
                 {eyebrow}
-              </motion.div>
+              </div>
             ) : null}
-            <motion.h1
-              variants={fadeUp}
-              className="type-page-title text-white"
-            >
+            <h1 className="type-page-title text-white">
               {heading}
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base"
-            >
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
               {description}
-            </motion.p>
-            {children ? (
-              <motion.div variants={fadeUp}>
-                {children}
-              </motion.div>
-            ) : null}
+            </p>
+            {children ? <div>{children}</div> : null}
           </div>
-        </motion.div>
+        </div>
       </Container>
     </section>
   );

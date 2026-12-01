@@ -4,8 +4,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
-import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
+import { StaticIcon } from "@/components/ui/static-icon";
 import { INSIGHTS, INSIGHTS_PAGE_COPY } from "@/lib/data/insights";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +47,7 @@ export function InsightsView() {
             )}
           >
             {INSIGHTS_PAGE_COPY.contactAction}
-            <AnimatedIcon icon={ArrowUpRightIcon} size={16} />
+            <StaticIcon name="arrow-up-right" size={16} />
           </Link>
         </Container>
       </Section>

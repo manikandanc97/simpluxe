@@ -5,6 +5,7 @@ export const COMMON = {
   brand: {
     title: `${SITE.name} — ${SITE.tagline}`,
     homeLabel: `${SITE.name} Home`,
+    logoAlt: `${SITE.name} logo`,
     wordmarkLead: "Simp",
     wordmarkTrail: "luxe",
     subtitle: "Technologies",

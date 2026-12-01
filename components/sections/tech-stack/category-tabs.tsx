@@ -7,7 +7,6 @@ import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
 import { PaletteIcon } from "@animateicons/react/lucide/palette-icon";
 import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
 import { CATEGORIES, CATEGORY_ICONS, type Category } from "@/lib/data/tech-stack";
-import { m as motion } from "motion/react";
 
 const TECH_TAB_ICONS = {
   laptop: LaptopIcon,
@@ -16,8 +15,6 @@ const TECH_TAB_ICONS = {
   layers: LayersIcon,
   palette: PaletteIcon,
 } as const;
-
-const SPRING = { type: "spring" as const, stiffness: 340, damping: 28 };
 
 interface CategoryTabsProps {
   activeCategory: Category;
@@ -57,11 +54,10 @@ export function CategoryTabs({
             >
               {/* Active tab background */}
               {isActive && (
-                <motion.span
-                  layoutId="tech-active-pill"
+                <span
+                  aria-hidden="true"
                   className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary-hover via-primary-hover to-primary-hover"
                   style={{ zIndex: -1 }}
-                  transition={SPRING}
                 />
               )}
 

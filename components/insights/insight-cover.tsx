@@ -1,28 +1,20 @@
 import Image from "next/image";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
-import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
-import { GlobeIcon } from "@animateicons/react/lucide/globe-icon";
-import { LaptopIcon } from "@animateicons/react/lucide/laptop-icon";
-import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
-import { LightbulbIcon } from "@animateicons/react/lucide/lightbulb-icon";
-import { PaletteIcon } from "@animateicons/react/lucide/palette-icon";
-import { RefreshCwIcon } from "@animateicons/react/lucide/refresh-cw-icon";
-import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
+import { StaticIcon, type StaticIconName } from "@/components/ui/static-icon";
 import { cn } from "@/lib/utils";
 import type { PublishedInsightPost } from "@/types/insight";
 
-const INSIGHT_ICONS = {
-  globe: GlobeIcon,
-  laptop: LaptopIcon,
-  layers: LayersIcon,
-  lightbulb: LightbulbIcon,
-  palette: PaletteIcon,
-  refresh: RefreshCwIcon,
-  smartphone: SmartphoneIcon,
-} as const;
+const INSIGHT_ICONS: Record<string, StaticIconName> = {
+  globe: "globe",
+  laptop: "laptop",
+  layers: "layers",
+  lightbulb: "lightbulb",
+  palette: "palette",
+  refresh: "refresh",
+  smartphone: "smartphone",
+};
 
-export function getInsightIcon(name: PublishedInsightPost["icon"]) {
-  return INSIGHT_ICONS[name as keyof typeof INSIGHT_ICONS] ?? GlobeIcon;
+export function getInsightIconName(name: PublishedInsightPost["icon"]): StaticIconName {
+  return INSIGHT_ICONS[name] ?? "globe";
 }
 
 const TONE_STYLES: Record<PublishedInsightPost["tone"], string> = {
@@ -63,9 +55,10 @@ export function InsightCover({
               src={post.image}
               alt={post.imageAlt ?? post.title}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 100vw, 1280px"
+              sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1279px) calc(100vw - 3rem), 1216px"
               className="object-cover"
               priority={priority ?? true}
+              fetchPriority={priority === false ? undefined : "high"}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-dark/85 via-dark/30 to-dark/40" />
           </>
@@ -80,7 +73,7 @@ export function InsightCover({
         <div className="relative flex w-full flex-col justify-between gap-12">
           <div className="flex items-center justify-end">
             <span className="flex size-10 items-center justify-center rounded-2xl border border-white/20 bg-dark/60 text-white backdrop-blur-md">
-              <AnimatedIcon icon={getInsightIcon(post.icon)} size={18} />
+              <StaticIcon name={getInsightIconName(post.icon)} size={18} />
             </span>
           </div>
 
@@ -109,9 +102,10 @@ export function InsightCover({
             src={post.image}
             alt={post.imageAlt ?? post.title}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 384px"
+            sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 384px"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             priority={priority ?? index === 0}
+            fetchPriority={(priority ?? index === 0) ? "high" : undefined}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark/40 via-transparent to-transparent opacity-60" />
         </>
@@ -124,8 +118,8 @@ export function InsightCover({
 
       {/* Floating interactive action indicator */}
       <div className="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full border border-white/30 bg-white/90 text-foreground shadow-md backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:bg-white">
-        <AnimatedIcon
-          icon={ArrowUpRightIcon}
+        <StaticIcon
+          name="arrow-up-right"
           size={14}
           className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
