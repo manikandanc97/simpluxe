@@ -24,7 +24,7 @@ export function TechCard({ tech }: { tech: TechCardItem }) {
       } as React.CSSProperties}
       className="relative flex flex-col items-center justify-center text-center gap-3 p-4 rounded-2xl border border-slate-200/80 bg-slate-50 shadow-xs overflow-hidden sm:p-5 tech-stack-card group"
     >
-      <CloudinaryTechLogo slug={tech.slug} className="sm:size-15" />
+      <CloudinaryTechLogo slug={tech.slug} name={tech.name} className="sm:size-15" />
 
       {/* Brand-Colored Heading */}
       <h3

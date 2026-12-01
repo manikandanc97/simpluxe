@@ -1,13 +1,16 @@
 import { cloudinaryTechLogoUrl } from "@/lib/cloudinary";
+import { COMMON } from "@/lib/data/common";
 import { cn } from "@/lib/utils";
 import { ThemeImage } from "@/components/ui/theme-image";
 
 interface CloudinaryTechLogoProps {
   slug: string;
+  name: string;
+  alt?: string;
   className?: string;
 }
 
-export function CloudinaryTechLogo({ slug, className }: CloudinaryTechLogoProps) {
+export function CloudinaryTechLogo({ slug, name, alt, className }: CloudinaryTechLogoProps) {
   return (
     <span
       aria-hidden="true"
@@ -18,7 +21,7 @@ export function CloudinaryTechLogo({ slug, className }: CloudinaryTechLogoProps)
     >
       <ThemeImage
         src={cloudinaryTechLogoUrl(slug)}
-        alt=""
+        alt={alt ?? COMMON.brand.techLogoAlt(name)}
         width={128}
         height={128}
         sizes="40px"
