@@ -1,8 +1,8 @@
 {
-  "commitSha": "1e13cb5358c099fc7b1ba53195965d2796cc036a",
-  "updatedAt": "2026-12-01T05:45:07.341Z",
+  "commitSha": "0f6115e517993f10c9177134a21ddaaf28306b1a",
+  "updatedAt": "2026-12-02T13:52:59.504Z",
   "lastSubmission": {
-    "totalUrls": 19,
+    "totalUrls": 4,
     "statuses": [
       200
     ]
@@ -21,9 +21,10 @@
     "https://simpluxe.in/expertise/custom-software-development": "abdc78d5c13d0593c0ea4ca26a23b8c90eb17927f40d4733381703e12d14db94",
     "https://simpluxe.in/inside": "ee9a499fdc318b544ad4ee3987264944a5d23b43b4e268e663e7bf3112db2969",
     "https://simpluxe.in/connect": "b1d750e0cd7540993d3550bf4a6eda6ec165deb695c7e7a95e755cd6dfbbba7c",
-    "https://simpluxe.in/insights": "6caaea7acf0652396fe63356469edf8806c3bc6faacb3829a03f4e7f84fa187e",
-    "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "bf2b3ab47bbc30a107094301a9a8bf4982a755bb2b17af4cbd2af97e142cb731",
-    "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "370b4446a0db5442c924f765af82e4070c58b5ffe194815512effd505780953f",
+    "https://simpluxe.in/insights": "1311d086abb00761f8787fe69623144a53a8409501b36da61baa30f343be0526",
+    "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "a33885127c9d99d74b1749b8871f08951b695f64faa576985ff09d4c5e38b30d",
+    "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "b9cd9d464208742a82c1de218c05b23d353f8c5b882c6bea795f6491d5e362cb",
+    "https://simpluxe.in/insights/business-website-cost-tamil-nadu": "5cc674ebcf76f0955109a937c0e661fbf1e45179945278a34d243151f9f7aacd",
     "https://simpluxe.in/lab": "5f10136e0da01f85d8a35af6d6d72f72808134d436a084c256f913a9e46644d0",
     "https://simpluxe.in/privacy": "73eefdc71143fdf8894dae32f423ffd76907ba8068684174260a76f6e656dc21",
     "https://simpluxe.in/terms": "b999e27aa1725b852ecb2bd1aa5f73ff9703590f66e404b3be50379f080fdde2"
