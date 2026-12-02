@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InsightDetailView } from "@/components/pages/insight-detail-view";
@@ -83,7 +84,7 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
     : articleMetadata;
 }
 
-export default async function InsightPage({ params }: InsightPageProps) {
+async function InsightPageContent({ params }: InsightPageProps) {
   const { slug } = await params;
   const post = getInsight(slug);
 
@@ -128,5 +129,13 @@ export default async function InsightPage({ params }: InsightPageProps) {
       />
       <InsightDetailView post={post} />
     </>
+  );
+}
+
+export default function InsightPage({ params }: InsightPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <InsightPageContent params={params} />
+    </Suspense>
   );
 }
