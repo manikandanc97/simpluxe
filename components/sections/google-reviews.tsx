@@ -34,7 +34,7 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function GoogleProfileLink({ href }: { href: string }) {
+function GoogleProfileLink({ href, children = GOOGLE_REVIEWS_COPY.viewAll }: { href: string; children?: string }) {
   return (
     <a
       className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
@@ -42,7 +42,7 @@ function GoogleProfileLink({ href }: { href: string }) {
       target="_blank"
       rel="noreferrer"
     >
-      {GOOGLE_REVIEWS_COPY.viewAll}
+      {children}
       <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
         <ArrowUpRight />
       </span>
@@ -50,8 +50,8 @@ function GoogleProfileLink({ href }: { href: string }) {
   );
 }
 
-export function GoogleReviews() {
-  const collection = getGoogleReviews();
+export async function GoogleReviews() {
+  const collection = await getGoogleReviews();
   const summary = collection.ratingSummary;
 
   return (
@@ -60,7 +60,7 @@ export function GoogleReviews() {
       className="cv-auto border-y border-border/60 bg-slate-50 font-satoshi"
       aria-labelledby="google-reviews-heading"
     >
-      <Container className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-12 xl:gap-16">
+      <Container className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12 xl:gap-16">
         <div className="flex flex-col items-start gap-6 lg:col-span-5">
           <SectionHeader
             eyebrow={GOOGLE_REVIEWS_COPY.eyebrow}
@@ -101,10 +101,16 @@ export function GoogleReviews() {
                 <GoogleProfileLink href={collection.businessProfileUrl} />
               </div>
             ) : null}
+
+            {collection.writeReviewUrl && collection.writeReviewUrl !== collection.businessProfileUrl ? (
+              <GoogleProfileLink href={collection.writeReviewUrl}>
+                {GOOGLE_REVIEWS_COPY.writeReview}
+              </GoogleProfileLink>
+            ) : null}
           </div>
         </div>
 
-        <div className="flex min-w-0 w-full flex-col gap-5 lg:col-span-7">
+        <div className="flex min-h-0 min-w-0 w-full flex-col gap-5 lg:col-span-7 lg:h-full">
           {collection.reviews.length ? (
             <ReviewsSlider reviews={collection.reviews} />
           ) : (
@@ -117,6 +123,11 @@ export function GoogleReviews() {
               </p>
               {collection.businessProfileUrl ? (
                 <GoogleProfileLink href={collection.businessProfileUrl} />
+              ) : null}
+              {collection.writeReviewUrl ? (
+                <GoogleProfileLink href={collection.writeReviewUrl}>
+                  {GOOGLE_REVIEWS_COPY.writeReview}
+                </GoogleProfileLink>
               ) : null}
             </div>
           )}

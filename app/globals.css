@@ -332,7 +332,7 @@
     line-height: 1.7;
   }
   html {
-    @apply font-sans bg-background;
+    @apply bg-background font-sans;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -419,6 +419,29 @@
 
 .table-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--primary-hover);
+}
+
+/* Compact vertical scrollbar for review copy constrained inside equal-height cards. */
+.review-scrollbar {
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
+}
+
+.review-scrollbar::-webkit-scrollbar {
+  width: var(--spacing);
+}
+
+.review-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.review-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius);
+}
+
+.review-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
 }
 
 /* Shared Tailwind extensions */
@@ -557,7 +580,7 @@
 }
 
 .project-screenshot {
-  transition: transform 18s linear;
+  transition: transform 8s linear;
 }
 
 .project-card:hover .project-screenshot {

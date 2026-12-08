@@ -96,7 +96,6 @@ const FAQS: FAQItem[] = [
 export const FAQ_SECTION_CONTENT: FAQSectionContent = {
   eyebrow: "FAQ",
   titleLine1: "Clear answers.",
-  titleLine2: "",
   highlightedText: "Confident next steps.",
   description: "Honest answers to common questions founders and teams ask about our software engineering process, pricing, project handover, and timelines.",
 };

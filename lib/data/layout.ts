@@ -37,7 +37,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-export interface NavbarContent {
+interface NavbarContent {
   availabilityText: string;
   ctaText: string;
 }
@@ -80,14 +80,11 @@ export const FOOTER_DATA: FooterData = {
   exploreTitle: "Explore",
   capabilitiesTitle: "Capabilities",
   connectTitle: COMMON.pages.connect,
-  ctaPillText: "Let's Build",
   ctaTitle: "Have a project in mind?",
   ctaDescription: "Let's discuss your idea and turn it into a premium digital product.",
   copyrightText: `${SITE.name}. All rights reserved.`,
   privacyPolicyText: COMMON.pages.privacy,
   termsOfServiceText: COMMON.pages.terms,
-  sitemapText: "Sitemap",
-  bottomBadgeText: SITE.tagline,
 };
 
 // layout

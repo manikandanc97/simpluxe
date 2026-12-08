@@ -8,7 +8,7 @@ import {
 } from "@/lib/data/services";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
-export interface BreadcrumbEntry {
+interface BreadcrumbEntry {
   name: string;
   path: string;
 }

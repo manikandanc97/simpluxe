@@ -36,31 +36,29 @@ Form submissions deliver directly to the team inbox via Zoho SMTP (with optional
 
 ### Google Reviews setup
 
-Customer reviews are managed manually in `lib/data/google-reviews.ts`. The page performs no Places API request, retry, polling, or runtime synchronization, so it has no Google Cloud billing requirement or review-related loading delay.
+Reviews are loaded server-side from the Google Business Profile Reviews API. No OAuth value is sent to the browser or exposed through an application API route. Configure these server-only values in Vercel Production:
 
-Add a review only after verifying it against Google and confirming permission to republish it. Append one object to `MANUAL_GOOGLE_REVIEWS.reviews` with:
+```dotenv
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REFRESH_TOKEN=
+GOOGLE_BUSINESS_ACCOUNT_ID=
+GOOGLE_BUSINESS_LOCATION_ID=
+```
 
-- a stable internal `id` and optional future-facing `externalReviewId`;
-- `source: "google"`;
-- the exact reviewer name and optional approved `profileImageUrl`;
-- the original integer rating from 1–5;
-- the unedited original review `text`;
-- `reviewedAt` in `YYYY-MM-DD` format; and
-- the direct HTTPS `reviewUrl` on Google.
+The adapter exchanges the refresh token for a short-lived access token, loads the selected location's title and public Google URLs, and retrieves up to 50 reviews per page in newest-updated order. It displays at most 10 written reviews, while the aggregate rating and count come directly from Google's full-location summary. Rating-only reviews remain part of that aggregate but are not rendered as empty cards.
 
-Omit `profileImageUrl` when no approved image is available; the UI creates a clean initials avatar. Prefer a permissioned image stored under `public/images/` or an allowed Google-hosted profile URL. The data is validated during rendering, and UI components do not need editing.
+Review data is cached for six hours with stale content available for one hour and a seven-day expiry. OAuth and Google requests run only when that cache regenerates. Requests time out after eight seconds; failed refreshes are logged without credentials or Google response bodies. If credentials are absent outside production or Google is unavailable before a cache exists, the validated `MANUAL_GOOGLE_REVIEWS` collection in `lib/data/google-reviews.ts` is used and retried after one minute.
 
-Leave `ratingSummary` absent unless the aggregate rating and total review count have been verified together. If supplied, record `rating`, `reviewCount`, and the `verifiedAt` date. The section never derives or presents a business-wide total from the manually displayed subset.
-
-Set `businessProfileUrl` in the same collection, or optionally configure the public review link as a non-API fallback:
+An optional public URL can support that fallback:
 
 ```dotenv
 GOOGLE_REVIEW_URL=
 ```
 
-Replace the blank value with the verified HTTPS link for the Simpluxe Google Business Profile. Leaving it blank hides the review/profile action instead of sending visitors to a placeholder URL.
+Production builds fail when any of the five OAuth/account/location variables are missing. Preview and local builds may omit them and exercise the fallback state. `GOOGLE_REVIEW_URL` is optional because the Business Information API normally provides both Maps and write-review URLs. The integration does not use `GOOGLE_PLACES_API_KEY` or `GOOGLE_PLACE_ID`; those legacy Places values can be removed from local and Vercel environments.
 
-When the collection is empty, the section shows an honest preparation message and the Google profile link when available. It never invents a rating, review, or customer identity. Multiple reviews enable accessible keyboard, touch, dot, and arrow navigation; a single review displays without carousel controls. `npm.cmd run check:google-reviews` performs a local static guard check and makes no external request.
+The manual fallback must contain only genuine reviews. Multiple reviews enable accessible keyboard, touch, dot, and arrow navigation; a single review displays without carousel controls. `npm.cmd run check:google-reviews` validates the integration guardrails without making an external request.
 
 ### Production form setup
 

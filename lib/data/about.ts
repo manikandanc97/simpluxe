@@ -2,13 +2,13 @@ import { COMMON } from "./common";
 import { BUSINESS_ENTITY, SITE } from "./site";
 
 // about
-export interface AboutMetric {
+interface AboutMetric {
   value: string;
   label: string;
   sub: string;
 }
 
-export interface AboutPrinciple {
+interface AboutPrinciple {
   number: string;
   tag: string;
   title: string;
@@ -17,7 +17,7 @@ export interface AboutPrinciple {
   deliverable: string;
 }
 
-export interface AboutComparison {
+interface AboutComparison {
   aspect: string;
   traditional: string;
   simpluxe: string;

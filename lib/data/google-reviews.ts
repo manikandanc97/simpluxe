@@ -2,7 +2,6 @@ type GoogleReviewRating = 1 | 2 | 3 | 4 | 5;
 
 export interface NormalizedGoogleReview {
   id: string;
-  externalReviewId?: string;
   source: "google";
   reviewer: {
     name: string;
@@ -12,7 +11,6 @@ export interface NormalizedGoogleReview {
   text: string;
   reviewedAt: string;
   reviewUrl: string;
-  languageCode?: string;
 }
 
 interface VerifiedGoogleRatingSummary {
@@ -25,14 +23,14 @@ export interface GoogleReviewCollection {
   source: "google";
   businessName: string;
   businessProfileUrl?: string;
+  writeReviewUrl?: string;
   ratingSummary?: VerifiedGoogleRatingSummary;
   reviews: readonly NormalizedGoogleReview[];
 }
 
 /**
- * Add only genuine Google reviews that Simpluxe has verified and has permission
- * to display. The UI reads this collection directly; no component edits are needed.
- * Keep ratingSummary absent unless its rating and total count are verified together.
+ * Validated fallback used when the Business Profile API is unavailable. Add only
+ * genuine reviews and keep ratingSummary absent unless it is verified as a whole.
  */
 export const MANUAL_GOOGLE_REVIEWS: GoogleReviewCollection = {
   source: "google",
@@ -46,23 +44,16 @@ export const GOOGLE_REVIEWS_COPY = {
   description: "What our clients share about working with us.",
   viewAll: "View on Google",
   writeReview: "Share your experience",
-  viewReview: "View review on Google Maps",
-  readMore: "Read full review",
-  readLess: "Show less",
-  published: "Reviewed",
-  verificationNotice: "Customer review information is manually verified against its linked Google review before publication.",
+  viewReview: "View on Google Maps",
+  verificationNotice: "Reviews and the aggregate rating are retrieved from Simpluxe Technologies' Google Business Profile.",
   reviewPolicy: "Review policy",
-  providerPrefix: "Additional data attribution:",
   sliderLabel: "Google client reviews",
   slideToExplore: "Client reviews",
   previousReview: "Show previous review",
   nextReview: "Show next review",
-  pauseAutoplay: "Pause review rotation",
-  playAutoplay: "Resume review rotation",
   goToReview: (position: number, total: number) => `Show review ${position} of ${total}`,
-  noWrittenReviewsTitle: "Verified reviews are being prepared",
-  noWrittenReviewsBody: "We are preparing customer reviews for publication with permission. You can view the current public profile directly on Google.",
-  unavailable: "Current review details are temporarily unavailable.",
+  noWrittenReviewsTitle: "Google reviews are temporarily unavailable",
+  noWrittenReviewsBody: "You can still view the current business profile or share your experience directly on Google.",
   attribution: "Google Maps",
   starsLabel: (rating: number) => `${rating} out of 5 stars`,
   reviewsLabel: (count: number) => `${count} ${count === 1 ? "review" : "reviews"}`,

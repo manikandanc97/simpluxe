@@ -130,6 +130,20 @@ export default function config(phase: string) {
         `Lead delivery requires ${missing.join(", ")}. Add these to Vercel's Production environment and redeploy. See README.md for form setup.`
       );
     }
+
+    const missingGoogleBusinessProfile = [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "GOOGLE_REFRESH_TOKEN",
+      "GOOGLE_BUSINESS_ACCOUNT_ID",
+      "GOOGLE_BUSINESS_LOCATION_ID",
+    ].filter((name) => !process.env[name]?.trim());
+
+    if (missingGoogleBusinessProfile.length) {
+      throw new Error(
+        `Google Business Profile reviews require ${missingGoogleBusinessProfile.join(", ")}. Add these to Vercel's Production environment and redeploy.`
+      );
+    }
   }
 
   return analyze(nextConfig);

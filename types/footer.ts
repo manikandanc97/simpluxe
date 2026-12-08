@@ -13,12 +13,9 @@ export interface FooterData {
   exploreTitle: string;
   capabilitiesTitle: string;
   connectTitle: string;
-  ctaPillText: string;
   ctaTitle: string;
   ctaDescription: string;
   copyrightText: string;
   privacyPolicyText: string;
   termsOfServiceText: string;
-  sitemapText: string;
-  bottomBadgeText: string;
 }

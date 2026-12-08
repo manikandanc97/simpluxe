@@ -1,7 +1,7 @@
 import { COMMON } from "./common";
 
 // cta
-export interface CTAContent {
+interface CTAContent {
   eyebrow: string;
   title: string;
   highlightedText: string;
@@ -9,8 +9,6 @@ export interface CTAContent {
   primaryButtonText: string;
   secondaryButtonText: string;
   responseNote: string;
-  floatingPillText: string;
-  pillars?: Array<{ label: string; icon?: unknown }>;
 }
 
 export const CTA_CONTENT: CTAContent = {
@@ -21,8 +19,6 @@ export const CTA_CONTENT: CTAContent = {
   primaryButtonText: COMMON.actions.startProject,
   secondaryButtonText: "Schedule a call",
   responseNote: "Direct consultation with engineers • 30-min discovery session",
-  floatingPillText: "READY TO BUILD?",
-  pillars: [],
 };
 
 // sections

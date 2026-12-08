@@ -21,7 +21,6 @@ export function BrandLockup({
       <BrandMark
         loading={loading}
         className={cn(
-          "transition-transform duration-200 group-hover:scale-105",
           compact ? "size-8 sm:size-9" : "size-9 sm:size-10"
         )}
       />

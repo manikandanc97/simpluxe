@@ -60,4 +60,4 @@ No manual Google tag, data-layer variable, custom trigger, or GA4 event tag is n
 
 ## Google Reviews status
 
-Reviews are managed in `lib/data/google-reviews.ts` and normalized locally. The section makes no Places API request, retry, or paid Google Cloud call. Only manually verified, permissioned customer reviews should be added; no rating or customer review content is fabricated.
+Reviews are retrieved server-side from the Google Business Profile Reviews API, normalized, and cached for six hours. OAuth credentials remain server-only, and the validated collection in `lib/data/google-reviews.ts` is retained solely as an outage fallback. The integration does not use the Google Places API.

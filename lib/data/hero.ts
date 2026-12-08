@@ -1,8 +1,5 @@
 import { COMMON } from "./common";
 import { TAGLINE } from "./site";
-import { UsersIcon } from "@animateicons/react/lucide/users-icon";
-import { BriefcaseIcon } from "@animateicons/react/lucide/briefcase-icon";
-import { StarIcon } from "@animateicons/react/lucide/star-icon";
 import type { HeroContent } from "@/types/hero";
 
 // hero
@@ -14,26 +11,6 @@ export const HERO_CONTENT: HeroContent = {
   ctaPrimary: COMMON.actions.startProject,
   ctaSecondaryTitle: "See our work",
   ctaSecondarySubtitle: "Explore selected projects",
-  scrollIndicatorLabel: "Scroll down to explore capabilities",
-  scrollIndicatorText: "Discover more",
-  scrollIndicatorTitle: "Scroll to explore",
-  stats: [
-    {
-      value: COMMON.labels.direct,
-      label: "Engineer Partnership",
-      icon: UsersIcon,
-    },
-    {
-      value: "Bespoke",
-      label: COMMON.labels.projectsDelivered,
-      icon: BriefcaseIcon,
-    },
-    {
-      value: "Defined",
-      label: "Project Handover",
-      icon: StarIcon,
-    },
-  ],
 };
 
 export const SELECTED_WORK_COPY = {

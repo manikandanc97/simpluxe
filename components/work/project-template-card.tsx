@@ -40,15 +40,10 @@ export function ProjectTemplateCard({ project, priority = false }: ProjectTempla
       <div className="project-screenshot-window relative bg-slate-100">
         {project.previewImage ? (
           <ThemeImage
-            src={cloudinaryImageUrl(project.previewImage, {
-              width: 750,
-              height: 1050,
-              crop: "fill",
-              gravity: "north",
-            })}
+            src={cloudinaryImageUrl(project.previewImage)}
             alt={WORK_VIEW_COPY.previewAlt(project.name)}
-            width={750}
-            height={1050}
+            width={project.previewImage.width}
+            height={project.previewImage.height}
             priority={priority}
             sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 384px"
             variant="window"

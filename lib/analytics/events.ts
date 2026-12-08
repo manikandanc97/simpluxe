@@ -20,7 +20,7 @@ export const ANALYTICS_EVENTS = {
   portfolioInteraction: "portfolio_interaction",
 } as const;
 
-export type AnalyticsEventName =
+type AnalyticsEventName =
   (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];
 
 declare global {

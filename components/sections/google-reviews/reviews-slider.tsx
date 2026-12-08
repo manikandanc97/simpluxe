@@ -12,7 +12,7 @@ import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 
 const SWIPE_THRESHOLD_PX = 40;
-const LONG_REVIEW_CHAR_THRESHOLD = 320;
+const SCROLLABLE_REVIEW_CHAR_THRESHOLD = 320;
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -48,27 +48,47 @@ function formatReviewDate(value: string) {
   }).format(new Date(`${value}T00:00:00Z`));
 }
 
-function ReviewText({ text }: { text: string }) {
-  const [expanded, setExpanded] = useState(false);
+function ReviewerAvatar({ name, src }: { name: string; src?: string }) {
+  const [imageFailed, setImageFailed] = useState(false);
 
-  if (text.length <= LONG_REVIEW_CHAR_THRESHOLD) {
-    return <p className="text-sm leading-relaxed text-foreground sm:text-base">{text}</p>;
+  if (!src || imageFailed) {
+    return (
+      <span
+        aria-hidden="true"
+        className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-sm font-semibold text-primary"
+      >
+        {reviewerInitials(name)}
+      </span>
+    );
   }
 
   return (
-    <div className="flex flex-col items-start gap-3">
-      <p className={cn("text-sm leading-relaxed text-foreground sm:text-base", !expanded && "line-clamp-5")}>
-        {text}
-      </p>
-      <button
-        type="button"
-        onClick={() => setExpanded((current) => !current)}
-        aria-expanded={expanded}
-        className="text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-      >
-        {expanded ? GOOGLE_REVIEWS_COPY.readLess : GOOGLE_REVIEWS_COPY.readMore}
-      </button>
-    </div>
+    <Image
+      unoptimized
+      src={src}
+      alt=""
+      width={44}
+      height={44}
+      referrerPolicy="no-referrer"
+      onError={() => setImageFailed(true)}
+      className="size-11 shrink-0 rounded-full border border-border object-cover"
+    />
+  );
+}
+
+function ReviewText({ text }: { text: string }) {
+  const scrollable = text.length > SCROLLABLE_REVIEW_CHAR_THRESHOLD;
+
+  return (
+    <p
+      tabIndex={scrollable ? 0 : undefined}
+      className={cn(
+        "review-scrollbar min-h-0 text-sm leading-relaxed text-foreground sm:text-base",
+        scrollable && "max-h-40 overflow-y-auto overscroll-contain pe-3"
+      )}
+    >
+      {text}
+    </p>
   );
 }
 
@@ -83,30 +103,17 @@ function ReviewCard({
 }) {
   return (
     <article
-      className="w-full shrink-0"
+      className="h-full w-full shrink-0"
       aria-label={GOOGLE_REVIEWS_COPY.reviewCardLabel(position, total, review.reviewer.name)}
     >
       <div className="flex h-full min-h-64 flex-col justify-between gap-6 rounded-2xl border border-border bg-white p-6 font-satoshi sm:p-8">
-        <div className="flex flex-col gap-5">
+        <div className="flex min-h-0 flex-1 flex-col gap-5">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3.5">
-              {review.reviewer.profileImageUrl ? (
-                <Image
-                  unoptimized
-                  src={review.reviewer.profileImageUrl}
-                  alt=""
-                  width={44}
-                  height={44}
-                  className="size-11 shrink-0 rounded-full border border-border object-cover"
-                />
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-sm font-semibold text-primary"
-                >
-                  {reviewerInitials(review.reviewer.name)}
-                </span>
-              )}
+              <ReviewerAvatar
+                name={review.reviewer.name}
+                src={review.reviewer.profileImageUrl}
+              />
 
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="truncate text-sm font-semibold text-foreground sm:text-base">
@@ -156,7 +163,11 @@ export function ReviewsSlider({ reviews }: { reviews: readonly NormalizedGoogleR
   if (total === 0) return null;
 
   if (!hasMultiple) {
-    return <ReviewCard review={reviews[0]} position={1} total={1} />;
+    return (
+      <div className="min-h-0 flex-1 lg:h-full">
+        <ReviewCard review={reviews[0]} position={1} total={1} />
+      </div>
+    );
   }
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -196,12 +207,12 @@ export function ReviewsSlider({ reviews }: { reviews: readonly NormalizedGoogleR
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="flex w-full flex-col gap-5 focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      className="flex min-h-0 w-full flex-1 flex-col gap-5 focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring lg:h-full"
     >
-      <div className="overflow-hidden rounded-2xl">
+      <div className="min-h-0 flex-1 overflow-hidden rounded-2xl">
         <div
           id="google-reviews-slider"
-          className="flex transition-transform duration-300 ease-out motion-reduce:transition-none"
+          className="flex h-full transition-transform duration-300 ease-out motion-reduce:transition-none"
           style={{ transform: `translateX(-${safeIndex * 100}%)` }}
         >
           {reviews.map((review, index) => (
