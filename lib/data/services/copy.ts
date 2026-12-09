@@ -29,6 +29,15 @@ export const SERVICES_HERO_COPY = {
   customSoftwareDeepDive: "Explore Custom Software Development Overview",
 } as const;
 
+export const SERVICES_HUB_COPY = {
+  eyebrow: "Service overview",
+  title: "Eight focused capabilities. One clear delivery path.",
+  description:
+    "Compare our website, application, commerce, product, design and custom software capabilities before exploring the service that fits your project.",
+  exploreLabel: "Explore service",
+  exploreService: (name: string) => `Explore ${name}`,
+} as const;
+
 export const SERVICES_TECH_STACK_COPY = {
   techStack: COMMON.labels.techStack,
   recommendedTechStacks: "Recommended tools",

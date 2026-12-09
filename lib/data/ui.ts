@@ -31,6 +31,7 @@ export const ERROR_COPY = {
 } as const;
 
 export const NOT_FOUND_COPY = {
+  pageTitle: "Page Not Found",
   errorCode: "404",
   pageNot: "Page not",
   found: "found",

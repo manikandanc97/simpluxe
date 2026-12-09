@@ -1,3 +1,5 @@
+"use client";
+
 import { AnimatedIcon } from "@/components/ui/animated-icon";
 import { SERVICES_WHAT_WE_BUILD_COPY } from "@/lib/data/services";
 
@@ -53,9 +55,9 @@ export function WhatWeBuild({ service }: WhatWeBuildProps) {
 
             <div className="flex flex-col gap-2">
               {/* Title */}
-              <h4 className="text-base font-bold text-foreground tracking-tight transition-colors sm:text-lg group-hover:text-primary">
+              <h3 className="text-base font-bold text-foreground tracking-tight transition-colors sm:text-lg group-hover:text-primary">
                 {item.title}
-              </h4>
+              </h3>
 
               {/* Description */}
               <p className="text-xs text-muted-foreground leading-relaxed sm:text-sm">

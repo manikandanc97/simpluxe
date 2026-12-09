@@ -22,6 +22,10 @@ type ExpertisePageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Keep essential service content in the initial server response instead of
+// streaming the whole page behind a URL-data Suspense boundary.
+export const instant = false;
+
 export function generateStaticParams() {
   return SERVICES_LIST.map((service) => ({ slug: getServiceSlug(service.id) }));
 }

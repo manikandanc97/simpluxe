@@ -1,3 +1,5 @@
+"use client";
+
 import { type ServiceViewData, SERVICES_DELIVERABLES_CONTENT } from "@/lib/data/services";
 import { SectionHeader } from "@/components/ui/section-header";
 import type { ElementType as LucideIcon } from "react";

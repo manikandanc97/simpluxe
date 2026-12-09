@@ -3,6 +3,19 @@ import { HouseIcon } from "@animateicons/react/lucide/house-icon";
 import { NOT_FOUND_COPY } from "@/lib/data/ui";
 import { buttonVariants } from "@/components/ui/button-variants";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: NOT_FOUND_COPY.pageTitle,
+  description: NOT_FOUND_COPY.theRequestedPageDoesnTExist,
+  alternates: {
+    canonical: null,
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (

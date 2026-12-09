@@ -8,9 +8,15 @@ interface InsightCardProps {
   index: number;
   post: PublishedInsightPost;
   priority?: boolean;
+  headingLevel?: "h2" | "h3";
 }
 
-export function InsightCard({ index, post, priority }: InsightCardProps) {
+export function InsightCard({
+  index,
+  post,
+  priority,
+  headingLevel: Heading = "h2",
+}: InsightCardProps) {
   const primaryTakeaway = post.takeaways?.[0];
   const articleHref = INSIGHTS_PAGE_COPY.articlePath(post.slug);
 
@@ -47,9 +53,9 @@ export function InsightCard({ index, post, priority }: InsightCardProps) {
 
           {/* Title & Excerpt */}
           <div className="flex flex-col gap-2">
-            <h2 className="text-lg font-bold leading-snug text-heading transition-colors duration-200 group-hover:text-primary sm:text-xl">
+            <Heading className="text-lg font-bold leading-snug text-heading transition-colors duration-200 group-hover:text-primary sm:text-xl">
               {post.title}
-            </h2>
+            </Heading>
             <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2 sm:text-sm">
               {post.excerpt}
             </p>

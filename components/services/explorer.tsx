@@ -1,35 +1,10 @@
-"use client";
-
-import dynamic from "next/dynamic";
 import { ActiveShowcase } from "@/components/services/active-showcase";
+import { DeliverablesAudience } from "@/components/services/deliverables-audience";
+import { TechStack } from "@/components/services/tech-stack";
+import { WhatWeBuild } from "@/components/services/what-we-build";
 import { type ServiceViewData } from "@/lib/data/services";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { ProcessSkeleton, TechStackSkeleton } from "@/components/ui/skeleton";
-
-const WhatWeBuild = dynamic(
-  () =>
-    import("@/components/services/what-we-build").then(
-      (mod) => mod.WhatWeBuild
-    ),
-  { loading: () => <ProcessSkeleton /> }
-);
-
-const DeliverablesAudience = dynamic(
-  () =>
-    import("@/components/services/deliverables-audience").then(
-      (mod) => mod.DeliverablesAudience
-    ),
-  { loading: () => <ProcessSkeleton /> }
-);
-
-const TechStack = dynamic(
-  () =>
-    import("@/components/services/tech-stack").then(
-      (mod) => mod.TechStack
-    ),
-  { loading: () => <TechStackSkeleton /> }
-);
 
 interface ExplorerProps {
   service: ServiceViewData;

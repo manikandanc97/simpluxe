@@ -280,6 +280,7 @@ export function InsightDetailView({ post }: { post: PublishedInsightPost }) {
                 key={item.slug}
                 post={item}
                 index={INSIGHTS.findIndex((insight) => insight.slug === item.slug)}
+                headingLevel="h3"
               />
             ))}
           </div>

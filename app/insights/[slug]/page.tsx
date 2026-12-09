@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InsightDetailView } from "@/components/pages/insight-detail-view";
@@ -22,6 +21,10 @@ import {
 type InsightPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+// Keep essential article content in the initial server response instead of
+// streaming the whole page behind a URL-data Suspense boundary.
+export const instant = false;
 
 export function generateStaticParams() {
   return INSIGHTS.map((post) => ({ slug: post.slug }));
@@ -84,7 +87,7 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
     : articleMetadata;
 }
 
-async function InsightPageContent({ params }: InsightPageProps) {
+export default async function InsightPage({ params }: InsightPageProps) {
   const { slug } = await params;
   const post = getInsight(slug);
 
@@ -129,13 +132,5 @@ async function InsightPageContent({ params }: InsightPageProps) {
       />
       <InsightDetailView post={post} />
     </>
-  );
-}
-
-export default function InsightPage({ params }: InsightPageProps) {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-background" />}>
-      <InsightPageContent params={params} />
-    </Suspense>
   );
 }
