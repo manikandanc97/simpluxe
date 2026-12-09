@@ -1,8 +1,8 @@
 {
-  "commitSha": "0d60276d50e0145576e269fedd5530b76b39ec06",
-  "updatedAt": "2026-12-09T04:03:07.354Z",
+  "commitSha": "1ca4db240f4cddb8553d7d2d21f242697f711eac",
+  "updatedAt": "2026-12-09T06:22:47.182Z",
   "lastSubmission": {
-    "totalUrls": 15,
+    "totalUrls": 12,
     "statuses": [
       200
     ]
@@ -10,21 +10,21 @@
   "fingerprints": {
     "https://simpluxe.in": "885a7f0d5e4bd422f9c2ce6f1c1490bb3fc4b6a8574f61aa7e30803ea33b581d",
     "https://simpluxe.in/creations": "e6daa5daa6c9e67ec7fa4ed014f0c4a119bf0d79147ed45139599914b230c6a7",
-    "https://simpluxe.in/expertise": "ec6eb5c26920ed7e3466dd7c71c73c3c563326a654eee311ddeb916d43025357",
-    "https://simpluxe.in/expertise/web-development": "110541c7ce69b5c63332a21348d5fc13b0c4a66c34b56f967adc9d1eeaea2184",
-    "https://simpluxe.in/expertise/web-application-development": "24380814d8c7af5d8c7f4cb3b180530e74daf79633fc79924739613e4d549296",
-    "https://simpluxe.in/expertise/ecommerce-development": "3864938fc8f7e63cd8be8a19bdce8f50cdb70c4326801bb662b8b367edc17944",
-    "https://simpluxe.in/expertise/mobile-app-development": "3ec904c598996cad230f06236b060e929cc4e4e3f369d509c4f002e5b7304a52",
-    "https://simpluxe.in/expertise/saas-development": "eb8ab813882ee57fc9bb670b765157c62f1e3524faef7c151371865be11cdd63",
-    "https://simpluxe.in/expertise/brand-identity": "72174e160d7cb41b67e21d5722b3008b7dc1ca9a4cb8cdde97ba3c94a3cb99ed",
-    "https://simpluxe.in/expertise/ui-ux-design": "917e4045d4eb992f472fc566d8d38ca4f0ac63fb51126067cf9e03d966deba2f",
-    "https://simpluxe.in/expertise/custom-software-development": "756a5f70be9cc966bc02ea082663a9c74aab6c47fad0497b4ae9c3e39c235f99",
+    "https://simpluxe.in/expertise": "fbf8c96fc41192bc38b98b2e7a4a66fe349a765fdfd31a6e088cbf1e79cb6570",
+    "https://simpluxe.in/expertise/web-development": "85961ab6baf8ed4a890d528226ab4e65ccb6d5edc6578be4868367e794953513",
+    "https://simpluxe.in/expertise/web-application-development": "14e6f53b5dcb9b2c4d2810972d455b5048257d195dd9d4f8ba8cbfcbeb1ec3c3",
+    "https://simpluxe.in/expertise/ecommerce-development": "286d1e40d4372fd9adcaa61771b70a5e8c12a58c16b23b86cdb7f24c046bc26b",
+    "https://simpluxe.in/expertise/mobile-app-development": "ea4254de13de294f7cea693665370ba1ca2d18d9bcc30f3203c4f119a85c9748",
+    "https://simpluxe.in/expertise/saas-development": "ae111d58b17f8aba4e240650f5a190463b0fc865385eac8b562c2b32bc795a8f",
+    "https://simpluxe.in/expertise/brand-identity": "ab75a5ed56eb68ea6420db1d0c7f6c42dfe2c2aca6c9a50286919bdf42aefcc6",
+    "https://simpluxe.in/expertise/ui-ux-design": "f490bb58577dbf5391a75ff06ea8c1d0d7b0c4b015402b772e6c64aeed14dac5",
+    "https://simpluxe.in/expertise/custom-software-development": "624d570ae90a5a766f66ff6795dc3e7281827345673665ab537949588eeb027a",
     "https://simpluxe.in/inside": "8b732620f1679db93d8d40e684d8ce5529e825bd263eed4a4ec00eceaa985fed",
     "https://simpluxe.in/connect": "e607ed61b8a7b1e2de06e176491731c3616ccbba3a71a91547ea60e86dba02dd",
     "https://simpluxe.in/insights": "1311d086abb00761f8787fe69623144a53a8409501b36da61baa30f343be0526",
-    "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "c1798720d40383e3f9a88dc2e55b4dbc150fd859833a41f3edf2325b9046821a",
-    "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "4f4717122c2a711e52cdd554cfe4efc46563d2348f1b933ebaeae418700dab70",
-    "https://simpluxe.in/insights/business-website-cost-tamil-nadu": "ec48fda259f7c5b5d0efc25bbe285d8ccc8217db53851e857ddcb1b87de1229d",
+    "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "9d4f2a783cf18fc7b264da0a90f3ec7a6757a2d1ee84e8417b68781ea1fad54d",
+    "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "bc28286f3cbb3adb88ac7e7f37c374e7cd003b6630780f76650fb5bc65176cb3",
+    "https://simpluxe.in/insights/business-website-cost-tamil-nadu": "dbe9b2789a57576fa53c4a4e04cbdfd7444a53b598ea2dcabe873d20c4da3117",
     "https://simpluxe.in/lab": "5f10136e0da01f85d8a35af6d6d72f72808134d436a084c256f913a9e46644d0",
     "https://simpluxe.in/privacy": "73eefdc71143fdf8894dae32f423ffd76907ba8068684174260a76f6e656dc21",
     "https://simpluxe.in/terms": "b999e27aa1725b852ecb2bd1aa5f73ff9703590f66e404b3be50379f080fdde2"
