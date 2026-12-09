@@ -1,7 +1,7 @@
 import type { InsightPost, PublishedInsightPost } from "@/types/insight";
 import { TIRUPPUR_TEXTILE_WEBSITES_INSIGHT } from "./insights/tiruppur-textile-websites";
 import { UDUMALPET_PLATFORM_COMPARISON_INSIGHT } from "./insights/udumalpet-platform-comparison";
-import { BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT } from "./insights/business-website-cost-tamil-nadu";
+import { BUSINESS_WEBSITE_COST_TAMILNADU_INSIGHT } from "./insights/business-website-cost-tamilnadu";
 
 export { INSIGHTS_PAGE_COPY } from "./insights/copy";
 export type { InsightPost, PublishedInsightPost } from "@/types/insight";
@@ -9,7 +9,7 @@ export type { InsightPost, PublishedInsightPost } from "@/types/insight";
 const ALL_INSIGHTS: readonly InsightPost[] = [
   TIRUPPUR_TEXTILE_WEBSITES_INSIGHT,
   UDUMALPET_PLATFORM_COMPARISON_INSIGHT,
-  BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT,
+  BUSINESS_WEBSITE_COST_TAMILNADU_INSIGHT,
 ];
 
 export function isPublishedInsight(

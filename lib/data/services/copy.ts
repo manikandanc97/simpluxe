@@ -25,7 +25,7 @@ export const SERVICE_DETAIL_PAGE_COPY = {
 export const SERVICES_HERO_COPY = {
   digitalServicesFor: "Software and digital services for ",
   yourBusiness: "your business.",
-  fromWebsitesAndMobileProductsTo: "From custom web applications and SaaS platforms to mobile apps and bespoke business systems, we engineer software for businesses in Udumalpet, Tiruppur, Coimbatore and across Tamil Nadu.",
+  fromWebsitesAndMobileProductsTo: "From custom web applications and SaaS platforms to mobile apps and bespoke business systems, we engineer software for businesses in Udumalpet, Tiruppur, Coimbatore and across Tamilnadu.",
   customSoftwareDeepDive: "Explore Custom Software Development Overview",
 } as const;
 

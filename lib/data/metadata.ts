@@ -4,7 +4,7 @@ import { BUSINESS_ENTITY, SITE } from "./site";
 export const HOME_PAGE_COPY = {
   title: `Custom Software & Web Development Company · ${SITE.name}`,
   description:
-    "Custom software, websites and digital products for businesses in Udumalpet, Tiruppur, Coimbatore and across Tamil Nadu.",
+    "Custom software, websites and digital products for businesses in Udumalpet, Tiruppur, Coimbatore and across Tamilnadu.",
 } as const;
 
 export const ABOUT_PAGE_COPY = {

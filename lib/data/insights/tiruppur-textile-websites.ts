@@ -232,7 +232,7 @@ export const TIRUPPUR_TEXTILE_WEBSITES_INSIGHT: InsightPost = {
             "Not always. If your business mainly accepts bulk orders or provides custom quotations, a product catalogue with an RFQ form may be enough. A full e-commerce setup is more relevant when buyers need to place and pay for orders online.",
         },
         {
-          question: "Can a website help a garment supplier receive enquiries from outside Tamil Nadu?",
+          question: "Can a website help a garment supplier receive enquiries from outside Tamilnadu?",
           answer:
             "A website can make business information accessible to buyers in other locations. Whether it generates enquiries depends on search visibility, buyer demand, the information provided and other sales activities.",
         },
@@ -261,7 +261,7 @@ export const TIRUPPUR_TEXTILE_WEBSITES_INSIGHT: InsightPost = {
         [
           "At ",
           { type: "strong", text: "Simpluxe Technologies" },
-          ", we discuss website requirements with businesses in Tiruppur and across Tamil Nadu.",
+          ", we discuss website requirements with businesses in Tiruppur and across Tamilnadu.",
         ],
         [
           "Explore our ",

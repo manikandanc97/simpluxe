@@ -11,6 +11,8 @@ export const TAGLINE = {
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simpluxe.in").replace(/\/+$/, "");
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "connect@simpluxe.in";
 const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 8675748207";
+const contactAddress =
+  "5/227 A, Saradhamani layout, Near KVS colony, Kanakkampalayam, Udumalpet, Tamilnadu 642126";
 
 function verifiedHttpsUrl(value: string | undefined) {
   const candidate = value?.trim();
@@ -37,11 +39,11 @@ export const BUSINESS_ENTITY = {
     streetAddress: "5/227 A, Saradhamani layout, Near KVS colony",
     city: "Udumalaipettai",
     locality: "Kanakkampalayam",
-    region: "Tamil Nadu",
+    region: "Tamilnadu",
     postalCode: "642126",
     countryCode: "IN",
     countryName: "India",
-    formatted: "5/227 A, Saradhamani layout, Near KVS colony, Udumalaipettai, Kanakkampalayam, Tamil Nadu 642126",
+    formatted: "5/227 A, Saradhamani layout, Near KVS colony, Udumalaipettai, Kanakkampalayam, Tamilnadu 642126",
   },
   geo: {
     latitude: 10.5702125,
@@ -52,7 +54,7 @@ export const BUSINESS_ENTITY = {
     { type: "City", name: "Udumalpet" },
     { type: "City", name: "Tiruppur" },
     { type: "City", name: "Coimbatore" },
-    { type: "AdministrativeArea", name: "Tamil Nadu" },
+    { type: "AdministrativeArea", name: "Tamilnadu" },
     { type: "Country", name: "India", identifier: "IN" },
   ],
   languages: ["en"],
@@ -72,10 +74,10 @@ export const SITE = {
   email: BUSINESS_ENTITY.email,
   phone: BUSINESS_ENTITY.telephone,
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
-  contactAddress: BUSINESS_ENTITY.address.formatted,
-  contactMapQuery: `${BUSINESS_ENTITY.name}, ${BUSINESS_ENTITY.address.formatted}`,
+  contactAddress,
+  contactMapQuery: `${BUSINESS_ENTITY.name}, ${contactAddress}`,
   contactMapUrl: BUSINESS_ENTITY.mapUrl,
-  location: "", // TODO(owner): e.g. "Based in Tamil Nadu, India · working worldwide"
+  location: "", // TODO(owner): e.g. "Based in Tamilnadu, India · working worldwide"
   responseTime: "", // TODO(owner): e.g. "within one business day"
   availability: "",
   twitter: BUSINESS_ENTITY.socialProfiles.twitter,

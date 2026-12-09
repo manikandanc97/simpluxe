@@ -262,7 +262,7 @@ export const UDUMALPET_PLATFORM_COMPARISON_INSIGHT: InsightPost = {
       paragraphs: [
         "You do not have to stop using Instagram or WhatsApp to create a website.",
         "The idea is to give customers an easier way to find your business, understand what you offer and contact you when they need something.",
-        "At Simpluxe Technologies, we discuss website requirements with businesses in Udumalpet and across Tamil Nadu.",
+        "At Simpluxe Technologies, we discuss website requirements with businesses in Udumalpet and across Tamilnadu.",
         [
           "If you are planning your first business website or looking to improve an existing one, explore our ",
           { type: "link", text: "Website Development Services", href: "/expertise/web-development" },

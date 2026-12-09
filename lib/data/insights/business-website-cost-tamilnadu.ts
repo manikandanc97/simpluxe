@@ -1,18 +1,18 @@
 import type { InsightPost } from "@/types/insight";
 import { COMMON } from "@/lib/data/common";
 
-export const BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT: InsightPost = {
+export const BUSINESS_WEBSITE_COST_TAMILNADU_INSIGHT: InsightPost = {
   status: "published",
-  slug: "business-website-cost-tamil-nadu",
-  title: "How Much Does a Business Website Cost in Tamil Nadu? (2027 Guide)",
-  seoTitle: "Business Website Cost in Tamil Nadu (2027 Guide) | Simpluxe",
+  slug: "business-website-cost-tamilnadu",
+  title: "How Much Does a Business Website Cost in Tamilnadu? (2027 Guide)",
+  seoTitle: "Business Website Cost in Tamilnadu (2027 Guide) | Simpluxe",
   seoDescription:
-    "Understand what shapes business website cost in Tamil Nadu across Udumalpet, Tiruppur and Coimbatore, from basic company sites to e-commerce and web apps.",
+    "Understand what shapes business website cost in Tamilnadu across Udumalpet, Tiruppur and Coimbatore, from basic company sites to e-commerce and web apps.",
   excerpt:
-    "A practical guide to what shapes business website costs in Tamil Nadu, comparing basic websites, professional sites, e-commerce stores and custom web applications.",
+    "A practical guide to what shapes business website costs in Tamilnadu, comparing basic websites, professional sites, e-commerce stores and custom web applications.",
   category: "Website Development",
   publishedAt: "2026-12-02",
-  modifiedAt: "2026-12-02",
+  modifiedAt: "2026-12-09",
   publishedLabel: "2 December 2026",
   readingTime: "7 min",
   author: "Simpluxe Technologies",
@@ -21,17 +21,17 @@ export const BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT: InsightPost = {
   image:
     "https://res.cloudinary.com/drdl4pdnx/image/upload/v1796206361/simpluxe/insights/How_Much_Does_a_Business_Website_Cost_in_Tamil_Nadu_2027_Guide_kalcew.png",
   imageAlt:
-    "Editorial illustration for a 2027 guide on business website development costs in Tamil Nadu",
+    "Editorial illustration for a 2027 guide on business website development costs in Tamilnadu",
   showSectionLabels: false,
   wordCount: 1380,
   introduction: [
     "If you run a business in Udumalpet, Tiruppur or Coimbatore and ask around for a website quote, the answers can feel confusing. One developer offers a site quickly at a very low fee, while an agency proposes a much larger budget for what sounds like the same thing.",
     "The reason for this gap is simple: a business website is not a single fixed product. A five-page company profile for a local clinic or hardware store requires very different work from a textile export catalogue, an online store with payment integration or a custom portal for managing orders.",
-    "This guide explains what drives website development costs in Tamil Nadu in 2027, how different website types compare and what to check before choosing a development partner.",
+    "This guide explains what drives website development costs in Tamilnadu in 2027, how different website types compare and what to check before choosing a development partner.",
   ],
   sections: [
     {
-      heading: "1. What Affects Website Development Cost in Tamil Nadu?",
+      heading: "1. What Affects Website Development Cost in Tamilnadu?",
       paragraphs: [
         "Website quotes are out of which time, skill and technical setup required to plan, design, build and test the site is the base. When two proposals look very different they in fact may be different in terms of what they include rather than just the price.",
         "The main factors that affect website cost are:",
@@ -51,7 +51,7 @@ export const BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT: InsightPost = {
     {
       heading: "2. Comparing Website Types by Business Need",
       paragraphs: [
-        "Before asking for a quote, identify which category fits your current business stage. Most companies in Tamil Nadu fall into one of four broad types.",
+        "Before asking for a quote, identify which category fits your current business stage. Most companies in Tamilnadu fall into one of four broad types.",
       ],
       table: {
         headers: ["Website Type", "Typical Purpose", "Common Features", "Best Suited For"],
@@ -170,7 +170,7 @@ export const BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT: InsightPost = {
       ],
       bullets: [
         "Not confirming ownership: Ensure the domain, hosting account and code or admin access belong to your business, not a developer's personal account.",
-        "Ignoring mobile speed: Most visitors in Tamil Nadu browse on mobile phones; heavy, unoptimised pages drive customers away.",
+        "Ignoring mobile speed: Most visitors in Tamilnadu browse on mobile phones; heavy, unoptimised pages drive customers away.",
         "Skipping written scope: Without a clear list of pages, features and revisions, small changes can turn into unexpected charges.",
         "Forgetting post-launch support: Clarify who handles updates, backups and technical issues after launch.",
         "Trusting unrealistic promises: Be cautious of anyone promising instant Google top rankings or guaranteed sales.",
@@ -181,7 +181,7 @@ export const BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT: InsightPost = {
       paragraphs: [],
       faqs: [
         {
-          question: "How long does it take to build a business website in Tamil Nadu?",
+          question: "How long does it take to build a business website in Tamilnadu?",
           answer:
             "Timeline depends on scope and how quickly content is ready. A basic company website can often be completed in a few weeks, while a custom e-commerce store or web application takes longer due to design, integration and testing.",
         },
@@ -208,9 +208,9 @@ export const BUSINESS_WEBSITE_COST_TAMIL_NADU_INSIGHT: InsightPost = {
       ],
     },
     {
-      heading: "Planning a Business Website in Tamil Nadu?",
+      heading: "Planning a Business Website in Tamilnadu?",
       paragraphs: [
-        "A practical website budget starts with clarity on what your business needs today and what can wait for later. Whether you are in Udumalpet, Tiruppur, Coimbatore or elsewhere in Tamil Nadu, a transparent scope makes every decision easier.",
+        "A practical website budget starts with clarity on what your business needs today and what can wait for later. Whether you are in Udumalpet, Tiruppur, Coimbatore or elsewhere in Tamilnadu, a transparent scope makes every decision easier.",
         [
           "At ",
           COMMON.brand.wordmarkLead + COMMON.brand.wordmarkTrail + " " + COMMON.brand.subtitle,

@@ -57,6 +57,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/insights/business-website-cost-tamil-nadu",
+        destination: "/insights/business-website-cost-tamilnadu",
+        permanent: true,
+      },
+      {
         source: "/services/:slug",
         destination: "/expertise/:slug",
         permanent: true,
