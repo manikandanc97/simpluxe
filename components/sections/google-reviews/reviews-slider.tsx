@@ -8,11 +8,19 @@ import {
 import { cn } from "@/lib/utils";
 import { ChevronLeftIcon } from "@animateicons/react/lucide/chevron-left-icon";
 import { ChevronRightIcon } from "@animateicons/react/lucide/chevron-right-icon";
+import {
+  animate,
+  m as motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const SWIPE_THRESHOLD_PX = 40;
 const SCROLLABLE_REVIEW_CHAR_THRESHOLD = 320;
+const REVIEW_DURATION = 8000;
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -149,16 +157,44 @@ function ReviewCard({
   );
 }
 
-export function ReviewsSlider({ reviews }: { reviews: readonly NormalizedGoogleReview[] }) {
+export function ReviewsSlider({
+  reviews,
+}: {
+  reviews: readonly NormalizedGoogleReview[];
+}) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const progress = useMotionValue(0);
+  const isInView = useInView(containerRef, { amount: 0.25 });
+  const reduceMotion = useReducedMotion();
   const total = reviews.length;
   const hasMultiple = total > 1;
   const safeIndex = activeIndex < total ? activeIndex : 0;
 
   const goToIndex = useCallback((targetIndex: number) => {
+    if (total === 0) return;
+
+    progress.set(0);
     setActiveIndex(((targetIndex % total) + total) % total);
-  }, [total]);
+  }, [progress, total]);
+
+  useEffect(() => {
+    if (!hasMultiple || !isInView || isPaused || reduceMotion) return;
+
+    const remainingDuration = (1 - progress.get()) * REVIEW_DURATION;
+    const playback = animate(progress, 1, {
+      duration: remainingDuration / 1000,
+      ease: "linear",
+      onComplete: () => {
+        progress.set(0);
+        setActiveIndex((previous) => (previous + 1) % total);
+      },
+    });
+
+    return () => playback.stop();
+  }, [activeIndex, hasMultiple, isInView, isPaused, progress, reduceMotion, total]);
 
   if (total === 0) return null;
 
@@ -181,6 +217,7 @@ export function ReviewsSlider({ reviews }: { reviews: readonly NormalizedGoogleR
   };
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    setIsPaused(true);
     const touch = event.touches[0];
     if (touch) touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
@@ -189,6 +226,7 @@ export function ReviewsSlider({ reviews }: { reviews: readonly NormalizedGoogleR
     const start = touchStartRef.current;
     const touch = event.changedTouches[0];
     touchStartRef.current = null;
+    setIsPaused(false);
     if (!start || !touch) return;
 
     const deltaX = touch.clientX - start.x;
@@ -200,11 +238,16 @@ export function ReviewsSlider({ reviews }: { reviews: readonly NormalizedGoogleR
 
   return (
     <div
+      ref={containerRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={GOOGLE_REVIEWS_COPY.sliderLabel}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="flex min-h-0 w-full flex-1 flex-col gap-5 focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring lg:h-full"
@@ -232,10 +275,18 @@ export function ReviewsSlider({ reviews }: { reviews: readonly NormalizedGoogleR
                 aria-label={GOOGLE_REVIEWS_COPY.goToReview(index + 1, total)}
                 onClick={() => goToIndex(index)}
                 className={cn(
-                  "h-2 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                  index === safeIndex ? "w-6 bg-primary" : "w-2 bg-slate-300 hover:bg-slate-400"
+                  "relative h-2 overflow-hidden rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  index === safeIndex ? "w-6 bg-primary/20" : "w-2 bg-slate-300 hover:bg-slate-400"
                 )}
-              />
+              >
+                {index === safeIndex ? (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-0 origin-left rounded-full bg-primary"
+                    style={{ scaleX: progress }}
+                  />
+                ) : null}
+              </button>
             ))}
           </div>
           <span className="text-xs font-semibold tabular-nums tracking-wide text-muted-foreground" aria-live="polite">

@@ -14,7 +14,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge } from "@/components/ui/badge";
 
 export function Channels() {
-  const mapQuery = encodeURIComponent(SITE.contactMapCoordinates);
+  const mapQuery = encodeURIComponent(SITE.contactMapQuery);
   const telephoneHref = `tel:${SITE.phone.replace(/\s/g, "")}`;
   const [copiedEmail, setCopiedEmail] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

@@ -41,9 +41,10 @@ export function getBusinessEntitySchema() {
     telephone: BUSINESS_ENTITY.telephone,
     address: {
       "@type": "PostalAddress",
-      streetAddress: BUSINESS_ENTITY.address.plusCode,
+      streetAddress: BUSINESS_ENTITY.address.streetAddress,
       addressLocality: BUSINESS_ENTITY.address.locality,
       addressRegion: BUSINESS_ENTITY.address.region,
+      postalCode: BUSINESS_ENTITY.address.postalCode,
       addressCountry: BUSINESS_ENTITY.address.countryCode,
     },
     geo: {

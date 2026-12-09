@@ -34,11 +34,14 @@ export const BUSINESS_ENTITY = {
   telephone: contactPhone,
   address: {
     plusCode: "H7C2+3HP",
+    streetAddress: "5/227 A, Saradhamani layout, Near KVS colony",
+    city: "Udumalaipettai",
     locality: "Kanakkampalayam",
     region: "Tamil Nadu",
+    postalCode: "642126",
     countryCode: "IN",
     countryName: "India",
-    formatted: "H7C2+3HP, Kanakkampalayam, Tamil Nadu, India",
+    formatted: "5/227 A, Saradhamani layout, Near KVS colony, Udumalaipettai, Kanakkampalayam, Tamil Nadu 642126",
   },
   geo: {
     latitude: 10.5702125,
@@ -70,7 +73,7 @@ export const SITE = {
   phone: BUSINESS_ENTITY.telephone,
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
   contactAddress: BUSINESS_ENTITY.address.formatted,
-  contactMapCoordinates: `${BUSINESS_ENTITY.geo.latitude},${BUSINESS_ENTITY.geo.longitude}`,
+  contactMapQuery: `${BUSINESS_ENTITY.name}, ${BUSINESS_ENTITY.address.formatted}`,
   contactMapUrl: BUSINESS_ENTITY.mapUrl,
   location: "", // TODO(owner): e.g. "Based in Tamil Nadu, India · working worldwide"
   responseTime: "", // TODO(owner): e.g. "within one business day"
