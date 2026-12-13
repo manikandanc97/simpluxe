@@ -1,0 +1,29 @@
+# Simpluxe Technologies
+
+> Keep It Simple. Make It Luxury. Custom software and web development studio based in Udumalpet, Tamil Nadu, India.
+
+Simpluxe Technologies designs and engineers fast, scalable web applications, mobile apps, e-commerce stores, SaaS products, and custom business software. Following a disciplined "Think. Code. Launch." approach, the studio serves businesses across Udumalpet, Tiruppur, Pollachi, Coimbatore, Erode, Tamil Nadu, and remote clients globally.
+
+## Core Services
+- Custom Software Development (CRMs, ERP tools, internal business portals)
+- Web Application Development (Next.js, React, TypeScript, Node.js)
+- E-Commerce Website Development
+- Mobile Application Development
+- SaaS Product Development (MVP to production)
+- UI/UX Design & Brand Identity Design
+
+## Key Pages
+- Home: https://simpluxe.in
+- Start a Project / Consultation: https://simpluxe.in/connect
+
+## Official Profiles
+- LinkedIn: https://www.linkedin.com/company/simpluxe-technologies
+- GitHub: https://github.com/simpluxe-technologies
+- Instagram: https://www.instagram.com/simpluxetechnologies/
+
+## Contact & Location
+- Website: https://simpluxe.in
+- Email: connect@simpluxe.in
+- Phone / WhatsApp: +91 86757 48207
+- Address: 5/227 A, Saradhamani Layout, Near KVS Colony, Kanakkampalayam, Udumalpet, Tamil Nadu 642126, India
+- Hours: Monday to Friday, 09:30 – 18:00 IST
