@@ -8,16 +8,19 @@ import { BUSINESS_ENTITY, SITE } from "@/lib/data/site";
 import { AnimatedMail } from "@/components/ui/animated-icons/convenience-icons";
 import { WhatsAppIcon } from "@/components/contact/whatsapp-icon";
 import { ArrowRightIcon } from "@animateicons/react/lucide/arrow-right-icon";
+import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
 import { CheckIcon } from "@animateicons/react/lucide/check-icon";
 import { CopyIcon } from "@animateicons/react/lucide/copy-icon";
+import { InstagramIcon } from "@animateicons/react/lucide/instagram-icon";
+import { LinkedinIcon } from "@animateicons/react/lucide/linkedin-icon";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { StaticIcon, type StaticIconName } from "@/components/ui/static-icon";
+import type { ElementType } from "react";
 
 type SocialChannel = {
   label: string;
   href: string;
-  icon: StaticIconName;
+  icon: ElementType;
   iconClassName: string;
   iconContainerClassName: string;
   hoverClassName: string;
@@ -27,7 +30,7 @@ const SOCIAL_CHANNELS = ([
   {
     label: CONTACT_CHANNELS_COPY.linkedin,
     href: SITE.linkedin,
-    icon: "linkedin",
+    icon: LinkedinIcon,
     iconClassName: "text-linkedin",
     iconContainerClassName: "border-sky-100 bg-sky-50",
     hoverClassName: "hover:border-sky-200",
@@ -35,7 +38,7 @@ const SOCIAL_CHANNELS = ([
   {
     label: CONTACT_CHANNELS_COPY.instagram,
     href: SITE.instagram,
-    icon: "instagram",
+    icon: InstagramIcon,
     iconClassName: "text-instagram",
     iconContainerClassName: "border-pink-100 bg-pink-50",
     hoverClassName: "hover:border-pink-200",
@@ -158,14 +161,14 @@ export function Channels() {
                 >
                   <span className="flex items-center gap-3">
                     <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl border transition-transform group-hover:scale-105 ${channel.iconContainerClassName}`}>
-                      <StaticIcon name={channel.icon} size={18} className={channel.iconClassName} />
+                      <AnimatedIcon icon={channel.icon} size={18} className={channel.iconClassName} />
                     </span>
                     <span className="text-sm font-bold text-foreground transition-colors group-hover:text-primary">
                       {channel.label}
                     </span>
                   </span>
-                  <StaticIcon
-                    name="arrow-up-right"
+                  <AnimatedIcon
+                    icon={ArrowUpRightIcon}
                     size={16}
                     className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
                   />

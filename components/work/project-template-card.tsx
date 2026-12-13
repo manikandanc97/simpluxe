@@ -1,5 +1,7 @@
+import { ExternalLinkIcon } from "@animateicons/react/lucide/external-link-icon";
+import { LockIcon } from "@animateicons/react/lucide/lock-icon";
 import { type Project } from "@/types/project";
-import { StaticIcon } from "@/components/ui/static-icon";
+import { AnimatedIcon } from "@/components/ui/animated-icon";
 import { ProjectPreview } from "@/components/work/project-preview";
 import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import { ThemeImage } from "@/components/ui/theme-image";
@@ -26,7 +28,7 @@ export function ProjectTemplateCard({ project, priority = false }: ProjectTempla
 
         {/* Center: Domain pill */}
         <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-surface-elevated text-2xs font-mono text-muted-foreground truncate max-w-44">
-          <StaticIcon name="lock" size={10} className="text-emerald-500 shrink-0" />
+          <AnimatedIcon icon={LockIcon} size={10} className="text-emerald-500 shrink-0" />
           <span className="truncate">{project.domain}</span>
         </div>
 
@@ -86,7 +88,7 @@ export function ProjectTemplateCard({ project, priority = false }: ProjectTempla
           aria-label={WORK_VIEW_COPY.openInNewTab(project.name)}
           className="size-7 rounded-full bg-surface-elevated text-muted-foreground flex items-center justify-center shrink-0 transition-colors hover:bg-primary hover:text-white"
         >
-          <StaticIcon name="external-link" size={12} />
+          <AnimatedIcon icon={ExternalLinkIcon} size={12} />
         </a>
       </div>
     </article>

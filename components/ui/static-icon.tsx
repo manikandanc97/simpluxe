@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type StaticIconName =
+type StaticIconName =
   | "arrow-left"
   | "arrow-up-right"
   | "briefcase"

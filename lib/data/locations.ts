@@ -68,6 +68,12 @@ export const LOCATION_PAGE_COPY = {
     `Clear answers for ${city} teams planning a website, application, or custom software project.`,
   startProject: COMMON.actions.startProject,
   exploreCapabilities: "Explore capabilities",
+  studioBadge: "Simpluxe Studio",
+  studioSummary: (city: string) =>
+    `Direct strategy, design, and full-stack engineering tailored for ${city} businesses.`,
+  deliveryTitle: (city: string) => `${city} · Transparent Delivery`,
+  deliveryDescription:
+    "Clear milestones, working previews, and predictable handover at every stage.",
 } as const;
 
 export const LOCATIONS: readonly LocationPageData[] = [
