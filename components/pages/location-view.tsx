@@ -8,6 +8,7 @@ import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
 import { BriefcaseIcon } from "@animateicons/react/lucide/briefcase-icon";
 import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
 import { ListChecksIcon } from "@animateicons/react/lucide/list-checks-icon";
+import { LocationScrollButton } from "@/components/pages/location-scroll-button";
 import { AccordionList } from "@/components/sections/faq/accordion-list";
 import { ContactCard } from "@/components/sections/faq/contact-card";
 import { CTA } from "@/components/sections/cta";
@@ -115,7 +116,10 @@ function LocationOverview({ location }: { location: LocationPageData }) {
 
 function LocationCapabilities({ location }: { location: LocationPageData }) {
   return (
-    <Section className="cv-auto border-y border-border/60 bg-white font-satoshi">
+    <Section
+      id="location-capabilities"
+      className="cv-auto scroll-mt-20 border-y border-border/60 bg-white font-satoshi"
+    >
       <Container className="flex flex-col gap-10 lg:gap-12">
         <SectionHeader
           eyebrow={location.capabilities.eyebrow}
@@ -327,15 +331,10 @@ export function LocationView({ location }: { location: LocationPageData }) {
             {LOCATION_PAGE_COPY.startProject}
             <AnimatedIcon icon={ArrowUpRightIcon} size={16} />
           </Link>
-          <Link
-            href="#location-capabilities-heading"
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "border-white/30 bg-white/10 text-white shadow-none hover:border-white/50 hover:bg-white/15"
-            )}
-          >
-            {LOCATION_PAGE_COPY.exploreCapabilities}
-          </Link>
+          <LocationScrollButton
+            label={LOCATION_PAGE_COPY.exploreCapabilities}
+            targetId="location-capabilities"
+          />
         </div>
       </PageHero>
       <LocationOverview location={location} />
