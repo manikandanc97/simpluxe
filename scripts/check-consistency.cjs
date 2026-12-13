@@ -72,15 +72,16 @@ for (const file of sources) {
   visit(ast);
 }
 
-const VERIFICATION_FILES = new Set([
+const ROOT_STANDALONE_FILES = new Set([
   "BingSiteAuth.xml",
   "2323d31fba0f4792880ca570c95450b9.txt",
+  "llms.txt",
 ]);
 
 for (const file of publicFiles) {
-  const isRootVerificationFile =
-    path.dirname(file) === "public" && VERIFICATION_FILES.has(path.basename(file));
-  if (!isRootVerificationFile) {
+  const isRootStandaloneFile =
+    path.dirname(file) === "public" && ROOT_STANDALONE_FILES.has(path.basename(file));
+  if (!isRootStandaloneFile) {
     if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z0-9]+$/.test(path.basename(file))) {
       failures.push(`${file}: use lowercase kebab-case asset filenames`);
     }

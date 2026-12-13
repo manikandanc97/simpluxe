@@ -195,6 +195,23 @@ export async function SiteFooter({ onStartProject }: SiteFooterProps) {
           </div>
         </div>
 
+        <div className="flex flex-col gap-4 border-b border-border py-6 sm:flex-row sm:items-center sm:gap-8">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-heading">
+            {FOOTER_DATA.locationsTitle}
+          </h3>
+          <nav aria-label={FOOTER_DATA.locationsTitle} className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {FOOTER_DATA.locations.map((location) => (
+              <Link
+                key={location.href}
+                href={location.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                {location.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
         {/* Copyright & Bottom Bar */}
         <div className="pt-8 flex flex-col items-center justify-between gap-6 text-xs text-muted-foreground lg:flex-row">
           <p>

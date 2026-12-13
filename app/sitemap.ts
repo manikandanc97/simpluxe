@@ -2,6 +2,7 @@ import { SITE } from "@/lib/data/site";
 import { getServicePath, SERVICES_LIST } from "@/lib/data/services";
 import { INSIGHTS, INSIGHTS_PAGE_COPY } from "@/lib/data/insights";
 import { PRIVACY_LAST_MODIFIED, TERMS_LAST_MODIFIED } from "@/lib/data/legal";
+import { getLocationPath, LOCATIONS } from "@/lib/data/locations";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -36,6 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.8,
     },
+    ...LOCATIONS.map((location) => ({
+      url: `${SITE.url}${getLocationPath(location.slug)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     {
       url: `${SITE.url}/insights`,
       changeFrequency: "monthly",

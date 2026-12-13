@@ -6,12 +6,19 @@ interface FooterCapabilityItem {
   id?: string;
 }
 
+interface FooterLocationItem {
+  label: string;
+  href: string;
+}
+
 export interface FooterData {
   navIcons: Record<string, AnimatedIconName>;
   capabilities: FooterCapabilityItem[];
   brandDescription: string;
   exploreTitle: string;
   capabilitiesTitle: string;
+  locationsTitle: string;
+  locations: FooterLocationItem[];
   connectTitle: string;
   ctaTitle: string;
   ctaDescription: string;

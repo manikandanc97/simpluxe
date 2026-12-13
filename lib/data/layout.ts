@@ -79,6 +79,12 @@ export const FOOTER_DATA: FooterData = {
   brandDescription: "Where architectural simplicity meets high-end digital craftsmanship. We distill complex challenges into effortless, ultra-refined experiences engineered to elevate ambitious brands.",
   exploreTitle: "Explore",
   capabilitiesTitle: "Capabilities",
+  locationsTitle: "Locations",
+  locations: [
+    { label: "Udumalpet", href: "/locations/udumalpet" },
+    { label: "Tiruppur", href: "/locations/tiruppur" },
+    { label: "Coimbatore", href: "/locations/coimbatore" },
+  ],
   connectTitle: COMMON.pages.connect,
   ctaTitle: "Have a project in mind?",
   ctaDescription: "Let's discuss your idea and turn it into a premium digital product.",
