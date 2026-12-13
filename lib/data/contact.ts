@@ -21,6 +21,11 @@ export const CONTACT_CHANNELS_COPY = {
   officeLocation: "Office location",
   openInMaps: "Open in Google Maps",
   mapTitle: `${BUSINESS_ENTITY.name} office location`,
+  socialTitle: "Follow our work",
+  socialDescription: "Updates, launches and studio stories.",
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  visitProfile: "Visit profile",
 } as const;
 export const CONTACT_HERO_COPY = {
   letSBuildYourSystem: "Let's build your system ",

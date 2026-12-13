@@ -12,6 +12,35 @@ import { CheckIcon } from "@animateicons/react/lucide/check-icon";
 import { CopyIcon } from "@animateicons/react/lucide/copy-icon";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { StaticIcon, type StaticIconName } from "@/components/ui/static-icon";
+
+type SocialChannel = {
+  label: string;
+  href: string;
+  icon: StaticIconName;
+  iconClassName: string;
+  iconContainerClassName: string;
+  hoverClassName: string;
+};
+
+const SOCIAL_CHANNELS = ([
+  {
+    label: CONTACT_CHANNELS_COPY.linkedin,
+    href: SITE.linkedin,
+    icon: "linkedin",
+    iconClassName: "text-linkedin",
+    iconContainerClassName: "border-sky-100 bg-sky-50",
+    hoverClassName: "hover:border-sky-200",
+  },
+  {
+    label: CONTACT_CHANNELS_COPY.instagram,
+    href: SITE.instagram,
+    icon: "instagram",
+    iconClassName: "text-instagram",
+    iconContainerClassName: "border-pink-100 bg-pink-50",
+    hoverClassName: "hover:border-pink-200",
+  },
+] satisfies SocialChannel[]).filter((channel) => channel.href);
 
 export function Channels() {
   const mapQuery = encodeURIComponent(SITE.contactMapQuery);
@@ -106,6 +135,44 @@ export function Channels() {
             </div>
             <AnimatedIcon icon={ArrowRightIcon} size={16} className="text-muted-foreground transition-all group-hover:text-emerald-600 group-hover:translate-x-1" />
           </a>
+        )}
+        {SOCIAL_CHANNELS.length > 0 && (
+          <div className="flex flex-col gap-3 border-t border-border pt-4">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-heading">
+                {CONTACT_CHANNELS_COPY.socialTitle}
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                {CONTACT_CHANNELS_COPY.socialDescription}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {SOCIAL_CHANNELS.map((channel) => (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${CONTACT_CHANNELS_COPY.visitProfile}: ${channel.label}`}
+                  className={`group flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-4 transition-all duration-200 shadow-2xs hover:bg-card hover:shadow-card ${channel.hoverClassName}`}
+                >
+                  <span className="flex items-center gap-3">
+                    <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl border transition-transform group-hover:scale-105 ${channel.iconContainerClassName}`}>
+                      <StaticIcon name={channel.icon} size={18} className={channel.iconClassName} />
+                    </span>
+                    <span className="text-sm font-bold text-foreground transition-colors group-hover:text-primary">
+                      {channel.label}
+                    </span>
+                  </span>
+                  <StaticIcon
+                    name="arrow-up-right"
+                    size={16}
+                    className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
         )}
         {SITE.contactAddress && (
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xs">

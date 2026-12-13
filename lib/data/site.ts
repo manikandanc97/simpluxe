@@ -13,6 +13,8 @@ const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "connect@simpluxe.
 const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 8675748207";
 const contactAddress =
   "5/227 A, Saradhamani layout, Near KVS colony, Kanakkampalayam, Udumalpet, Tamilnadu 642126";
+const linkedinUrl = "https://www.linkedin.com/company/simpluxe-technologies";
+const instagramUrl = "https://www.instagram.com/simpluxetechnologies/";
 
 function verifiedHttpsUrl(value: string | undefined) {
   const candidate = value?.trim();
@@ -60,8 +62,8 @@ export const BUSINESS_ENTITY = {
   languages: ["en"],
   socialProfiles: {
     twitter: verifiedHttpsUrl(process.env.NEXT_PUBLIC_TWITTER_URL),
-    linkedin: verifiedHttpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
-    instagram: verifiedHttpsUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    linkedin: verifiedHttpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL) || linkedinUrl,
+    instagram: verifiedHttpsUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL) || instagramUrl,
     youtube: verifiedHttpsUrl(process.env.NEXT_PUBLIC_YOUTUBE_URL),
     github: verifiedHttpsUrl(process.env.NEXT_PUBLIC_GITHUB_URL),
   },

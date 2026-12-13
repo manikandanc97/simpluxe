@@ -101,11 +101,11 @@ export async function SiteFooter({ onStartProject }: SiteFooterProps) {
                 )}
 
                 {SITE.linkedin && (
-                  <SocialIconLink href={SITE.linkedin} label={SITE_FOOTER_COPY.linkedin} icon="linkedin" className="bg-sky-50 border border-sky-100 text-linkedin hover:bg-sky-100" />
+                  <SocialIconLink href={SITE.linkedin} label={SITE_FOOTER_COPY.linkedin} icon="linkedin" iconSize={19} className="bg-sky-50 border border-sky-100 text-linkedin hover:bg-sky-100" />
                 )}
 
                 {SITE.instagram && (
-                  <SocialIconLink href={SITE.instagram} label={SITE_FOOTER_COPY.instagram} icon="instagram" iconSize={17} className="bg-pink-50 border border-pink-100 text-instagram hover:bg-pink-100" />
+                  <SocialIconLink href={SITE.instagram} label={SITE_FOOTER_COPY.instagram} icon="instagram" iconSize={20} className="bg-pink-50 border border-pink-100 text-instagram hover:bg-pink-100" />
                 )}
 
                 {SITE.youtube && (
