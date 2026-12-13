@@ -1,32 +1,35 @@
 {
-  "commitSha": "ff292110d305c026458a8bde7700a15239bec6fd",
-  "updatedAt": "2026-12-13T11:23:38.274Z",
+  "commitSha": "5bb55f233928516c7ac444d41b3f24c72e535b9d",
+  "updatedAt": "2026-12-13T16:14:47.583Z",
   "lastSubmission": {
-    "totalUrls": 15,
+    "totalUrls": 23,
     "statuses": [
       200
     ]
   },
   "fingerprints": {
-    "https://simpluxe.in": "bd116ed531f8fd8f22ca3e26d5e62575ddf8c907c835ab3b20b97e5f2a613b98",
-    "https://simpluxe.in/creations": "e6daa5daa6c9e67ec7fa4ed014f0c4a119bf0d79147ed45139599914b230c6a7",
-    "https://simpluxe.in/expertise": "ee10470167e8a188f62efac4f9a025f8e450b296561636c5c59fba6fcd978dbc",
-    "https://simpluxe.in/expertise/web-development": "557f61acc9df04694c476a92ece8de1638fc49a9a0574b4c4d2a2c7f6ec856ee",
-    "https://simpluxe.in/expertise/web-application-development": "7a5777f328f9db49d7d2e8aff44eab59620a8fd5a2fa974617fe5363ad6c917e",
-    "https://simpluxe.in/expertise/ecommerce-development": "2d2621f67e0411f672da2327fd99227011cc7e8a443f157c849a431694c2aa5d",
-    "https://simpluxe.in/expertise/mobile-app-development": "59c23b2257e47696acc90418ecdbb88c45d59acb3b6efe02d2d91be33436dac1",
-    "https://simpluxe.in/expertise/saas-development": "e8f35fcab4a537f8b3d99cd93250686646cb682e9d8f2ffd14eb7c30192d8a87",
-    "https://simpluxe.in/expertise/brand-identity": "948d324b747303ba7618b408a83d4446dd479a9a7bdc459cd81fd02a226bc7ab",
-    "https://simpluxe.in/expertise/ui-ux-design": "e47a0624cdeff31f6ee30923048316f60024feb1f3ccb72c2137ce4b080d1420",
-    "https://simpluxe.in/expertise/custom-software-development": "c373271087046528b249d1c9ace958df19f17ce29486ecffbd74d1fa5b8f6919",
-    "https://simpluxe.in/inside": "cd16ef6616b50e455925c172b4df2fb64b2e9fece6544c778cd4ebfac37cfb3a",
-    "https://simpluxe.in/connect": "ce08f9a99ebbfa660a39256263b556908d7a0e9728a47d5591e9e404f7d214d0",
-    "https://simpluxe.in/insights": "6a062f2a497a4dd3d341428065bd17262e3029624823a2e9f24057fcd47b76e7",
-    "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "c1b69090b2bc96830098df3e734482c0063f116cb6514b2157a1cb13b599951e",
-    "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "6a6d73e96f50797b7021fe1d9126ef72dc485d429b809296fef9a54f4f937933",
-    "https://simpluxe.in/insights/business-website-cost-tamilnadu": "f6f2e795847e0a04e2de32796520c9348c00df21ac892347563055779aca25c9",
-    "https://simpluxe.in/lab": "5f10136e0da01f85d8a35af6d6d72f72808134d436a084c256f913a9e46644d0",
-    "https://simpluxe.in/privacy": "73eefdc71143fdf8894dae32f423ffd76907ba8068684174260a76f6e656dc21",
-    "https://simpluxe.in/terms": "b999e27aa1725b852ecb2bd1aa5f73ff9703590f66e404b3be50379f080fdde2"
+    "https://simpluxe.in": "46045f7614c37c5e6da30d24b2d45bcb63f8bed4d4a71c4f7efa9a9f7aef8ecd",
+    "https://simpluxe.in/creations": "ed2db80f49dec00dd269ee2002f97b40828a6ccf820356cbb9bf6ca0f4cc8b30",
+    "https://simpluxe.in/expertise": "5d66a0a5dff8daf9b603964fedce937f2e69937b959957f35bde62e43fe05c07",
+    "https://simpluxe.in/expertise/web-development": "c266ba6789751bf56fedab4dd3b8e88940ca3886f35e90b3e6c58805d85fa425",
+    "https://simpluxe.in/expertise/web-application-development": "5789897aa9c9d93a2f9a2deee29e3e5f9f7b7d8cdebdbe60583bdf4e7518ac47",
+    "https://simpluxe.in/expertise/ecommerce-development": "a29ffd34008509660624d76e94e75368ca2c1372aa642d2d5eeca59f7d3ac781",
+    "https://simpluxe.in/expertise/mobile-app-development": "c8f577bb08dceeb8acc521e668a2c9716d7e064da108b3f50c8732499682ab12",
+    "https://simpluxe.in/expertise/saas-development": "22bfa6eefe1aed1bec2ba0dcb482e1ba10bec70ac81fd152c362e6ecb04f63ab",
+    "https://simpluxe.in/expertise/brand-identity": "55333401e484cd602c73acfdc8d25530fc4a6cd1e6500edc226a735b42a3cd40",
+    "https://simpluxe.in/expertise/ui-ux-design": "af04c5213c3d63c53020d6b804294134a6d09940d254995ece53dd5d1bb38227",
+    "https://simpluxe.in/expertise/custom-software-development": "14ce203bcdab576945d928c7539427c82e29e52bad7f7089250d4d9599edf374",
+    "https://simpluxe.in/inside": "ce111d5570084e8ce8230f59e843d37b88b78dc71c6488baa62db2b787f6e470",
+    "https://simpluxe.in/connect": "6439dea1bf6baf7e4a4b055c7154e27007618bc7c8dd26a0b15668acb098da6d",
+    "https://simpluxe.in/locations/udumalpet": "a7521f660eafc93007c2ca305d788a4510195c330e033c363a88046d25c60dad",
+    "https://simpluxe.in/locations/tiruppur": "6d1c29d28b973b8096fdf99d7fbca4545299bb15a628d71df5c62aca1b0f0195",
+    "https://simpluxe.in/locations/coimbatore": "a868d66846bb1430f006a3ac68caf3a74d4766852329f3340ba0615dda54ac20",
+    "https://simpluxe.in/insights": "d4d403afee07781d17058788ef4e53353f51aef3011f8e3ce7306d9522c83d4c",
+    "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "679cad11ae226096a21ebf0fb19231830bf1ead2586f332540f93c170532695d",
+    "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "07fed4804f5d199e1b6a7b09ebdb330854618bde2252025ab2b2a0e2342d320e",
+    "https://simpluxe.in/insights/business-website-cost-tamilnadu": "304a255211e11c7684fef4532c530cc9df568785f9ca44c61e00d99b63f2284d",
+    "https://simpluxe.in/lab": "b71b410b261a8946273671cd24b066e38f60d1c9b6a399c9e917bf46c8fa9cfd",
+    "https://simpluxe.in/privacy": "3aa1ce6ca1cc6bd5ae7968e7d2be78aeb68a75d52a77d0b216c126cce8cfbfbf",
+    "https://simpluxe.in/terms": "8daba142647b03f534d1a88ce08b9f37ef9238d3335cbb115b4dd0769cb86547"
   }
 }
