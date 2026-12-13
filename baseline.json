@@ -1,8 +1,8 @@
 {
-  "commitSha": "5bb55f233928516c7ac444d41b3f24c72e535b9d",
-  "updatedAt": "2026-12-13T16:14:47.583Z",
+  "commitSha": "6880f31cb02f344a98eb2d788158da87365c3818",
+  "updatedAt": "2026-12-13T16:37:45.802Z",
   "lastSubmission": {
-    "totalUrls": 23,
+    "totalUrls": 3,
     "statuses": [
       200
     ]
@@ -21,9 +21,9 @@
     "https://simpluxe.in/expertise/custom-software-development": "14ce203bcdab576945d928c7539427c82e29e52bad7f7089250d4d9599edf374",
     "https://simpluxe.in/inside": "ce111d5570084e8ce8230f59e843d37b88b78dc71c6488baa62db2b787f6e470",
     "https://simpluxe.in/connect": "6439dea1bf6baf7e4a4b055c7154e27007618bc7c8dd26a0b15668acb098da6d",
-    "https://simpluxe.in/locations/udumalpet": "a7521f660eafc93007c2ca305d788a4510195c330e033c363a88046d25c60dad",
-    "https://simpluxe.in/locations/tiruppur": "6d1c29d28b973b8096fdf99d7fbca4545299bb15a628d71df5c62aca1b0f0195",
-    "https://simpluxe.in/locations/coimbatore": "a868d66846bb1430f006a3ac68caf3a74d4766852329f3340ba0615dda54ac20",
+    "https://simpluxe.in/locations/udumalpet": "17349e8139a359061ddea16f498c5e45ec1166c2373603a34c97c4f4413cff9c",
+    "https://simpluxe.in/locations/tiruppur": "6fedd0f36225e2c649aa216766058e050496bb1b372866918bce2e7d09ade908",
+    "https://simpluxe.in/locations/coimbatore": "57f7933658ad7e6867e4de588cc28791be319faa0f773f522b985f87da205f83",
     "https://simpluxe.in/insights": "d4d403afee07781d17058788ef4e53353f51aef3011f8e3ce7306d9522c83d4c",
     "https://simpluxe.in/insights/website-for-tiruppur-textile-businesses": "679cad11ae226096a21ebf0fb19231830bf1ead2586f332540f93c170532695d",
     "https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet": "07fed4804f5d199e1b6a7b09ebdb330854618bde2252025ab2b2a0e2342d320e",
