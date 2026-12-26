@@ -7,6 +7,7 @@ import { useReducedMotion } from "motion/react";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
 import { AnimatedArrowRight } from "@/components/ui/animated-icons/convenience-icons";
 import { MockupSkeleton } from "@/components/ui/skeleton";
+import { getServicePath } from "@/lib/data/services/routes";
 import { WHAT_WE_BUILD_CARD_COPY, type HomeService } from "@/lib/data/what-we-build";
 
 const loadingSkeleton = () => <MockupSkeleton />;
@@ -83,8 +84,7 @@ export const ServiceCard = memo(function ServiceCard({
   return (
     <Link
       ref={cardRef}
-      href={`/expertise#${service.id}`}
-      scroll={false}
+      href={getServicePath(service.id)}
       data-animated-icon-target
       data-inactive={!isCurrentSlide}
       onPointerEnter={(event) => {

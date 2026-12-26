@@ -38,7 +38,6 @@ interface ShowcaseSideCardProps {
     publicId: string;
     version: string;
   };
-  alt: string;
   className: string;
   sizes: string;
   loading?: "eager" | "lazy";
@@ -46,7 +45,6 @@ interface ShowcaseSideCardProps {
 
 function ShowcaseSideCard({
   src,
-  alt,
   className,
   sizes,
   loading = "lazy",
@@ -58,7 +56,7 @@ function ShowcaseSideCard({
     >
       <Image
         src={cloudinaryImageUrl(src)}
-        alt={alt}
+        alt=""
         fill
         sizes={sizes}
         className="object-cover object-center"
@@ -75,19 +73,16 @@ export function HeroCollage() {
       <div className="hero-showcase-stage relative w-full select-none">
         <ShowcaseSideCard
           src={HERO_SHOWCASE_IMAGES.storefront}
-          alt={HERO_SHOWCASE_COPY.cardTitles.storefront}
           className="hero-card-outer-left z-0"
           sizes="(max-width: 639px) 96px, (max-width: 1023px) 224px, 248px"
         />
         <ShowcaseSideCard
           src={HERO_SHOWCASE_IMAGES.cyberMatrix}
-          alt={HERO_SHOWCASE_COPY.cardTitles.cyberMatrix}
           className="hero-card-mid-left z-10"
           sizes="(max-width: 639px) 112px, (max-width: 1023px) 240px, 272px"
         />
         <ShowcaseSideCard
           src={HERO_SHOWCASE_IMAGES.pagoda}
-          alt={HERO_SHOWCASE_COPY.cardTitles.pagoda}
           className="hero-card-inner-left z-20"
           sizes="(max-width: 639px) 128px, (max-width: 1023px) 256px, 288px"
         />
@@ -106,19 +101,16 @@ export function HeroCollage() {
 
         <ShowcaseSideCard
           src={HERO_SHOWCASE_IMAGES.gradient}
-          alt={HERO_SHOWCASE_COPY.cardTitles.gradient}
           className="hero-card-inner-right z-20"
           sizes="(max-width: 639px) 128px, (max-width: 1023px) 256px, 288px"
         />
         <ShowcaseSideCard
           src={HERO_SHOWCASE_IMAGES.creator}
-          alt={HERO_SHOWCASE_COPY.cardTitles.creator}
           className="hero-card-mid-right z-10"
           sizes="(max-width: 639px) 112px, (max-width: 1023px) 240px, 272px"
         />
         <ShowcaseSideCard
           src={HERO_SHOWCASE_IMAGES.storyboard}
-          alt={HERO_SHOWCASE_COPY.cardTitles.storyboard}
           className="hero-card-outer-right z-0"
           sizes="(max-width: 639px) 96px, (max-width: 1023px) 224px, 248px"
         />
