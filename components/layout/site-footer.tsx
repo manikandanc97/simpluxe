@@ -51,6 +51,7 @@ function FooterContactRow({ href, label, iconName }: FooterContactRowProps) {
   return (
     <a
       href={href}
+      data-analytics-location="footer"
       className="flex items-center gap-3.5 text-sm text-muted-foreground transition-colors hover:text-primary group"
     >
       <FooterAnimatedBadge name={iconName} />

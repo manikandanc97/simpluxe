@@ -5,28 +5,35 @@
 Simpluxe Technologies designs and engineers fast, scalable web applications, mobile apps, e-commerce stores, SaaS products, and custom business software. Following a disciplined "Think. Code. Launch." approach, the studio serves businesses across Udumalpet, Tiruppur, Pollachi, Coimbatore, Erode, Tamil Nadu, and remote clients globally.
 
 ## Core Services
-- Custom Software Development (CRMs, ERP tools, internal business portals)
-- Web Application Development (Next.js, React, TypeScript, Node.js)
-- E-Commerce Website Development
-- Mobile Application Development
-- SaaS Product Development (MVP to production)
-- UI/UX Design & Brand Identity Design
+- Custom Website Development: https://simpluxe.in/expertise/web-development
+- Web Application Development: https://simpluxe.in/expertise/web-application-development
+- E-Commerce Website Development: https://simpluxe.in/expertise/ecommerce-development
+- Mobile Application Development: https://simpluxe.in/expertise/mobile-app-development
+- SaaS Product Development: https://simpluxe.in/expertise/saas-development
+- Brand Identity Design: https://simpluxe.in/expertise/brand-identity
+- UI/UX Design: https://simpluxe.in/expertise/ui-ux-design
+- Custom Software Development: https://simpluxe.in/expertise/custom-software-development
+
+## Service Areas
+- Udumalpet: https://simpluxe.in/locations/udumalpet
+- Tiruppur: https://simpluxe.in/locations/tiruppur
+- Coimbatore: https://simpluxe.in/locations/coimbatore
+- Tamil Nadu, India
 
 ## Key Pages
 - Home: https://simpluxe.in
-- Start a Project / Consultation: https://simpluxe.in/connect
-- Software & Web Development in Udumalpet: https://simpluxe.in/locations/udumalpet
-- Web & Custom Software Development in Tiruppur: https://simpluxe.in/locations/tiruppur
-- Custom Software & Web App Development in Coimbatore: https://simpluxe.in/locations/coimbatore
+- Expertise & Services: https://simpluxe.in/expertise
+- Selected Work: https://simpluxe.in/creations
+- Insights & Guides: https://simpluxe.in/insights
+- Inside Simpluxe: https://simpluxe.in/inside
+- Start a Project / Contact: https://simpluxe.in/connect
 
 ## Official Profiles
 - LinkedIn: https://www.linkedin.com/company/simpluxe-technologies
-- GitHub: https://github.com/simpluxe-technologies
 - Instagram: https://www.instagram.com/simpluxetechnologies/
 
 ## Contact & Location
 - Website: https://simpluxe.in
 - Email: connect@simpluxe.in
-- Phone / WhatsApp: +91 86757 48207
+- Phone: +91 8675748207
 - Address: 5/227 A, Saradhamani Layout, Near KVS Colony, Kanakkampalayam, Udumalpet, Tamil Nadu 642126, India
-- Hours: Monday to Friday, 09:30 – 18:00 IST

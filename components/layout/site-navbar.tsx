@@ -45,19 +45,20 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
   };
 
   return (
-    <header
-      role="banner"
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 flex w-full flex-col items-center border-b font-satoshi transition-all duration-500",
-        scrolled || mobileOpen
-          ? "border-slate-200/60 bg-background/80 shadow-sm backdrop-blur-2xl backdrop-saturate-150"
-          : "border-slate-200/40 bg-background/80 shadow-none backdrop-blur-2xl backdrop-saturate-150"
-      )}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setMobileOpen(false);
-      }}
-    >
-      <div className="relative z-30 flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <>
+      <header
+        role="banner"
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 flex w-full flex-col items-center border-b font-satoshi transition-all duration-500",
+          scrolled || mobileOpen
+            ? "border-slate-200/60 bg-background/80 shadow-sm backdrop-blur-2xl backdrop-saturate-150"
+            : "border-slate-200/40 bg-background/80 shadow-none backdrop-blur-2xl backdrop-saturate-150"
+        )}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setMobileOpen(false);
+        }}
+      >
+        <div className="relative z-30 flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <div className="flex min-w-0 items-center">
           <Link
@@ -140,6 +141,7 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
             href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
             aria-label={SITE_NAVBAR_COPY.callUs}
             title={SITE.phone}
+            data-analytics-location="header"
             className="inline-flex size-10 items-center justify-center rounded-xl bg-primary text-white shadow-sm outline-none transition-all hover:bg-primary/90 active:scale-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:hidden"
           >
             <AnimatedIcon icon={PhoneIcon} size={18} />
@@ -164,6 +166,7 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
           </button>
         </div>
       </div>
+      </header>
 
       <NavbarMobileMenu
         isOpen={mobileOpen}
@@ -171,6 +174,6 @@ export function SiteNavbar({ onStartProject }: SiteNavbarProps) {
         pathname={pathname}
         onStartProject={handleStart}
       />
-    </header>
+    </>
   );
 }

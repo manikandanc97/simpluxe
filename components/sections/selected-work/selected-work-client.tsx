@@ -134,6 +134,14 @@ export function SelectedWorkClient({
           {intro}
         </div>
 
+        <ul className="sr-only" aria-label={SELECTED_WORK_COPY.projectIndex}>
+          {showcasedProjects.map((project) => (
+            <li key={project.number}>
+              {project.name} — {project.category}: {project.result}
+            </li>
+          ))}
+        </ul>
+
         <motion.div
           className="w-full max-w-6xl"
           style={stageMotionStyle}

@@ -82,6 +82,7 @@ export function Channels() {
           <div className="flex items-center justify-between gap-2 p-4 rounded-xl border border-border bg-muted/30 transition-all duration-200 shadow-2xs hover:bg-card hover:border-primary/40 group">
             <a
               href={`mailto:${SITE.email}`}
+              data-analytics-location="contact"
               className="flex items-center gap-4 flex-1 min-w-0"
             >
               <div className="size-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 transition-transform group-hover:scale-105">
@@ -115,6 +116,7 @@ export function Channels() {
             href={`https://wa.me/${SITE.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-location="contact"
             className="flex items-center justify-between p-4 rounded-xl border border-border bg-muted/30 transition-all duration-200 shadow-2xs hover:bg-card hover:border-emerald-500/40 group"
           >
             <div className="flex items-center gap-4">
@@ -192,7 +194,7 @@ export function Channels() {
                 {BUSINESS_ENTITY.name}
               </span>
               <div className="flex flex-wrap gap-3 text-muted-foreground">
-                <a href={telephoneHref} className="font-medium text-primary hover:underline">
+                <a href={telephoneHref} data-analytics-location="contact" className="font-medium text-primary hover:underline">
                   {CONTACT_CHANNELS_COPY.phone}: {SITE.phone}
                 </a>
                 <a

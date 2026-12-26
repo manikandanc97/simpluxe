@@ -12,7 +12,7 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simpluxe.in").repl
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "connect@simpluxe.in";
 const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 8675748207";
 const contactAddress =
-  "5/227 A, Saradhamani layout, Near KVS colony, Kanakkampalayam, Udumalpet, Tamilnadu 642126";
+  "5/227 A, Saradhamani Layout, Near KVS Colony, Kanakkampalayam, Udumalpet, Tamil Nadu 642126, India";
 const linkedinUrl = "https://www.linkedin.com/company/simpluxe-technologies";
 const instagramUrl = "https://www.instagram.com/simpluxetechnologies/";
 
@@ -38,14 +38,14 @@ export const BUSINESS_ENTITY = {
   telephone: contactPhone,
   address: {
     plusCode: "H7C2+3HP",
-    streetAddress: "5/227 A, Saradhamani layout, Near KVS colony",
-    city: "Udumalaipettai",
+    streetAddress: "5/227 A, Saradhamani Layout, Near KVS Colony",
+    city: "Udumalpet",
     locality: "Kanakkampalayam",
-    region: "Tamilnadu",
+    region: "Tamil Nadu",
     postalCode: "642126",
     countryCode: "IN",
     countryName: "India",
-    formatted: "5/227 A, Saradhamani layout, Near KVS colony, Udumalaipettai, Kanakkampalayam, Tamilnadu 642126",
+    formatted: "5/227 A, Saradhamani Layout, Near KVS Colony, Kanakkampalayam, Udumalpet, Tamil Nadu 642126, India",
   },
   geo: {
     latitude: 10.5702125,
@@ -56,7 +56,7 @@ export const BUSINESS_ENTITY = {
     { type: "City", name: "Udumalpet" },
     { type: "City", name: "Tiruppur" },
     { type: "City", name: "Coimbatore" },
-    { type: "AdministrativeArea", name: "Tamilnadu" },
+    { type: "AdministrativeArea", name: "Tamil Nadu" },
     { type: "Country", name: "India", identifier: "IN" },
   ],
   languages: ["en"],
@@ -67,6 +67,18 @@ export const BUSINESS_ENTITY = {
     youtube: verifiedHttpsUrl(process.env.NEXT_PUBLIC_YOUTUBE_URL),
     github: verifiedHttpsUrl(process.env.NEXT_PUBLIC_GITHUB_URL),
   },
+} as const;
+
+export const BRAND_LOGO = {
+  src: "/simpluxe-logo.png",
+  width: 720,
+  height: 192,
+} as const;
+
+export const BRAND_MARK = {
+  src: "/simpluxe-mark.png",
+  width: 384,
+  height: 384,
 } as const;
 
 export const SITE = {

@@ -1,5 +1,4 @@
-import { CLOUDINARY_BRAND_MARK, cloudinaryImageUrl } from "../cloudinary";
-import { SITE } from "./site";
+import { BRAND_LOGO, BUSINESS_ENTITY, SITE } from "./site";
 
 export type Enquiry = {
   id: string;
@@ -46,14 +45,6 @@ function websiteUrl() {
   return "https://simpluxe.in";
 }
 
-function brandLogoUrl() {
-  return cloudinaryImageUrl(CLOUDINARY_BRAND_MARK, {
-    width: 96,
-    format: "png",
-    quality: "auto",
-  });
-}
-
 function actionButton(label: string, href: string, secondary = false) {
   const background = secondary ? EMAIL_THEME.card : EMAIL_THEME.primary;
   const color = secondary ? EMAIL_THEME.primary : EMAIL_THEME.card;
@@ -64,7 +55,7 @@ function frame(title: string, eyebrow: string, preheader: string, body: string, 
   const siteUrl = websiteUrl();
   const escapedSiteUrl = escapeHtml(siteUrl);
   const hostname = escapeHtml(new URL(siteUrl).hostname);
-  const logoUrl = escapeHtml(brandLogoUrl());
+  const logoUrl = escapeHtml(new URL(BRAND_LOGO.src, siteUrl).href);
 
   // Tables and inline styles preserve the design in clients that strip embedded CSS.
   return `<!doctype html>
@@ -77,7 +68,7 @@ function frame(title: string, eyebrow: string, preheader: string, body: string, 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${EMAIL_THEME.card}" class="email-shell" style="width:100%;max-width:600px;border:1px solid ${EMAIL_THEME.border};border-radius:18px;overflow:hidden">
 <tr><td bgcolor="${EMAIL_THEME.accent}" height="6" style="height:6px;font-size:0;line-height:0;background:linear-gradient(90deg,${EMAIL_THEME.primary},${EMAIL_THEME.accent})">&nbsp;</td></tr>
 <tr><td class="email-pad" style="padding:26px 30px;border-bottom:1px solid ${EMAIL_THEME.border}">
-<a href="${escapedSiteUrl}" style="display:inline-block;text-decoration:none" aria-label="${escapeHtml(SITE.name)} home"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="46" valign="middle"><img src="${logoUrl}" width="42" height="41" alt="${escapeHtml(SITE.name)}" style="display:block;width:42px;height:41px;border:0;border-radius:10px"></td><td valign="middle" style="padding-left:11px"><span style="font-size:21px;font-weight:800;line-height:25px;letter-spacing:-0.5px;color:${EMAIL_THEME.heading}">Simp<span style="color:${EMAIL_THEME.primary}">luxe</span></span><br><span style="font-size:10px;line-height:16px;color:${EMAIL_THEME.muted}">${escapeHtml(SITE.tagline)}</span></td></tr></table></a>
+<a href="${escapedSiteUrl}" style="display:inline-block;text-decoration:none" aria-label="${escapeHtml(SITE.name)} home"><img src="${logoUrl}" width="180" height="48" alt="${escapeHtml(BUSINESS_ENTITY.name)}" style="display:block;width:180px;height:48px;border:0"><span style="display:block;padding-top:5px;font-size:10px;line-height:16px;color:${EMAIL_THEME.muted}">${escapeHtml(SITE.tagline)}</span></a>
 </td></tr>
 <tr><td class="email-pad" style="padding:30px"><p style="margin:0 0 10px;font-size:10px;font-weight:700;line-height:16px;letter-spacing:1.6px;text-transform:uppercase;color:${EMAIL_THEME.primary}">${escapeHtml(eyebrow)}</p><h1 style="margin:0 0 22px;font-size:28px;line-height:1.25;letter-spacing:-0.8px;font-weight:800;color:${EMAIL_THEME.heading}">${escapeHtml(title)}</h1>${body}</td></tr>
 <tr><td class="email-pad" bgcolor="${EMAIL_THEME.surface}" style="padding:20px 30px;border-top:1px solid ${EMAIL_THEME.border}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td valign="top"><p style="margin:0 0 5px;font-size:11px;line-height:17px;color:${EMAIL_THEME.muted};word-break:break-all">Enquiry ref: ${escapeHtml(reference)}</p><a href="${escapedSiteUrl}" style="font-size:12px;font-weight:700;line-height:18px;color:${EMAIL_THEME.primary};text-decoration:none">${hostname}</a></td><td align="right" valign="top"><span style="font-size:11px;line-height:17px;color:${EMAIL_THEME.muted}">Keep It Simple.<br>Make It Luxury.</span></td></tr></table></td></tr>

@@ -35,13 +35,6 @@ export function cloudinaryImageUrl(
   return `${deliveryBaseUrl}/${transformation}${versionSegment}${normalizedPublicId}`;
 }
 
-export const CLOUDINARY_BRAND_MARK = {
-  publicId: "simpluxe/favicon/Bright_Blue_S_Monogram_Logo_spudvz.png",
-  version: "1791901666",
-  width: 883,
-  height: 858,
-} as const;
-
 const TECH_PUBLIC_ID_OVERRIDES: Record<string, string> = {
   godaddy: "godaddy_uege9k",
   hostinger: "hostinger_znba5r",

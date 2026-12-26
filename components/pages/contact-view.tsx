@@ -3,15 +3,49 @@ import { Channels } from "@/components/contact/channels";
 import { LeadForm } from "@/components/leads/lead-form";
 import { Container } from "@/components/ui/container";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { CONTACT_SECTION_CONTENT } from "@/lib/data/contact";
+import { CONTACT_CHANNELS_COPY, CONTACT_SECTION_CONTENT } from "@/lib/data/contact";
 import { LEAD_FORM_COPY } from "@/lib/data/leads";
+import { SITE } from "@/lib/data/site";
 import { Suspense } from "react";
 
 function LeadFormFallback() {
+  const telephoneHref = `tel:${SITE.phone.replace(/\s+/g, "")}`;
+
   return (
-    <p role="status" className="text-sm text-muted-foreground">
-      {LEAD_FORM_COPY.loadingSecureForm}
-    </p>
+    <div role="status" className="flex flex-col gap-4 rounded-xl border border-border bg-muted/30 p-5 text-sm text-muted-foreground">
+      <p className="font-medium text-foreground">{LEAD_FORM_COPY.loadingSecureForm}</p>
+      <div className="flex flex-wrap gap-3">
+        {SITE.whatsapp && (
+          <a
+            href={`https://wa.me/${SITE.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-location="form_fallback"
+            className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+          >
+            {CONTACT_CHANNELS_COPY.chatOnWhatsapp}
+          </a>
+        )}
+        {SITE.phone && (
+          <a
+            href={telephoneHref}
+            data-analytics-location="form_fallback"
+            className="inline-flex items-center rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            {CONTACT_CHANNELS_COPY.phone}: {SITE.phone}
+          </a>
+        )}
+        {SITE.email && (
+          <a
+            href={`mailto:${SITE.email}`}
+            data-analytics-location="form_fallback"
+            className="inline-flex items-center rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            {SITE.email}
+          </a>
+        )}
+      </div>
+    </div>
   );
 }
 

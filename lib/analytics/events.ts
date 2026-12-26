@@ -15,6 +15,7 @@ export const ANALYTICS_EVENTS = {
   phoneClick: "phone_click",
   emailClick: "email_click",
   contactFormSubmit: "contact_form_submit",
+  formStart: "form_start",
   generateLead: "generate_lead",
   primaryCtaClick: "primary_cta_click",
   portfolioInteraction: "portfolio_interaction",

@@ -1,4 +1,4 @@
-import { BUSINESS_ENTITY, SITE } from "@/lib/data/site";
+import { BRAND_LOGO, BUSINESS_ENTITY, SITE } from "@/lib/data/site";
 import { ABOUT_PAGE_COPY, CONTACT_PAGE_COPY } from "@/lib/data/metadata";
 import {
   getServicePath,
@@ -6,7 +6,6 @@ import {
   SERVICES_LIST,
   type ServiceData,
 } from "@/lib/data/services";
-import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 interface BreadcrumbEntry {
   name: string;
@@ -32,9 +31,9 @@ export function getBusinessEntitySchema() {
     logo: {
       "@type": "ImageObject",
       "@id": `${SITE.url}/#logo`,
-      url: DEFAULT_OG_IMAGE.url,
-      width: DEFAULT_OG_IMAGE.width,
-      height: DEFAULT_OG_IMAGE.height,
+      url: new URL(BRAND_LOGO.src, SITE.url).href,
+      width: BRAND_LOGO.width,
+      height: BRAND_LOGO.height,
     },
     description: BUSINESS_ENTITY.description,
     email: BUSINESS_ENTITY.email,

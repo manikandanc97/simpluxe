@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { CLOUDINARY_BRAND_MARK, cloudinaryImageUrl } from "@/lib/cloudinary";
 import { LAYOUT_COPY } from "@/lib/data/metadata";
-import { SITE } from "@/lib/data/site";
+import { BRAND_MARK, SITE } from "@/lib/data/site";
 
 export const DEFAULT_OG_IMAGE = {
-  url: cloudinaryImageUrl(CLOUDINARY_BRAND_MARK, { width: 800, format: "png" }),
-  width: 800,
-  height: 800,
+  url: new URL(BRAND_MARK.src, SITE.url).href,
+  width: BRAND_MARK.width,
+  height: BRAND_MARK.height,
   alt: LAYOUT_COPY.title,
   type: "image/png",
 } as const;

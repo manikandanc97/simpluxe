@@ -96,6 +96,7 @@ export function LeadForm({ prefill, onSuccess, onClose }: LeadFormProps) {
   const formId = useId();
   const fieldId = useCallback((name: string) => `${formId}-lead-${name}`, [formId]);
   const successNotified = useRef(false);
+  const formStarted = useRef(false);
   const turnstileSiteKey = getTurnstileSiteKey();
   const [verified, setVerified] = useState(false);
   const [clientErrors, setClientErrors] = useState<Record<string, string[]> | null>(null);
@@ -147,6 +148,15 @@ export function LeadForm({ prefill, onSuccess, onClose }: LeadFormProps) {
     <form
       action={formAction}
       noValidate
+      onFocusCapture={() => {
+        if (formStarted.current) return;
+        formStarted.current = true;
+        trackEvent(ANALYTICS_EVENTS.formStart, {
+          form_id: "lead_form",
+          form_source: prefill?.source || "contact",
+          page_path: typeof window !== "undefined" ? window.location.pathname : undefined,
+        });
+      }}
       onInput={(event) => handleValidationFeedback(event.currentTarget)}
       onChange={(event) => handleValidationFeedback(event.currentTarget)}
       onReset={() => {

@@ -1,7 +1,5 @@
 "use client";
 
-import { ANIMATED_COUNTER_COPY } from "@/lib/data/ui";
-
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
@@ -12,6 +10,10 @@ interface AnimatedCounterProps {
   duration?: number;
   delay?: number;
   className?: string;
+}
+
+function formatValue(value: number, prefix: string, suffix: string) {
+  return `${prefix}${value.toLocaleString("en-US")}${suffix}`;
 }
 
 export function AnimatedCounter({
@@ -25,12 +27,16 @@ export function AnimatedCounter({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-40px" });
   const shouldReduceMotion = useReducedMotion();
+  const hasAnimated = useRef(false);
+  const formattedValue = formatValue(value, prefix, suffix);
 
   useEffect(() => {
-    if (!isInView || !ref.current) return;
+    const node = ref.current;
+    if (!isInView || !node || hasAnimated.current) return;
+    hasAnimated.current = true;
 
     if (shouldReduceMotion) {
-      ref.current.textContent = `${prefix}${value.toLocaleString()}${suffix}`;
+      node.textContent = formattedValue;
       return;
     }
 
@@ -39,22 +45,26 @@ export function AnimatedCounter({
       delay,
       ease: [0.16, 1, 0.3, 1], // easeOutExpo deceleration for snappy, premium feel
       onUpdate: (latest) => {
-        if (ref.current) {
-          ref.current.textContent = `${prefix}${Math.round(latest).toLocaleString()}${suffix}`;
-        }
+        node.textContent = formatValue(Math.round(latest), prefix, suffix);
+      },
+      onComplete: () => {
+        node.textContent = formattedValue;
       },
     });
 
-    return () => controls.stop();
-  }, [isInView, value, prefix, suffix, duration, delay, shouldReduceMotion]);
+    return () => {
+      controls.stop();
+      node.textContent = formattedValue;
+    };
+  }, [isInView, value, prefix, suffix, duration, delay, shouldReduceMotion, formattedValue]);
 
   return (
     <span
       ref={ref}
       className={className}
-      aria-label={`${prefix}${value}${suffix}`}
+      aria-label={formattedValue}
     >
-      {prefix}{ANIMATED_COUNTER_COPY.text0}{suffix}
+      {formattedValue}
     </span>
   );
 }

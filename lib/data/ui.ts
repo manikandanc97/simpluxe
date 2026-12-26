@@ -1,10 +1,6 @@
 import { COMMON } from "./common";
 
 // ui
-export const ANIMATED_COUNTER_COPY = {
-  text0: "0",
-} as const;
-
 export const COMMAND_PALETTE_MODAL_COPY = {
   startAProject: COMMON.actions.startProject,
   commandMenu: "Command menu",
