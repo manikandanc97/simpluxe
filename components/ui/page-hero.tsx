@@ -31,7 +31,7 @@ export function PageHero({
             <Link href="/" className="transition-colors hover:text-white">
               {COMMON.pages.home}
             </Link>
-            <span aria-hidden="true" className="text-white/60">
+            <span aria-hidden="true" className="text-white/85">
               {COMMON.symbols.slash}
             </span>
             {breadcrumbs.map((item) => (
@@ -39,7 +39,7 @@ export function PageHero({
                 <Link href={item.href} className="transition-colors hover:text-white">
                   {item.label}
                 </Link>
-                <span aria-hidden="true" className="text-white/60">
+                <span aria-hidden="true" className="text-white/85">
                   {COMMON.symbols.slash}
                 </span>
               </span>

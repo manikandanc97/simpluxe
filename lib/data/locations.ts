@@ -1,4 +1,5 @@
 import { COMMON } from "./common";
+import { SITE } from "./site";
 
 export type LocationSlug = "udumalpet" | "tiruppur" | "coimbatore";
 
@@ -243,7 +244,7 @@ export const LOCATIONS: readonly LocationPageData[] = [
       {
         question: "How do we get a cost estimate for a website or app in Udumalpet?",
         answer:
-          "Share your pages, required features, content readiness, and goals through our project form or email connect@simpluxe.in. We review the scope and send a written estimate without requiring a budget range upfront.",
+          `Share your pages, required features, content readiness, and goals through our project form or email ${SITE.email}. We review the scope and send a written estimate without requiring a budget range upfront.`,
       },
     ],
   },
@@ -400,7 +401,7 @@ export const LOCATIONS: readonly LocationPageData[] = [
       {
         question: "How do we start a website project in Tiruppur?",
         answer:
-          "Share your product categories, goals, and reference sites through our project form or email connect@simpluxe.in. We review your requirement and provide a scoped proposal and estimate before development begins.",
+          `Share your product categories, goals, and reference sites through our project form or email ${SITE.email}. We review your requirement and provide a scoped proposal and estimate before development begins.`,
       },
     ],
   },

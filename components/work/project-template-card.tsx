@@ -57,7 +57,7 @@ export function ProjectTemplateCard({ project, priority = false }: ProjectTempla
               width={project.previewImage.width}
               height={project.previewImage.height}
               priority={priority}
-              sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 384px"
+              sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 580px"
               variant="window"
               containerClassName="w-full relative"
               skeletonClassName="h-80 sm:h-88 top-0"
@@ -75,32 +75,69 @@ export function ProjectTemplateCard({ project, priority = false }: ProjectTempla
         </div>
       )}
 
-      {/* ── Bottom Bar: Verified project context + Link ── */}
-      <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border-t border-surface-elevated">
-        <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="truncate text-sm font-semibold tracking-tight text-foreground">
-            {project.name}
-          </h2>
-          <p className="truncate text-xs text-muted-foreground">
-            {project.category} · {project.year}
-          </p>
-          <p className="text-2xs font-medium leading-relaxed text-primary">
-            {project.stack.join(" · ")}
-          </p>
+      {/* ── Bottom Bar: Single Clean Case-Study Summary + Link ── */}
+      <div className="flex flex-1 flex-col justify-between gap-4 border-t border-surface-elevated bg-white p-5 sm:p-6">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-1">
+              <h2 className="text-lg font-bold tracking-tight text-heading">
+                {project.name}
+              </h2>
+              <p className="text-xs font-medium text-muted-foreground">
+                {project.serviceType} · {project.year}
+              </p>
+            </div>
+            <a
+              href={project.url}
+              data-analytics-portfolio="open_project"
+              data-analytics-project={project.id}
+              data-analytics-location="creations_grid"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              aria-label={WORK_VIEW_COPY.openInNewTab(project.name)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            >
+              <span>{WORK_VIEW_COPY.labelLiveLink}</span>
+              <AnimatedIcon icon={ExternalLinkIcon} size={12} />
+            </a>
+          </div>
+
+          <dl className="flex flex-col gap-2.5 text-sm">
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-xs font-semibold tracking-wider text-primary">
+                {WORK_VIEW_COPY.labelBusinessType}
+              </dt>
+              <dd className="text-foreground">{project.businessType}</dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-xs font-semibold tracking-wider text-primary">
+                {WORK_VIEW_COPY.labelProblem}
+              </dt>
+              <dd className="leading-relaxed text-muted-foreground">{project.problem}</dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-xs font-semibold tracking-wider text-primary">
+                {WORK_VIEW_COPY.labelBuilt}
+              </dt>
+              <dd className="leading-relaxed text-muted-foreground">{project.solution}</dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-xs font-semibold tracking-wider text-primary">
+                {WORK_VIEW_COPY.labelTech}
+              </dt>
+              <dd className="font-medium text-foreground">{project.stack.join(" · ")}</dd>
+            </div>
+            {project.outcome ? (
+              <div className="flex flex-col gap-0.5">
+                <dt className="text-xs font-semibold tracking-wider text-primary">
+                  {WORK_VIEW_COPY.labelOutcome}
+                </dt>
+                <dd className="leading-relaxed text-foreground">{project.outcome}</dd>
+              </div>
+            ) : null}
+          </dl>
         </div>
-        <a
-          href={project.url}
-          data-analytics-portfolio="open_project"
-          data-analytics-project={project.id}
-          data-analytics-location="creations_grid"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          aria-label={WORK_VIEW_COPY.openInNewTab(project.name)}
-          className="size-7 rounded-full bg-surface-elevated text-muted-foreground flex items-center justify-center shrink-0 transition-colors hover:bg-primary hover:text-white"
-        >
-          <AnimatedIcon icon={ExternalLinkIcon} size={12} />
-        </a>
       </div>
     </article>
   );

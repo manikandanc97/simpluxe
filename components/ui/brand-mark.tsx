@@ -12,7 +12,7 @@ export function BrandMark({ className }: BrandMarkProps) {
     <Image
       {...BRAND_MARK}
       alt={COMMON.brand.logoAlt}
-      unoptimized
+      sizes="36px"
       className={cn("size-9 shrink-0 object-contain", className)}
     />
   );

@@ -1,5 +1,6 @@
 import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
 import { COMMON } from "../../common";
+import { SITE } from "../../site";
 import type { ServiceData } from "@/types/service";
 import { SERVICE_DESCRIPTIONS } from "../service-seo";
 
@@ -103,7 +104,7 @@ export const MOBILE_APPS_SERVICE: ServiceData = {
       question: "How much does a mobile app cost to build?",
       // TODO(owner): Add approved mobile app starting price range once confirmed.
       answer:
-        "We quote mobile apps based on the required screens, device capabilities, and backend services rather than a one-size-fits-all rate. Pricing is shaped by cross-platform versus native requirements, offline sync, push notifications, GPS or camera usage, authentication, and backend API work. A mobile project quote covers UX flows, app UI design, iOS and Android development, API integration, QA testing, and store submission preparation. Share your app idea and core user flows through Start a project or email connect@simpluxe.in and we will prepare an estimate and quote.",
+        `We quote mobile apps based on the required screens, device capabilities, and backend services rather than a one-size-fits-all rate. Pricing is shaped by cross-platform versus native requirements, offline sync, push notifications, GPS or camera usage, authentication, and backend API work. A mobile project quote covers UX flows, app UI design, iOS and Android development, API integration, QA testing, and store submission preparation. Share your app idea and core user flows through Start a project or email ${SITE.email} and we will prepare an estimate and quote.`,
     },
     {
       question: "How long does a mobile app build take?",

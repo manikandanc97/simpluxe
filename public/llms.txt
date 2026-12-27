@@ -2,43 +2,50 @@
 
 > Keep It Simple. Make It Luxury. Custom software and web development studio based in Udumalpet, Tamil Nadu, India.
 
-Simpluxe Technologies designs and engineers fast, scalable web applications, mobile apps, e-commerce stores, SaaS products, and custom business software. Following a disciplined "Think. Code. Launch." approach, the studio serves businesses across Udumalpet, Tiruppur, Pollachi, Coimbatore, Erode, Tamil Nadu, and remote clients globally.
+Simpluxe Technologies designs and engineers fast, scalable websites, web applications, mobile apps, e-commerce stores, SaaS products, and custom business software. Following a disciplined "Think. Code. Launch." approach, the studio serves businesses across Udumalpet, Tiruppur, Pollachi, Coimbatore, Erode, Tamil Nadu, and remote clients globally.
+
+Address: 5/227 A, Saradhamani Layout, Near KVS Colony, Kanakkampalayam, Udumalpet, Tamil Nadu 642126, India. Email: connect@simpluxe.in. Phone & WhatsApp: +91 86757 48207.
 
 ## Core Services
-- Custom Website Development: https://simpluxe.in/expertise/web-development
-- Web Application Development: https://simpluxe.in/expertise/web-application-development
-- E-Commerce Website Development: https://simpluxe.in/expertise/ecommerce-development
-- Mobile Application Development: https://simpluxe.in/expertise/mobile-app-development
-- SaaS Product Development: https://simpluxe.in/expertise/saas-development
-- Brand Identity Design: https://simpluxe.in/expertise/brand-identity
-- UI/UX Design: https://simpluxe.in/expertise/ui-ux-design
-- Custom Software Development: https://simpluxe.in/expertise/custom-software-development
 
-## Service Areas (Money Pages)
-- Software & Website Development Company in Udumalpet: https://simpluxe.in/locations/udumalpet
-- Website Development Company in Tiruppur: https://simpluxe.in/locations/tiruppur
-- Website, Web App & Mobile App Development Company in Coimbatore: https://simpluxe.in/locations/coimbatore
-- Tamil Nadu, India (remote & regional delivery)
+- [Custom Website Development](https://simpluxe.in/expertise/web-development): Fast, responsive websites built with Next.js, clear customer journeys, and technical SEO foundations.
+- [Web Application Development](https://simpluxe.in/expertise/web-application-development): Custom portals, dashboards, internal tools, and workflow integrations.
+- [E-Commerce Website Development](https://simpluxe.in/expertise/ecommerce-development): Fast online storefronts with checkout, payment gateways, and inventory workflows.
+- [Mobile Application Development](https://simpluxe.in/expertise/mobile-app-development): Cross-platform iOS and Android apps with offline workflows and store release support.
+- [SaaS Product Development](https://simpluxe.in/expertise/saas-development): Subscription platforms with billing, permissions, and multi-tenant foundations.
+- [Brand Identity Design](https://simpluxe.in/expertise/brand-identity): Logo systems, visual guidelines, and production-ready digital assets.
+- [UI/UX Design](https://simpluxe.in/expertise/ui-ux-design): User flows, prototypes, design systems, and Figma handoff for web and mobile products.
+- [Custom Software Development](https://simpluxe.in/expertise/custom-software-development): Custom workflows, integrations, APIs, and system modernization.
+
+## Service Areas
+
+- [Software & Website Development in Udumalpet](https://simpluxe.in/locations/udumalpet): Local studio serving businesses in Udumalpet and nearby towns.
+- [Website Development in Tiruppur](https://simpluxe.in/locations/tiruppur): Websites, catalogues, and B2B portals for Tiruppur textile and garment businesses.
+- [Website, Web App & Mobile App Development in Coimbatore](https://simpluxe.in/locations/coimbatore): Websites, web apps, and mobile apps for Coimbatore startups, SaaS teams, and industrial firms.
 
 ## Insights & Guides
-- Business Website Cost in Tamil Nadu (2027 Guide): https://simpluxe.in/insights/business-website-cost-tamilnadu
-- How Tiruppur Textile Businesses Can Get More B2B Enquiries Through a Website: https://simpluxe.in/insights/website-for-tiruppur-textile-businesses
-- Website vs Instagram vs WhatsApp: What Should a Small Business in Udumalpet Choose?: https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet
+
+- [Business Website Cost in Tamil Nadu (2027 Guide)](https://simpluxe.in/insights/business-website-cost-tamilnadu): Practical guide to what shapes business website costs across Udumalpet, Tiruppur, and Coimbatore.
+- [How Tiruppur Textile Businesses Can Get More B2B Enquiries Through a Website](https://simpluxe.in/insights/website-for-tiruppur-textile-businesses): Practical guide to product catalogues, buyer trust, and B2B enquiries for textile exporters.
+- [Website vs Instagram vs WhatsApp: What Should a Small Business in Udumalpet Choose?](https://simpluxe.in/insights/website-vs-instagram-vs-whatsapp-udumalpet): Comparison of websites, Instagram, and WhatsApp for local small businesses.
 
 ## Key Pages
-- Home: https://simpluxe.in
-- Expertise & Services: https://simpluxe.in/expertise
-- Selected Work & Case-Study Overview: https://simpluxe.in/creations
-- Insights & Guides: https://simpluxe.in/insights
-- Inside Simpluxe: https://simpluxe.in/inside
-- Start a Project / Contact: https://simpluxe.in/connect
 
-## Official Profiles
-- LinkedIn: https://www.linkedin.com/company/simpluxe-technologies
-- Instagram: https://www.instagram.com/simpluxetechnologies/
+- [Home](https://simpluxe.in): Overview of Simpluxe Technologies, services, selected work, and FAQs.
+- [Expertise & Services](https://simpluxe.in/expertise): Full index of software, web, mobile, and design services.
+- [Selected Work & Case Studies](https://simpluxe.in/creations): Published websites, web applications, and mobile work with business context.
+- [Insights & Guides](https://simpluxe.in/insights): Articles and practical guides for businesses planning websites and software.
+- [Inside Simpluxe](https://simpluxe.in/inside): Studio model, engineering principles, and operating standards.
+- [Start a Project / Contact](https://simpluxe.in/connect): Enquiry form, email, phone, and WhatsApp contact channels.
 
-## Contact & Location
-- Website: https://simpluxe.in
-- Email: connect@simpluxe.in
-- Phone: +91 86757 48207
-- Address: 5/227 A, Saradhamani Layout, Near KVS Colony, Kanakkampalayam, Udumalpet, Tamil Nadu 642126, India
+## Contact & Official Profiles
+
+- [Email Simpluxe Technologies](mailto:connect@simpluxe.in): Project enquiries at connect@simpluxe.in.
+- [Call or WhatsApp](tel:+918675748207): Direct phone and WhatsApp at +91 86757 48207.
+- [LinkedIn](https://www.linkedin.com/company/simpluxe-technologies): Official Simpluxe Technologies LinkedIn page.
+- [Instagram](https://www.instagram.com/simpluxetechnologies/): Official Simpluxe Technologies Instagram profile.
+
+## Optional
+
+- [Privacy Policy](https://simpluxe.in/privacy): Data protection, analytics, and confidentiality policy.
+- [Terms of Service](https://simpluxe.in/terms): Website and engagement terms of service.

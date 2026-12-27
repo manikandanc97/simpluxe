@@ -1,4 +1,5 @@
 import { COMMON } from "./common";
+import { SITE } from "./site";
 import { ActivityIcon } from "@animateicons/react/lucide/activity-icon";
 import { MedalIcon } from "@animateicons/react/lucide/medal-icon";
 import { CalendarIcon } from "@animateicons/react/lucide/calendar-icon";
@@ -29,7 +30,7 @@ const FAQS: FAQItem[] = [
     question: "How much does a website or software project cost?",
     // TODO(owner): Add approved starting price ranges if desired (websites, web apps, mobile apps).
     answer:
-      "We quote every project against a written scope rather than a flat template fee. Final pricing is shaped by the number of pages or screens, custom UI/UX design, third-party integrations, content readiness, and backend complexity. A standard quote covers discovery, responsive UI design, development, testing, deployment setup, and agreed handover deliverables. To get an estimate, share your requirement through Start a project or email connect@simpluxe.in and we will prepare a clear quote.",
+      `We quote every project against a written scope rather than a flat template fee. Final pricing is shaped by the number of pages or screens, custom UI/UX design, third-party integrations, content readiness, and backend complexity. A standard quote covers discovery, responsive UI design, development, testing, deployment setup, and agreed handover deliverables. To get an estimate, share your requirement through Start a project or email ${SITE.email} and we will prepare a clear quote.`,
     highlights: [
       { text: "Clear Milestones", icon: CircleCheckIcon },
       { text: "Transparent Pricing", icon: CalendarIcon },

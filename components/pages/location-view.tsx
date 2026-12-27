@@ -59,7 +59,7 @@ function LocationOverview({ location }: { location: LocationPageData }) {
                   </span>
                   {location.city}
                 </span>
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-xs font-medium text-slate-300">
                   {LOCATION_PAGE_COPY.studioBadge}
                 </span>
               </div>

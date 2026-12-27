@@ -243,6 +243,7 @@ export const FILTER_SERVICES = [
 // selected-work
 // work
 export const WORK_CONTROLS_COPY = {
+  allProjects: "All",
   searchProjects: "Search projects...",
   searchProjects2: "Search projects",
   clearSearch: "Clear search",

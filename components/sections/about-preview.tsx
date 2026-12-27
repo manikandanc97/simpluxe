@@ -112,7 +112,7 @@ export function AboutPreview() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+                  <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
                     <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                     <span className="leading-tight text-slate-600">{standard.deliverable}</span>
                   </div>

@@ -63,6 +63,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/insights/how-much-does-a-custom-website-cost-in-india",
+        destination: "/insights/business-website-cost-tamilnadu",
+        permanent: true,
+      },
+      {
         source: "/services/:slug",
         destination: "/expertise/:slug",
         permanent: true,

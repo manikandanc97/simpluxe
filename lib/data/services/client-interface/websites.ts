@@ -1,5 +1,6 @@
 import { GlobeIcon } from "@animateicons/react/lucide/globe-icon";
 import { COMMON } from "../../common";
+import { SITE } from "../../site";
 import type { ServiceData } from "@/types/service";
 import { SERVICE_DESCRIPTIONS } from "../service-seo";
 
@@ -102,7 +103,7 @@ export const WEBSITES_SERVICE: ServiceData = {
       question: "How much does a custom business website cost?",
       // TODO(owner): Add approved website starting price range once confirmed.
       answer:
-        "We quote custom business websites against a defined page and feature scope rather than a generic package. What affects the quote includes page count, custom UI/UX design versus adapted layouts, copy and photography readiness, CMS editing, enquiry forms, and any payment or third-party integrations. Our website scope includes responsive mobile-first design, Next.js development, clean technical SEO setup, performance optimization, deployment configuration, and handover. Share your pages and goals through Start a project or email connect@simpluxe.in and we will estimate and send a written quote.",
+        `We quote custom business websites against a defined page and feature scope rather than a generic package. What affects the quote includes page count, custom UI/UX design versus adapted layouts, copy and photography readiness, CMS editing, enquiry forms, and any payment or third-party integrations. Our website scope includes responsive mobile-first design, Next.js development, clean technical SEO setup, performance optimization, deployment configuration, and handover. Share your pages and goals through Start a project or email ${SITE.email} and we will estimate and send a written quote.`,
     },
     {
       question: "How long does a custom website build take?",

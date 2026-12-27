@@ -83,7 +83,7 @@ function StepSelector({
               aria-hidden="true"
               className={cn(
                 "relative z-10 hidden size-8 items-center justify-center rounded-lg transition-colors lg:flex",
-                isActive ? "bg-primary text-white" : "text-muted-foreground/60"
+                isActive ? "bg-primary text-white" : "text-muted-foreground"
               )}
             >
               <AnimatedIcon icon={ArrowRightIcon} size={15} />

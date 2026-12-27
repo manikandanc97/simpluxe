@@ -24,7 +24,7 @@ export function ValueStrip() {
           <div className="flex min-w-0 flex-col items-center text-center md:items-start md:text-left">
             <span className="text-xs font-bold text-slate-900 sm:text-sm">
               {TECH_VALUE_STRIP_COPY.reliable}</span>
-            <span className="text-xs leading-tight text-slate-500">
+            <span className="text-xs leading-tight text-slate-600">
               {TECH_VALUE_STRIP_COPY.battleTestedInRealProjects}</span>
           </div>
         </motion.div>
@@ -37,7 +37,7 @@ export function ValueStrip() {
           <div className="flex min-w-0 flex-col items-center text-center md:items-start md:text-left">
             <span className="text-xs font-bold text-slate-900 sm:text-sm">
               {TECH_VALUE_STRIP_COPY.performant}</span>
-            <span className="text-xs text-slate-500 leading-tight">
+            <span className="text-xs text-slate-600 leading-tight">
               {TECH_VALUE_STRIP_COPY.optimizedForSpeed}</span>
           </div>
         </motion.div>
@@ -50,7 +50,7 @@ export function ValueStrip() {
           <div className="flex min-w-0 flex-col items-center text-center md:items-start md:text-left">
             <span className="text-xs font-bold text-slate-900 sm:text-sm">
               {TECH_VALUE_STRIP_COPY.scalable}</span>
-            <span className="text-xs text-slate-500 leading-tight">
+            <span className="text-xs text-slate-600 leading-tight">
               {TECH_VALUE_STRIP_COPY.growsWithYourBusiness}</span>
           </div>
         </motion.div>
@@ -63,7 +63,7 @@ export function ValueStrip() {
           <div className="flex min-w-0 flex-col items-center text-center md:items-start md:text-left">
             <span className="text-xs font-bold text-slate-900 sm:text-sm">
               {TECH_VALUE_STRIP_COPY.futureReady}</span>
-            <span className="text-xs text-slate-500 leading-tight">
+            <span className="text-xs text-slate-600 leading-tight">
               {TECH_VALUE_STRIP_COPY.alwaysEvolvingWithBestTools}</span>
           </div>
         </motion.div>

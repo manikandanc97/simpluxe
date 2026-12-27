@@ -10,10 +10,11 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 type SortOption = "latest" | "oldest" | "name";
 
 const subscribeToUrl = () => () => {};
-const getDefaultFilter = () => "websites";
+const getDefaultFilter = () => "all";
 
 function getRequestedFilter() {
   const requestedService = new URLSearchParams(window.location.search).get("service")?.toLowerCase();
+  if (requestedService === "all") return "all";
   return FILTER_SERVICES.find((item) => item.id === requestedService)?.id ?? getDefaultFilter();
 }
 
@@ -29,7 +30,10 @@ function ProjectResults({ initialFilter, projects }: { initialFilter: string; pr
   const [sortOption, setSortOption] = useState<SortOption>("latest");
 
   const filteredProjects = useMemo(() => {
-    const serviceType = FILTER_SERVICES.find((filter) => filter.id === activeFilter)?.serviceType;
+    const serviceType =
+      activeFilter === "all"
+        ? undefined
+        : FILTER_SERVICES.find((filter) => filter.id === activeFilter)?.serviceType;
     const query = searchQuery.trim().toLowerCase();
     const matchingProjects = projects.filter((project) => {
       const matchesService = !serviceType || project.serviceType === serviceType;
@@ -76,7 +80,7 @@ function ProjectResults({ initialFilter, projects }: { initialFilter: string; pr
               <button
                 type="button"
                 onClick={() => {
-                  setActiveFilter("websites");
+                  setActiveFilter("all");
                   setSearchQuery("");
                 }}
                 className="text-xs font-bold text-primary cursor-pointer hover:underline"
@@ -97,7 +101,7 @@ function ProjectResults({ initialFilter, projects }: { initialFilter: string; pr
                   transition: { staggerChildren: 0.08, delayChildren: 0.05 },
                 },
               }}
-              className="grid grid-cols-1 gap-6 items-stretch md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+              className="grid grid-cols-1 gap-6 items-stretch md:grid-cols-2 lg:gap-8"
             >
               {filteredProjects.map((project, index) => (
                 <ProjectTemplateCard key={project.id} project={project} priority={index === 0} />

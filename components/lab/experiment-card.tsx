@@ -76,7 +76,7 @@ export function ExperimentCard({ experiment, isFeatured = false }: ExperimentCar
 
         {/* Card Number */}
         <div className="absolute top-4 left-4 z-10">
-          <span className="text-xs font-mono font-bold text-muted-foreground/60 transition-colors duration-300 group-hover:text-primary">
+          <span className="text-xs font-mono font-bold text-muted-foreground transition-colors duration-300 group-hover:text-primary">
             {experiment.number}
           </span>
         </div>

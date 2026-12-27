@@ -69,6 +69,31 @@ export function Controls({
     <div className="flex flex-col justify-between gap-4 pb-6 border-b border-border/60 lg:flex-row lg:items-center sm:pb-8">
       {/* ── Filter Pills ── */}
       <div className="grid grid-cols-2 items-center gap-2 w-full sm:flex sm:flex-wrap sm:w-auto">
+        <button
+          type="button"
+          data-analytics-portfolio="filter_projects"
+          data-analytics-project="all"
+          aria-pressed={activeFilter === "all"}
+          onClick={() => onFilterChange("all")}
+          className={cn(
+            "group relative flex items-center justify-center sm:justify-start gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer w-full sm:w-auto",
+            activeFilter === "all"
+              ? "bg-primary text-white shadow-sm"
+              : "bg-white/80 hover:bg-white text-muted-foreground border border-border/60 hover:border-primary/25 shadow-2xs hover:shadow-card"
+          )}
+        >
+          <span>{WORK_CONTROLS_COPY.allProjects}</span>
+          <span
+            className={cn(
+              "text-xs font-bold px-1.5 py-0.5 rounded-full transition-colors",
+              activeFilter === "all"
+                ? "bg-white/20 text-white"
+                : "bg-surface-elevated text-muted-foreground"
+            )}
+          >
+            {allProjects.length}
+          </span>
+        </button>
         {FILTER_SERVICES.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeFilter === tab.id;

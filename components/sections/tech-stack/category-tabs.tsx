@@ -66,7 +66,7 @@ export function CategoryTabs({
                 icon={TECH_TAB_ICONS[Icon as keyof typeof TECH_TAB_ICONS] ?? LaptopIcon}
                 size={15}
                 className={`relative z-10 ${
-                  isActive ? "text-white" : "text-slate-500"
+                  isActive ? "text-white" : "text-slate-600"
                 }`}
               />
 
@@ -78,7 +78,7 @@ export function CategoryTabs({
                 className={`relative z-10 text-xs font-medium px-2 py-0.5 rounded-full hidden sm:inline-block ${
                   isActive
                     ? "bg-white/20 text-white"
-                    : "bg-white text-slate-500 border border-slate-200/60"
+                    : "bg-white text-slate-600 border border-slate-200/60"
                 }`}
               >
                 {count}
