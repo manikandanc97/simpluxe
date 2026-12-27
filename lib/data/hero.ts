@@ -7,7 +7,7 @@ export const HERO_CONTENT: HeroContent = {
   headlineLine1: TAGLINE.line1,
   headlineLine2Prefix: TAGLINE.line2Prefix,
   headlineHighlight: TAGLINE.highlight,
-  description: "We engineer custom software, scalable web applications, and mobile platforms — built for clarity, performance, and real business impact.",
+  description: "We build custom software, websites, web applications and mobile apps for businesses in Udumalpet, Tiruppur, Coimbatore and Tamil Nadu.",
   ctaPrimary: COMMON.actions.startProject,
   ctaSecondaryTitle: "See our work",
   ctaSecondarySubtitle: "Explore selected projects",

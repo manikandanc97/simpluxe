@@ -35,6 +35,12 @@ export function getBusinessEntitySchema() {
       width: BRAND_LOGO.width,
       height: BRAND_LOGO.height,
     },
+    image: {
+      "@type": "ImageObject",
+      url: `${SITE.url}/og/default.png`,
+      width: 1200,
+      height: 630,
+    },
     description: BUSINESS_ENTITY.description,
     email: BUSINESS_ENTITY.email,
     telephone: BUSINESS_ENTITY.telephone,

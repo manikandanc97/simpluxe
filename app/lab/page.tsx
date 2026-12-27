@@ -6,11 +6,17 @@ import { getBreadcrumbSchema } from "@/lib/schema";
 import { LabView } from "@/components/pages/lab-view";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = createPageMetadata({
-  title: LAB_PAGE_COPY.title,
-  description: LAB_PAGE_COPY.description,
-  path: "/lab",
-});
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: LAB_PAGE_COPY.title,
+    description: LAB_PAGE_COPY.description,
+    path: "/lab",
+  }),
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function LabPage() {
   return (

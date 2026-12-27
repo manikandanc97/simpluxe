@@ -12,7 +12,15 @@ export const TAGLINE = {
 // site
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simpluxe.in").replace(/\/+$/, "");
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "connect@simpluxe.in";
-const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 8675748207";
+function formatPhoneDisplay(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+  }
+  return raw.trim();
+}
+
+const contactPhone = formatPhoneDisplay(process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 86757 48207");
 const contactAddress =
   "5/227 A, Saradhamani Layout, Near KVS Colony, Kanakkampalayam, Udumalpet, Tamil Nadu 642126, India";
 const linkedinUrl = "https://www.linkedin.com/company/simpluxe-technologies";
@@ -108,7 +116,7 @@ export const SITE = {
   contactAddress,
   contactMapQuery: `${BUSINESS_ENTITY.name}, ${contactAddress}`,
   contactMapUrl: BUSINESS_ENTITY.mapUrl,
-  location: "", // TODO(owner): e.g. "Based in Tamilnadu, India · working worldwide"
+  location: "", // TODO(owner): e.g. "Based in Tamil Nadu, India · working worldwide"
   responseTime: "", // TODO(owner): e.g. "within one business day"
   availability: "",
   twitter: BUSINESS_ENTITY.socialProfiles.twitter,

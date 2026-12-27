@@ -14,11 +14,15 @@ import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon
 interface ActiveShowcaseProps {
   service: ServiceViewData;
   showDetailLink?: boolean;
+  description?: string;
+  isHeroImage?: boolean;
 }
 
 export function ActiveShowcase({
   service,
   showDetailLink = false,
+  description,
+  isHeroImage,
 }: ActiveShowcaseProps) {
   const { openLead } = useLead();
 
@@ -52,7 +56,7 @@ export function ActiveShowcase({
 
               {/* Dynamic Description */}
               <p className="text-sm text-muted-foreground leading-relaxed font-normal sm:text-base">
-                {service.description}
+                {description ?? service.description}
               </p>
             </div>
 
@@ -124,7 +128,7 @@ export function ActiveShowcase({
         </div>
 
         {/* ── Right Column: Interactive Mockup Window ── */}
-        <MockupWindow service={service} />
+        <MockupWindow service={service} isHeroImage={isHeroImage} />
       </div>
     </div>
   );

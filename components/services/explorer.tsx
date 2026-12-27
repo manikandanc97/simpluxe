@@ -9,16 +9,25 @@ import { Section } from "@/components/ui/section";
 interface ExplorerProps {
   service: ServiceViewData;
   showDetailLink?: boolean;
+  description?: string;
+  isHeroImage?: boolean;
 }
 
 export function Explorer({
   service,
   showDetailLink = false,
+  description,
+  isHeroImage,
 }: ExplorerProps) {
   return (
     <>
       <Container className="py-12 md:py-16">
-        <ActiveShowcase service={service} showDetailLink={showDetailLink} />
+        <ActiveShowcase
+          service={service}
+          showDetailLink={showDetailLink}
+          description={description}
+          isHeroImage={isHeroImage}
+        />
       </Container>
 
       <Section

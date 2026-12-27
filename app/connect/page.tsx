@@ -1,5 +1,5 @@
 import { CONTACT_PAGE_COPY } from "@/lib/data/metadata";
-import { createPageMetadata } from "@/lib/metadata";
+import { createPageMetadata, OG_IMAGES } from "@/lib/metadata";
 import { COMMON } from "@/lib/data/common";
 import { JsonLd } from "@/components/shared/json-ld";
 import { getBreadcrumbSchema, getContactPageSchema, getBusinessEntitySchema } from "@/lib/schema";
@@ -10,6 +10,7 @@ export const metadata: Metadata = createPageMetadata({
   title: CONTACT_PAGE_COPY.title,
   description: CONTACT_PAGE_COPY.description,
   path: "/connect",
+  image: OG_IMAGES.connect,
 });
 
 export default function ConnectPage() {

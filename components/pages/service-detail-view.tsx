@@ -33,7 +33,12 @@ export function ServiceDetailView({
         }
         description={seo.description}
       />
-      <Explorer service={service} />
+      <Explorer
+        service={service}
+        showDetailLink={false}
+        description={seo.showcaseDescription}
+        isHeroImage
+      />
       <ServiceFaq
         serviceId={service.id}
         serviceName={service.name}

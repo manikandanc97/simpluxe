@@ -17,16 +17,11 @@ const LEAD_SOURCES = [
 ] as const;
 
 export const leadSchema = z.object({
-  firstName: z
+  name: z
     .string()
     .trim()
-    .min(2, LEAD_SCHEMA_COPY.firstNameMustBeAtLeast)
-    .max(50, LEAD_SCHEMA_COPY.firstNameMustBeLessThan),
-  lastName: z
-    .string()
-    .trim()
-    .min(1, LEAD_SCHEMA_COPY.lastNameIsRequired)
-    .max(50, LEAD_SCHEMA_COPY.lastNameMustBeLessThan),
+    .min(2, LEAD_SCHEMA_COPY.nameMustBeAtLeast)
+    .max(100, LEAD_SCHEMA_COPY.nameMustBeLessThan),
   email: z
     .string()
     .trim()

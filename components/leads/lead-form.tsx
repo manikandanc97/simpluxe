@@ -47,13 +47,9 @@ function validateLeadForm(form: HTMLFormElement): Record<string, string[]> {
   const str = (key: string) => String(data.get(key) ?? "").trim();
   const errors: Record<string, string[]> = {};
 
-  const firstName = str("firstName");
-  if (firstName.length < 2) errors.firstName = [LEAD_SCHEMA_COPY.firstNameMustBeAtLeast];
-  else if (firstName.length > 50) errors.firstName = [LEAD_SCHEMA_COPY.firstNameMustBeLessThan];
-
-  const lastName = str("lastName");
-  if (lastName.length < 1) errors.lastName = [LEAD_SCHEMA_COPY.lastNameIsRequired];
-  else if (lastName.length > 50) errors.lastName = [LEAD_SCHEMA_COPY.lastNameMustBeLessThan];
+  const name = str("name");
+  if (name.length < 2) errors.name = [LEAD_SCHEMA_COPY.nameMustBeAtLeast];
+  else if (name.length > 100) errors.name = [LEAD_SCHEMA_COPY.nameMustBeLessThan];
 
   const email = str("email");
   if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
@@ -135,6 +131,7 @@ export function LeadForm({ prefill, onSuccess, onClose }: LeadFormProps) {
         form_id: "lead_form",
         form_source: prefill?.source || "contact",
         project_type: selectedProjectType,
+        page_path: typeof window !== "undefined" ? window.location.pathname : undefined,
       });
       onSuccess?.();
     }
@@ -228,43 +225,24 @@ export function LeadForm({ prefill, onSuccess, onClose }: LeadFormProps) {
         </div>
       )}
 
-      {/* First Name & Last Name (2-col grid) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <FormField>
-          <FloatingInput
-            id={fieldId("first-name")}
-            label={LEAD_FORM_COPY.firstNamePlaceholder}
-            aria-label={LEAD_FORM_COPY.firstName}
-            autoComplete="given-name"
-            maxLength={50}
-            name="firstName"
-            required
-            minLength={2}
-            defaultValue={prefill?.firstName || ""}
-            aria-required="true"
-            aria-invalid={Boolean(fieldErrors?.firstName)}
-            aria-describedby={fieldErrors?.firstName ? fieldId("first-name-error") : undefined}
-          />
-          <FormMessage id={fieldId("first-name-error")}>{fieldErrors?.firstName?.[0]}</FormMessage>
-        </FormField>
-
-        <FormField>
-          <FloatingInput
-            id={fieldId("last-name")}
-            label={LEAD_FORM_COPY.lastNamePlaceholder}
-            aria-label={LEAD_FORM_COPY.lastName}
-            autoComplete="family-name"
-            maxLength={50}
-            name="lastName"
-            required
-            defaultValue={prefill?.lastName || ""}
-            aria-required="true"
-            aria-invalid={Boolean(fieldErrors?.lastName)}
-            aria-describedby={fieldErrors?.lastName ? fieldId("last-name-error") : undefined}
-          />
-          <FormMessage id={fieldId("last-name-error")}>{fieldErrors?.lastName?.[0]}</FormMessage>
-        </FormField>
-      </div>
+      {/* Your name */}
+      <FormField>
+        <FloatingInput
+          id={fieldId("name")}
+          label={LEAD_FORM_COPY.namePlaceholder}
+          aria-label={LEAD_FORM_COPY.name}
+          autoComplete="name"
+          maxLength={100}
+          name="name"
+          required
+          minLength={2}
+          defaultValue={prefill?.name || ""}
+          aria-required="true"
+          aria-invalid={Boolean(fieldErrors?.name)}
+          aria-describedby={fieldErrors?.name ? fieldId("name-error") : undefined}
+        />
+        <FormMessage id={fieldId("name-error")}>{fieldErrors?.name?.[0]}</FormMessage>
+      </FormField>
 
       {/* Email & Phone (2-col grid) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

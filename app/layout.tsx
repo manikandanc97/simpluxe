@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: LAYOUT_COPY.title,
     description:
       LAYOUT_COPY.socialDescription,

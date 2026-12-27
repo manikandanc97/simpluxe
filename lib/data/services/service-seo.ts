@@ -1,6 +1,7 @@
 export interface ServiceSeoData {
   title: string;
   description: string;
+  showcaseDescription: string;
   heading: string;
   relatedServiceIds: string[];
 }
@@ -28,48 +29,64 @@ const SERVICE_SEO: Record<string, ServiceSeoData> = {
   websites: {
     title: "Custom Website Development in Udumalpet, Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.websites,
+    showcaseDescription:
+      "Each site is structured around what your visitors need to understand first, built with responsive Next.js templates, clean technical SEO, and optional CMS editing so your team can update content confidently.",
     heading: "Custom website development",
     relatedServiceIds: ["branding", "ui-ux"],
   },
   "web-apps": {
     title: "Web Application Development in Coimbatore, Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.webApps,
+    showcaseDescription:
+      "We map your roles, data model, and approval steps before writing code, replacing scattered spreadsheets with structured web software your team and customers can use every day.",
     heading: "Web application development",
     relatedServiceIds: ["custom-software", "ui-ux"],
   },
   ecommerce: {
     title: "E-commerce Development in Tiruppur, Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.ecommerce,
+    showcaseDescription:
+      "From product discovery and mobile cart UX to gateway setup (Razorpay, UPI, or Stripe where supported), we build online stores tailored to how you manage orders and inventory.",
     heading: "Custom e-commerce development",
     relatedServiceIds: ["websites", "web-apps"],
   },
   "mobile-apps": {
     title: "Mobile App Development in Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.mobileApps,
+    showcaseDescription:
+      "Using shared React Native and Expo foundations where appropriate, we cover interface design, API integration, local offline caching, and App Store or Google Play submission preparation.",
     heading: "Mobile app development",
     relatedServiceIds: ["ui-ux", "custom-software"],
   },
   saas: {
     title: "SaaS Product Development in Coimbatore, Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.saas,
+    showcaseDescription:
+      "We help product teams design tenant isolation, role-based access, onboarding flows, and subscription billing foundations so new features remain maintainable as usage grows.",
     heading: "SaaS product development",
     relatedServiceIds: ["web-apps", "custom-software"],
   },
   branding: {
     title: "Brand Identity Design in Udumalpet, Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.branding,
+    showcaseDescription:
+      "You receive cohesive logo marks, colour and typography specifications, and practical usage guidelines ready for websites, product interfaces, pitch decks, and print collateral.",
     heading: "Brand identity design",
     relatedServiceIds: ["websites", "ui-ux"],
   },
   "ui-ux": {
     title: "UI/UX Design Services in Tiruppur, Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.uiUx,
+    showcaseDescription:
+      "We turn complex workflows into clear screen layouts, clickable Figma prototypes, and reusable component libraries so engineering teams can implement designs accurately.",
     heading: "UI/UX design for digital products",
     relatedServiceIds: ["web-apps", "mobile-apps"],
   },
   "custom-software": {
     title: "Custom Software Development in Tamil Nadu",
     description: SERVICE_DESCRIPTIONS.customSoftware,
+    showcaseDescription:
+      "When off-the-shelf tools cannot match your operational rules, we design APIs, relational databases, and staged migration plans documented around your team's long-term ownership.",
     heading: "Custom software development",
     relatedServiceIds: ["web-apps", "saas"],
   },

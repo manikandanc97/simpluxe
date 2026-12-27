@@ -13,6 +13,7 @@ import { CheckIcon } from "@animateicons/react/lucide/check-icon";
 import { CopyIcon } from "@animateicons/react/lucide/copy-icon";
 import { InstagramIcon } from "@animateicons/react/lucide/instagram-icon";
 import { LinkedinIcon } from "@animateicons/react/lucide/linkedin-icon";
+import { PhoneIcon } from "@animateicons/react/lucide/phone-icon";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { ElementType } from "react";
@@ -47,7 +48,7 @@ const SOCIAL_CHANNELS = ([
 
 export function Channels() {
   const mapQuery = encodeURIComponent(SITE.contactMapQuery);
-  const telephoneHref = `tel:${SITE.phone.replace(/\s/g, "")}`;
+  const telephoneHref = `tel:${SITE.phone.replace(/\s+/g, "")}`;
   const [copiedEmail, setCopiedEmail] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(copyTimer.current), []);
@@ -78,6 +79,29 @@ export function Channels() {
       </CardHeader>
 
       <CardContent className="gap-4">
+        {SITE.phone && (
+          <a
+            href={telephoneHref}
+            data-analytics-location="contact"
+            className="flex items-center justify-between p-4 rounded-xl border border-border bg-muted/30 transition-all duration-200 shadow-2xs hover:bg-card hover:border-primary/40 group"
+          >
+            <div className="flex items-center gap-4 min-w-0">
+              <div className="size-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 transition-transform group-hover:scale-105">
+                <AnimatedIcon icon={PhoneIcon} size={20} />
+              </div>
+              <div className="flex flex-col gap-0.5 truncate">
+                <span className="text-xs font-mono font-bold text-muted-foreground uppercase tracking-wider">
+                  {CONTACT_CHANNELS_COPY.directExecutiveLine}
+                </span>
+                <span className="text-sm font-bold text-foreground transition-colors truncate group-hover:text-primary">
+                  {SITE.phone}
+                </span>
+              </div>
+            </div>
+            <AnimatedIcon icon={ArrowRightIcon} size={16} className="text-muted-foreground transition-all group-hover:text-primary group-hover:translate-x-1" />
+          </a>
+        )}
+
         {SITE.email && (
           <div className="flex items-center justify-between gap-2 p-4 rounded-xl border border-border bg-muted/30 transition-all duration-200 shadow-2xs hover:bg-card hover:border-primary/40 group">
             <a

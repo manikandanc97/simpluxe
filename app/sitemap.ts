@@ -54,11 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     {
-      url: `${SITE.url}/lab`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
       url: `${SITE.url}/privacy`,
       lastModified: new Date(`${PRIVACY_LAST_MODIFIED}T00:00:00.000Z`),
       changeFrequency: "yearly",

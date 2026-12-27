@@ -10,7 +10,7 @@ import {
   getServiceSlug,
   SERVICES_LIST,
 } from "@/lib/data/services";
-import { createPageMetadata } from "@/lib/metadata";
+import { createPageMetadata, OG_IMAGES, type OgImageAsset } from "@/lib/metadata";
 import {
   getBreadcrumbSchema,
   getBusinessEntitySchema,
@@ -30,6 +30,12 @@ export function generateStaticParams() {
   return SERVICES_LIST.map((service) => ({ slug: getServiceSlug(service.id) }));
 }
 
+const SERVICE_OG_IMAGES: Partial<Record<string, OgImageAsset>> = {
+  websites: OG_IMAGES.webDevelopment,
+  "web-apps": OG_IMAGES.webApplicationDevelopment,
+  "mobile-apps": OG_IMAGES.mobileAppDevelopment,
+};
+
 export async function generateMetadata({ params }: ExpertisePageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
@@ -42,6 +48,7 @@ export async function generateMetadata({ params }: ExpertisePageProps): Promise<
     title: seo.title,
     description: seo.description,
     path: getServicePath(service.id),
+    image: SERVICE_OG_IMAGES[service.id],
   });
 }
 

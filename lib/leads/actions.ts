@@ -21,8 +21,7 @@ async function captureLead(formData: FormData): Promise<LeadState> {
   const website = formData.get("website");
   if (typeof website === "string" && website.trim()) return { ok: true };
   const rawData: Record<string, unknown> = {
-    firstName: formData.get("firstName"),
-    lastName: formData.get("lastName"),
+    name: formData.get("name"),
     email: formData.get("email"),
     phone: formData.get("phone") ?? "",
     company: formData.get("company") || undefined,
@@ -74,7 +73,7 @@ async function captureLead(formData: FormData): Promise<LeadState> {
   try {
     const lead = {
       id: randomUUID(),
-      name: `${data.firstName} ${data.lastName}`,
+      name: data.name,
       email: data.email,
       phone: data.phone,
       company: data.company || null,
