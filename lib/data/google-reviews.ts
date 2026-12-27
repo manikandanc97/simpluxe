@@ -32,6 +32,8 @@ export interface GoogleReviewCollection {
  * Validated fallback used when the Business Profile API is unavailable. Add only
  * genuine reviews and keep ratingSummary absent unless it is verified as a whole.
  */
+// TODO(owner): Optionally add verified real Google review entries (name, rating, text, date, reviewUrl)
+// as a fallback when live Business Profile API credentials are unavailable. Do not invent aggregate ratings.
 export const MANUAL_GOOGLE_REVIEWS: GoogleReviewCollection = {
   source: "google",
   businessName: "Simpluxe Technologies",

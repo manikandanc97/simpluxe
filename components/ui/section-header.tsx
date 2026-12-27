@@ -61,7 +61,7 @@ export function SectionHeader({
           data-sh-id={`${uid}-eyebrow`}
           className={cn(
             "text-xs font-semibold tracking-widest uppercase",
-            inverted ? "text-sky-300" : "text-primary"
+            inverted ? "text-sky-100" : "text-primary"
           )}
         >
           {eyebrow}
@@ -93,7 +93,7 @@ export function SectionHeader({
           data-sh-id={`${uid}-desc`}
           className={cn(
             "text-sm leading-relaxed sm:text-base",
-            inverted ? "text-sky-100/90" : "text-muted-foreground"
+            inverted ? "text-sky-50" : "text-muted-foreground"
           )}
         >
           {description}

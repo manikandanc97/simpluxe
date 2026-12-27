@@ -17,7 +17,6 @@ import { BriefcaseIcon } from "@animateicons/react/lucide/briefcase-icon";
 import { HouseIcon } from "@animateicons/react/lucide/house-icon";
 import { InfoIcon } from "@animateicons/react/lucide/info-icon";
 import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
-import { LightbulbIcon } from "@animateicons/react/lucide/lightbulb-icon";
 import { MailIcon } from "@animateicons/react/lucide/mail-icon";
 import { PencilIcon } from "@animateicons/react/lucide/pencil-icon";
 import { SparklesIcon } from "@animateicons/react/lucide/sparkles-icon";
@@ -26,7 +25,6 @@ const CMD_NAV_ICONS = {
   "/": HouseIcon,
   "/creations": BriefcaseIcon,
   "/expertise": LayersIcon,
-  "/lab": LightbulbIcon,
   "/inside": InfoIcon,
   "/insights": PencilIcon,
   "/connect": MailIcon,

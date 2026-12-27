@@ -26,9 +26,10 @@ const FAQS: FAQItem[] = [
     num: "01",
     category: "Project & scope",
     icon: FolderOpenIcon,
-    question: "What affects the cost of a website or software project?",
+    question: "How much does a website or software project cost?",
+    // TODO(owner): Add approved starting price ranges if desired (websites, web apps, mobile apps).
     answer:
-      "Cost depends on the agreed deliverables, technical complexity, integrations, content readiness and review process. Before work begins, the proposal sets out the scope, commercial terms and delivery plan.",
+      "We quote every project against a written scope rather than a flat template fee. Final pricing is shaped by the number of pages or screens, custom UI/UX design, third-party integrations, content readiness, and backend complexity. A standard quote covers discovery, responsive UI design, development, testing, deployment setup, and agreed handover deliverables. To get an estimate, share your requirement through Start a project or email connect@simpluxe.in and we will prepare a clear quote.",
     highlights: [
       { text: "Clear Milestones", icon: CircleCheckIcon },
       { text: "Transparent Pricing", icon: CalendarIcon },
@@ -41,8 +42,9 @@ const FAQS: FAQItem[] = [
     category: "Delivery & timeline",
     icon: ClockIcon,
     question: "How long will a website or software project take?",
+    // TODO(owner): Add approved typical week ranges if desired (websites, web apps, mobile apps).
     answer:
-      "Timing depends on scope, content readiness, integrations and review cycles. After discovery, we provide a phased delivery plan with milestones and an agreed preview cadence.",
+      "Every project follows a phased delivery schedule confirmed in writing before development starts. The schedule is shaped by deliverable count, content and asset readiness, API or payment integrations, and stakeholder review speed. Included stages cover discovery and scope sign-off, UI design previews, development milestones, QA testing, and production launch support. Share your goal and required features through Start a project so we can send a realistic milestone plan with your quote.",
     highlights: [
       { text: "Scoped Timeline", icon: ZapIcon },
       { text: "Agreed Previews", icon: RefreshCwIcon },

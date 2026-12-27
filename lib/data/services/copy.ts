@@ -36,6 +36,12 @@ export const SERVICES_HUB_COPY = {
     "Compare our website, application, commerce, product, design and custom software capabilities before exploring the service that fits your project.",
   exploreLabel: "Explore service",
   exploreService: (name: string) => `Explore ${name}`,
+  locationsHeading: "Areas we serve across Tamil Nadu",
+  locations: [
+    { label: "Website & software company in Udumalpet", href: "/locations/udumalpet" },
+    { label: "Website development company in Tiruppur", href: "/locations/tiruppur" },
+    { label: "Website, web app & mobile apps in Coimbatore", href: "/locations/coimbatore" },
+  ],
 } as const;
 
 export const SERVICES_TECH_STACK_COPY = {

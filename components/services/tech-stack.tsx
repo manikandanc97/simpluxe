@@ -83,7 +83,7 @@ export function TechStack({ service }: TechStackProps) {
       {/* ── Bottom Divider & Project Fit Note ── */}
       <div className="flex items-center justify-center gap-4 max-w-4xl w-full px-2 ts-footer">
         <div className="hidden h-px bg-slate-200/80 flex-1 sm:block" />
-        <p className="text-xs font-mono uppercase tracking-widest text-slate-400 text-center leading-relaxed">
+        <p className="text-xs font-mono uppercase tracking-widest text-slate-600 text-center leading-relaxed">
           {SERVICES_TECH_STACK_COPY.projectFitNote}
         </p>
         <div className="hidden h-px bg-slate-200/80 flex-1 sm:block" />

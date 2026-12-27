@@ -66,6 +66,24 @@ export function ServicesHub() {
             );
           })}
         </div>
+
+        <nav
+          aria-label={SERVICES_HUB_COPY.locationsHeading}
+          className="flex flex-wrap items-center gap-3 border-t border-border pt-6 text-sm"
+        >
+          <span className="font-semibold text-heading">
+            {SERVICES_HUB_COPY.locationsHeading}:
+          </span>
+          {SERVICES_HUB_COPY.locations.map((location) => (
+            <Link
+              key={location.href}
+              href={location.href}
+              className="rounded-full border border-primary/25 bg-white px-4 py-1.5 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+            >
+              {location.label}
+            </Link>
+          ))}
+        </nav>
       </Container>
     </Section>
   );

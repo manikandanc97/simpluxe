@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InfoIcon } from "@animateicons/react/lucide/info-icon";
 import { HouseIcon } from "@animateicons/react/lucide/house-icon";
+import { FileTextIcon } from "@animateicons/react/lucide/file-text-icon";
 import { GlobeIcon } from "@animateicons/react/lucide/globe-icon";
 import { PhoneIcon } from "@animateicons/react/lucide/phone-icon";
 import { LaptopIcon } from "@animateicons/react/lucide/laptop-icon";
@@ -8,6 +9,7 @@ import { LayersIcon } from "@animateicons/react/lucide/layers-icon";
 import { BriefcaseIcon } from "@animateicons/react/lucide/briefcase-icon";
 import { ArrowUpRightIcon } from "@animateicons/react/lucide/arrow-up-right-icon";
 import { ListChecksIcon } from "@animateicons/react/lucide/list-checks-icon";
+import { SmartphoneIcon } from "@animateicons/react/lucide/smartphone-icon";
 import { LocationScrollButton } from "@/components/pages/location-scroll-button";
 import { AccordionList } from "@/components/sections/faq/accordion-list";
 import { ContactCard } from "@/components/sections/faq/contact-card";
@@ -109,6 +111,41 @@ function LocationOverview({ location }: { location: LocationPageData }) {
             );
           })}
         </dl>
+      </Container>
+    </Section>
+  );
+}
+
+function LocationWhoItIsFor({ location }: { location: LocationPageData }) {
+  return (
+    <Section className="cv-auto border-t border-border/60 bg-slate-50 font-satoshi">
+      <Container className="flex flex-col gap-8 lg:gap-10">
+        <SectionHeader
+          eyebrow={location.whoItIsFor.eyebrow}
+          title={location.whoItIsFor.title}
+          description={location.whoItIsFor.description}
+          maxWidth="max-w-3xl"
+          headingId="location-audience-heading"
+        />
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+          {location.whoItIsFor.segments.map((segment, index) => (
+            <article
+              key={segment.title}
+              className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-6 shadow-card"
+            >
+              <span className="font-mono text-xs font-bold text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="text-lg font-bold leading-snug text-heading">
+                {segment.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {segment.description}
+              </p>
+            </article>
+          ))}
+        </div>
       </Container>
     </Section>
   );
@@ -234,14 +271,30 @@ function LocationApproach({ location }: { location: LocationPageData }) {
   );
 }
 
+function getResourceMeta(href: string) {
+  if (href === "/expertise/web-development") {
+    return { icon: GlobeIcon, tag: LOCATION_PAGE_COPY.resourcesServiceTag };
+  }
+  if (href === "/expertise/web-application-development") {
+    return { icon: LayersIcon, tag: LOCATION_PAGE_COPY.resourcesServiceTag };
+  }
+  if (href === "/expertise/mobile-app-development") {
+    return { icon: SmartphoneIcon, tag: LOCATION_PAGE_COPY.resourcesServiceTag };
+  }
+  return { icon: FileTextIcon, tag: LOCATION_PAGE_COPY.resourcesGuideTag };
+}
+
 function LocationLinks({ location }: { location: LocationPageData }) {
+  const resourceLinks = location.links.filter((link) => link.href !== "/connect");
+  const connectLink = location.links.find((link) => link.href === "/connect");
+
   return (
     <Section
       padding="tight"
       className="cv-auto border-y border-primary/15 bg-secondary font-satoshi"
     >
-      <Container className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-4">
+      <Container className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:col-span-4">
           <SectionHeader
             eyebrow={LOCATION_PAGE_COPY.resourcesEyebrow(location.city)}
             title={LOCATION_PAGE_COPY.resourcesTitle}
@@ -249,31 +302,99 @@ function LocationLinks({ location }: { location: LocationPageData }) {
             maxWidth="max-w-md"
             headingId="location-links-heading"
           />
+
+          <div className="flex items-center gap-2.5 border-t border-primary/15 pt-5 text-xs font-medium text-muted-foreground">
+            <span className="flex size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span>{LOCATION_PAGE_COPY.resourcesMeta(location.city)}</span>
+          </div>
         </div>
 
         <nav
           aria-label={LOCATION_PAGE_COPY.resourcesAriaLabel(location.city)}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8 lg:gap-5"
         >
-          {location.links.map((link) => (
+          {resourceLinks.map((link) => {
+            const { icon: ResourceIcon, tag } = getResourceMeta(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="group relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-primary/15 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elevated"
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-secondary text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
+                    <AnimatedIcon icon={ResourceIcon} size={18} />
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-semibold tracking-wider text-primary/70 uppercase">
+                      {tag}
+                    </span>
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-primary group-hover:text-white">
+                      <AnimatedIcon icon={ArrowUpRightIcon} size={14} />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-base font-bold leading-snug text-heading transition-colors group-hover:text-primary">
+                    {link.label}
+                  </span>
+                  <span className="text-sm leading-relaxed text-muted-foreground">
+                    {link.description}
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+
+          {connectLink && (
             <Link
-              key={link.href}
-              href={link.href}
-              className="group flex flex-col justify-between gap-4 rounded-2xl border border-primary/15 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elevated"
+              href={connectLink.href}
+              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-dark p-6 text-white shadow-luxury transition-all duration-300 hover:-translate-y-0.5 sm:col-span-2 sm:flex-row sm:items-center sm:p-7"
             >
-              <div className="flex items-start justify-between gap-4">
-                <span className="text-base font-bold leading-snug text-heading transition-colors group-hover:text-primary">
-                  {link.label}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full bg-sky-400/20 blur-3xl transition-opacity duration-300 group-hover:opacity-90"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 -left-10 size-40 rounded-full bg-primary/25 blur-3xl"
+              />
+
+              <div className="relative flex flex-col gap-2.5">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-sky-200">
+                  <span className="relative flex size-2" aria-hidden="true">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                    <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+                  </span>
+                  {LOCATION_PAGE_COPY.resourcesCtaBadge}
                 </span>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                  <AnimatedIcon icon={ArrowUpRightIcon} size={14} />
+
+                <span className="text-lg font-bold leading-snug text-white sm:text-xl">
+                  {connectLink.label}
+                </span>
+
+                <span className="max-w-lg text-sm leading-relaxed text-slate-300">
+                  {connectLink.description}
                 </span>
               </div>
-              <span className="text-sm leading-relaxed text-muted-foreground">
-                {link.description}
+
+              <span className="relative inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-dark shadow-sm transition-colors duration-300 group-hover:bg-sky-100 sm:self-center">
+                <span>{LOCATION_PAGE_COPY.startProject}</span>
+                <AnimatedIcon
+                  icon={ArrowUpRightIcon}
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </span>
             </Link>
-          ))}
+          )}
         </nav>
       </Container>
     </Section>
@@ -338,6 +459,7 @@ export function LocationView({ location }: { location: LocationPageData }) {
         </div>
       </PageHero>
       <LocationOverview location={location} />
+      <LocationWhoItIsFor location={location} />
       <LocationCapabilities location={location} />
       <LocationApproach location={location} />
       <LocationLinks location={location} />

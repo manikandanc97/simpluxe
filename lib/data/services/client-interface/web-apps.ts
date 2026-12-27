@@ -97,9 +97,16 @@ export const WEB_APPS_SERVICE: ServiceData = {
   ],
   faqs: [
     {
-      question: "How long does a web application project take?",
+      question: "How much does a custom web application cost?",
+      // TODO(owner): Add approved web application starting price range once confirmed.
       answer:
-        "Timing and delivery cadence depend on scope, integrations and review requirements. We provide a phased plan after technical discovery.",
+        "We quote custom web applications based on the workflows, user roles, and backend systems defined during discovery. Final cost is shaped by screen count, authentication and permission rules, database complexity, third-party API integrations, and reporting requirements. A web application quote covers workflow mapping, UI/UX design, frontend and backend engineering, database setup, QA testing, deployment, and agreed documentation handover. Share your process and core features through Start a project or email connect@simpluxe.in and we will estimate and quote the build.",
+    },
+    {
+      question: "How long does a web application project take?",
+      // TODO(owner): Add approved web application week range once confirmed.
+      answer:
+        "We plan web application delivery in reviewable phases confirmed before development starts. Timeline is affected by the number of user workflows, external system integrations, data migration needs, security requirements, and feedback speed. Included phases cover technical discovery, interface prototypes, iterative builds with working previews, testing, and production rollout. Send your workflow brief through Start a project so we can outline realistic milestones and send a quote.",
     },
     {
       question: "Can you integrate with our existing software?",

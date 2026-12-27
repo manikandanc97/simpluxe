@@ -99,9 +99,16 @@ export const WEBSITES_SERVICE: ServiceData = {
   ],
   faqs: [
     {
-      question: "How long does a custom website build usually take?",
+      question: "How much does a custom business website cost?",
+      // TODO(owner): Add approved website starting price range once confirmed.
       answer:
-        "Timelines depend on page count, content readiness, integrations and review cycles. We confirm a delivery plan after scoping the website.",
+        "We quote custom business websites against a defined page and feature scope rather than a generic package. What affects the quote includes page count, custom UI/UX design versus adapted layouts, copy and photography readiness, CMS editing, enquiry forms, and any payment or third-party integrations. Our website scope includes responsive mobile-first design, Next.js development, clean technical SEO setup, performance optimization, deployment configuration, and handover. Share your pages and goals through Start a project or email connect@simpluxe.in and we will estimate and send a written quote.",
+    },
+    {
+      question: "How long does a custom website build take?",
+      // TODO(owner): Add approved website week range once confirmed.
+      answer:
+        "We set a written delivery schedule after scoping your pages, content, and integrations. The timeline is shaped by how many unique layouts are needed, how quickly text and real photos are ready, CMS or CRM connections, and review turnaround. The schedule includes discovery and sitemap alignment, design previews, responsive build, testing across mobile and desktop, and launch setup. Share your target launch goal through Start a project so we can send a phased timeline and quote.",
     },
     {
       question: "Can our team easily edit text, images, and blog posts?",

@@ -37,10 +37,10 @@ export function HeroActions() {
         className="flex items-center gap-3 rounded-lg px-1.5 py-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring group"
       >
         <span className="flex flex-col gap-0.5">
-          <span className="text-sm font-bold leading-tight text-white transition-colors group-hover:text-sky-300 sm:text-base">
+          <span className="text-sm font-bold leading-tight text-white transition-colors group-hover:text-sky-100 sm:text-base">
             {HERO_CONTENT.ctaSecondaryTitle}
           </span>
-          <span className="text-xs font-medium text-slate-300">
+          <span className="text-xs font-medium text-sky-50">
             {HERO_CONTENT.ctaSecondarySubtitle}
           </span>
         </span>

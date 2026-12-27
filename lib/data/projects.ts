@@ -17,6 +17,10 @@ export const PROJECTS: Project[] = [
     domain: "valparaiwanderertours.com",
     serviceType: COMMON.serviceNames.websites,
     category: "Travel & Tourism · Tour Booking Platform",
+    businessType: "Travel & Tourism",
+    problem: "Needed a structured digital presence to present tour packages and make enquiries easy on mobile.",
+    solution: "Built a responsive Next.js tour website organized for quick package browsing and direct customer enquiries.",
+    // TODO(owner): Add real, approved outcome for Valparai Wanderer Tours if verified.
     url: "https://valparaiwanderertours.com",
     previewImage: {
       publicId: "simpluxe/projects/website/valparaiwanderertours_pdqd4p.png",
@@ -49,6 +53,10 @@ export const PROJECTS: Project[] = [
     domain: "grnconstruction.in",
     serviceType: COMMON.serviceNames.websites,
     category: "Architecture & Construction · Brand Website",
+    businessType: "Architecture & Construction",
+    problem: "Needed a clear online portfolio to present construction capabilities and build trust with prospective clients.",
+    solution: "Built a fast, mobile-first Next.js brand website featuring service details, visual showcases, and direct enquiry routes.",
+    // TODO(owner): Add real, approved outcome for GRN Construction if verified.
     url: "https://grnconstruction.in",
     previewImage: {
       publicId: "simpluxe/projects/website/grnconstruction_pswfwe.png",
@@ -81,6 +89,10 @@ export const PROJECTS: Project[] = [
     domain: "vihahandicrafts.com",
     serviceType: COMMON.serviceNames.websites,
     category: "E-Commerce & Heritage · Artisan Showcase",
+    businessType: "Handicrafts & Retail",
+    problem: "Needed a clean online showcase to present artisan products clearly to buyers browsing on phones and desktops.",
+    solution: "Built a responsive Next.js website structured around product discovery, visual presentation, and enquiry flows.",
+    // TODO(owner): Add real, approved outcome for Viha Handicrafts if verified.
     url: "https://vihahandicrafts.com",
     previewImage: {
       publicId: "simpluxe/projects/website/vihahandicrafts_ilul4w.png",
@@ -113,6 +125,10 @@ export const PROJECTS: Project[] = [
     domain: "vizhastories.in",
     serviceType: COMMON.serviceNames.websites,
     category: "Event Management · Premium Planners",
+    businessType: "Event Management",
+    problem: "Needed a cohesive web presence to organize event planning services and visual work for prospective clients.",
+    solution: "Built a mobile-first Next.js brand website with clear service presentation and straightforward enquiry access.",
+    // TODO(owner): Add real, approved outcome for Vizha Stories if verified.
     url: "https://vizhastories.in",
     previewImage: {
       publicId: "simpluxe/projects/website/vizhastories_whmgzr.png",
@@ -147,6 +163,10 @@ export const PROJECTS: Project[] = [
     domain: "crm.simpluxe.in",
     serviceType: COMMON.serviceNames.webAppsFilter,
     category: "Customer Relationship Management · Sales & Pipeline",
+    businessType: "Internal Product / Sales Operations",
+    problem: "Needed a single workspace to track incoming leads, deals, and login-protected sales pipeline stages.",
+    solution: "Built a custom Next.js and Supabase web application with dedicated Dashboard, Leads, Deals, and Login modules.",
+    // TODO(owner): Add real, approved outcome for Simpluxe CRM if verified.
     year: "2026",
     url: "https://crm.simpluxe.in",
     previewImage: {
@@ -204,6 +224,10 @@ export const PROJECTS: Project[] = [
     domain: "grnconstruction.in",
     serviceType: COMMON.serviceNames.mobileAppsFilter,
     category: "Architecture & Construction Mobile App",
+    businessType: "Architecture & Construction",
+    problem: "Needed a mobile companion experience supporting construction workflows with intermittent connectivity.",
+    solution: "Planned React Native and Supabase mobile application with offline sync architecture (currently marked Coming Soon).",
+    // TODO(owner): Confirm launch status and approved outcome for GRN Construction App.
     url: "https://grnconstruction.in",
     result: COMMON.status.comingSoon,
     stack: [COMMON.technology.reactNative, COMMON.technology.supabase, COMMON.labels.offlineSync],
@@ -245,4 +269,14 @@ export const WORK_VIEW_COPY = {
   screensGroupLabel: (name: string) => `${name} screens`,
   liveDemo: "Live Demo",
   openInNewTab: (name: string) => `Open ${name} in new tab`,
+  caseStudiesEyebrow: "Case-study overview",
+  caseStudiesTitle: "How each build is structured",
+  caseStudiesDescription:
+    "A crawlable summary of our published websites, web applications, and mobile work, including business context, problem, build scope, stack, and live link.",
+  labelBusinessType: "Business type",
+  labelProblem: "Problem",
+  labelBuilt: "What was built",
+  labelTech: "Tech",
+  labelOutcome: "Outcome",
+  labelLiveLink: "Live link",
 } as const;

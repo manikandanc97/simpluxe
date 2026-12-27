@@ -41,7 +41,7 @@ export function TechStack() {
         {/* ── Bottom Divider & Editorial Note ─────────────────────────────────── */}
         <div className="flex w-full max-w-4xl self-center items-center justify-center gap-4 px-2">
           <div className="hidden h-px bg-slate-200/80 flex-1 sm:block" />
-          <p className="text-xs font-mono uppercase tracking-widest text-slate-400 text-center leading-relaxed">
+          <p className="text-xs font-mono uppercase tracking-widest text-slate-600 text-center leading-relaxed">
             {TECH_STACK_SECTION_CONTENT.footerNote}
           </p>
           <div className="hidden h-px bg-slate-200/80 flex-1 sm:block" />

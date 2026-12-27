@@ -35,11 +35,11 @@ const SERVICE_SEO: Record<string, ServiceSeoData> = {
     relatedServiceIds: ["branding", "ui-ux"],
   },
   "web-apps": {
-    title: "Web Application Development in Coimbatore, Tamil Nadu",
+    title: "Web Application Development Company in Tamil Nadu · Coimbatore",
     description: SERVICE_DESCRIPTIONS.webApps,
     showcaseDescription:
       "We map your roles, data model, and approval steps before writing code, replacing scattered spreadsheets with structured web software your team and customers can use every day.",
-    heading: "Web application development",
+    heading: "Web application development company in Tamil Nadu",
     relatedServiceIds: ["custom-software", "ui-ux"],
   },
   ecommerce: {
@@ -103,7 +103,87 @@ export const SERVICE_SEO_SECTION_COPY = {
     "Compare complementary capabilities, review selected work or tell us what you are planning.",
   creationsLabel: "View our creations",
   connectLabel: "Discuss your project",
+  serviceAreaLinks: [
+    { label: "Udumalpet", href: "/locations/udumalpet" },
+    { label: "Tiruppur", href: "/locations/tiruppur" },
+    { label: "Coimbatore", href: "/locations/coimbatore" },
+  ],
+  guides: [
+    { label: "Website cost guide (Tamil Nadu)", href: "/insights/business-website-cost-tamilnadu" },
+    { label: "Website for Tiruppur textile businesses", href: "/insights/website-for-tiruppur-textile-businesses" },
+    { label: "Website vs Instagram vs WhatsApp", href: "/insights/website-vs-instagram-vs-whatsapp-udumalpet" },
+  ],
 } as const;
+
+interface ServiceComparisonData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  headers: readonly string[];
+  rows: readonly (readonly string[])[];
+  guideLink?: {
+    label: string;
+    href: string;
+  };
+}
+
+const SERVICE_COMPARISONS: Partial<Record<string, ServiceComparisonData>> = {
+  websites: {
+    eyebrow: "Comparison",
+    title: "Business website vs custom web application",
+    description:
+      "Choose a website when visitors mainly read, evaluate, and enquire. Choose a web application when users log in to manage data or run workflows.",
+    headers: ["Factor", "Business Website", "Web Application"],
+    rows: [
+      ["Primary goal", "Present services, build trust, and capture enquiries", "Run daily workflows, portals, or customer accounts"],
+      ["User access", "Mostly public pages for any visitor", "Authenticated login with role-based permissions"],
+      ["Data & backend", "Static/CMS content and enquiry forms", "Relational database, APIs, and business rules"],
+      ["Typical examples", "Company site, catalogue, RFQ site, portfolio", "CRM, B2B ordering portal, job-work dashboard"],
+    ],
+    guideLink: {
+      label: "Read our business website cost guide for Tamil Nadu",
+      href: "/insights/business-website-cost-tamilnadu",
+    },
+  },
+  "web-apps": {
+    eyebrow: "Comparison",
+    title: "Web application vs business website",
+    description:
+      "Understanding the boundary helps keep phase one focused and avoids paying for software complexity you do not need yet.",
+    headers: ["Factor", "Business Website", "Web Application"],
+    rows: [
+      ["Primary goal", "Information, search visibility, and lead generation", "Interactive operations, dashboards, and automation"],
+      ["Interactivity", "Forms, search, and content navigation", "CRUD workflows, approvals, filters, and reporting"],
+      ["Maintenance", "Occasional content and dependency updates", "Ongoing feature evolution, monitoring, and access control"],
+      ["Best fit", "Service firms, exporters, retail brands, portfolios", "Operations teams, SaaS products, dealer networks"],
+    ],
+    guideLink: {
+      label: "Compare website types in our Tamil Nadu guide",
+      href: "/insights/business-website-cost-tamilnadu",
+    },
+  },
+  "mobile-apps": {
+    eyebrow: "Comparison",
+    title: "Cross-platform (React Native / Expo) vs separate native apps",
+    description:
+      "Most business and MVP apps launch faster and stay easier to maintain with a shared codebase; separate native builds fit specialized hardware demands.",
+    headers: ["Factor", "Cross-Platform (React Native / Expo)", "Separate Native (Swift + Kotlin)"],
+    rows: [
+      ["Codebase", "One shared TypeScript codebase for iOS and Android", "Two separate codebases maintained independently"],
+      ["Maintenance", "Single team ships aligned features to both platforms", "Parallel updates and testing for iOS and Android"],
+      ["Device features", "Covers camera, GPS, biometrics, push, and offline SQLite", "Best for deep OS-level APIs, heavy AR, or custom codecs"],
+      ["Over-the-air updates", "Eligible JS and asset fixes via Expo EAS Update", "All changes go through app store release cycles"],
+    ],
+    guideLink: {
+      label: "Explore our web and mobile services in Coimbatore",
+      href: "/locations/coimbatore",
+    },
+  },
+};
+
+export function getServiceComparison(serviceId: string) {
+  return SERVICE_COMPARISONS[serviceId];
+}
 
 export function getServiceSeo(serviceId: string) {
   return SERVICE_SEO[serviceId];

@@ -90,7 +90,7 @@ export function NavbarServicesMenu({ item, pathname }: NavbarServicesMenuProps) 
                   <p className="text-xl font-bold leading-tight text-white">
                     {NAVBAR_SERVICES_MENU_COPY.title}
                   </p>
-                  <p className="text-xs leading-relaxed text-white/75">
+                  <p className="text-xs leading-relaxed text-sky-50">
                     {NAVBAR_SERVICES_MENU_COPY.description}
                   </p>
                 </div>

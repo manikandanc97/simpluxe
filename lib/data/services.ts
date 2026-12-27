@@ -19,6 +19,7 @@ import type { ServiceData } from "@/types/service";
 export type { ServiceData, ServiceViewData } from "@/types/service";
 export { getServicePath, getServiceSlug } from "./services/routes";
 export {
+  getServiceComparison,
   getServiceSeo,
   SERVICE_SEO_SECTION_COPY,
   type ServiceSeoData,

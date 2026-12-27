@@ -94,7 +94,7 @@ export function HeroCollage() {
             fill
             preload
             fetchPriority="high"
-            sizes="(max-width: 639px) 64vw, (max-width: 1023px) 70vw, 832px"
+            sizes="(max-width: 639px) 280px, (max-width: 1023px) 520px, 832px"
             className="object-cover object-center"
           />
         </div>

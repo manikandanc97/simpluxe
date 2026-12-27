@@ -150,6 +150,12 @@ export const HOME_ABOUT_CONTENT = {
   description:
     "Projects bring strategy, interface design and production engineering into one scoped delivery process. Based in Kanakkampalayam near Udumalpet, we work with businesses across Tiruppur, Coimbatore, Tamil Nadu and India.",
   cta: "Discover our approach",
+  areasLabel: "Serving businesses in",
+  serviceAreas: [
+    { label: "Udumalpet software studio", href: "/locations/udumalpet" },
+    { label: "Website development in Tiruppur", href: "/locations/tiruppur" },
+    { label: "Web & mobile apps in Coimbatore", href: "/locations/coimbatore" },
+  ],
   panelEyebrow: "Operating standard",
   panelTitle: "Enterprise discipline. Studio agility.",
   panelDescription:

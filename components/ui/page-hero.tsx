@@ -26,12 +26,12 @@ export function PageHero({
         <div className="flex flex-col items-center gap-8 text-center sm:gap-10">
           <nav
             aria-label={COMMON.labels.breadcrumb}
-            className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-white/75"
+            className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-sky-50"
           >
             <Link href="/" className="transition-colors hover:text-white">
               {COMMON.pages.home}
             </Link>
-            <span aria-hidden="true" className="text-white/40">
+            <span aria-hidden="true" className="text-white/60">
               {COMMON.symbols.slash}
             </span>
             {breadcrumbs.map((item) => (
@@ -39,7 +39,7 @@ export function PageHero({
                 <Link href={item.href} className="transition-colors hover:text-white">
                   {item.label}
                 </Link>
-                <span aria-hidden="true" className="text-white/40">
+                <span aria-hidden="true" className="text-white/60">
                   {COMMON.symbols.slash}
                 </span>
               </span>
@@ -55,14 +55,14 @@ export function PageHero({
 
           <div className="flex w-full max-w-3xl flex-col items-center gap-4 text-center sm:gap-5">
             {eyebrow ? (
-              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold tracking-widest text-sky-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-sky-500/15 px-3.5 py-1 text-xs font-semibold tracking-widest text-white">
                 {eyebrow}
               </div>
             ) : null}
             <h1 className="type-page-title text-white">
               {heading}
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+            <p className="max-w-2xl text-sm leading-relaxed text-sky-50 sm:text-base">
               {description}
             </p>
             {children ? <div>{children}</div> : null}

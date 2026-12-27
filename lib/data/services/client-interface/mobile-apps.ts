@@ -100,6 +100,18 @@ export const MOBILE_APPS_SERVICE: ServiceData = {
   ],
   faqs: [
     {
+      question: "How much does a mobile app cost to build?",
+      // TODO(owner): Add approved mobile app starting price range once confirmed.
+      answer:
+        "We quote mobile apps based on the required screens, device capabilities, and backend services rather than a one-size-fits-all rate. Pricing is shaped by cross-platform versus native requirements, offline sync, push notifications, GPS or camera usage, authentication, and backend API work. A mobile project quote covers UX flows, app UI design, iOS and Android development, API integration, QA testing, and store submission preparation. Share your app idea and core user flows through Start a project or email connect@simpluxe.in and we will prepare an estimate and quote.",
+    },
+    {
+      question: "How long does a mobile app build take?",
+      // TODO(owner): Add approved mobile app week range once confirmed.
+      answer:
+        "We deliver mobile apps in scoped milestones confirmed after discovery, separate from external app-store review times. Build duration is shaped by screen count, offline storage and sync complexity, hardware integrations, backend readiness, and testing turnaround. Included stages cover prototype review, app engineering, real-device testing, store listing preparation, and release submission support. Share your requirements through Start a project so we can send a milestone plan and quote.",
+    },
+    {
       question:
         "Do you build separate apps for iOS and Android or one codebase?",
       answer:

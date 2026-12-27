@@ -27,7 +27,7 @@ export function AboutPreview() {
             headingId="about-simpluxe-heading"
           />
 
-          <div className="flex justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/inside"
               className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group")}
@@ -40,6 +40,22 @@ export function AboutPreview() {
               />
             </Link>
           </div>
+
+          <nav
+            aria-label={HOME_ABOUT_CONTENT.areasLabel}
+            className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-muted-foreground sm:gap-3"
+          >
+            <span>{HOME_ABOUT_CONTENT.areasLabel}:</span>
+            {HOME_ABOUT_CONTENT.serviceAreas.map((area) => (
+              <Link
+                key={area.href}
+                href={area.href}
+                className="rounded-full border border-border bg-white px-3 py-1 font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-secondary"
+              >
+                {area.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-luxury">
@@ -81,7 +97,7 @@ export function AboutPreview() {
                       <span className="font-mono text-xs font-bold text-primary">
                         {standard.number}
                       </span>
-                      <span className="text-xs font-semibold text-slate-400">
+                      <span className="text-xs font-semibold text-slate-600">
                         {standard.tag}
                       </span>
                     </div>

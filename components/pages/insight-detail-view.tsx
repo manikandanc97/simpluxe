@@ -59,8 +59,10 @@ export function InsightDetailView({ post }: { post: PublishedInsightPost }) {
         heading={post.title}
         description={post.excerpt}
       >
-        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-white/75">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-sky-50">
           <span>{post.publishedLabel}</span>
+          <span aria-hidden="true">·</span>
+          <span>{INSIGHTS_PAGE_COPY.updatedLabel}: {post.modifiedAt}</span>
           <span aria-hidden="true">·</span>
           <span>{post.readingTime} {INSIGHTS_PAGE_COPY.minReadSuffix}</span>
           <span aria-hidden="true">·</span>
@@ -262,18 +264,70 @@ export function InsightDetailView({ post }: { post: PublishedInsightPost }) {
                 </section>
               ))}
 
-              <div className="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-8">
-                <div className="flex shrink-0 flex-col gap-1 text-sm">
-                  <span className="font-semibold text-heading">{INSIGHTS_PAGE_COPY.writtenBy}</span>
-                  <span className="text-muted-foreground">{post.author}</span>
+              <div className="flex flex-col gap-6 rounded-2xl border border-primary/20 bg-secondary p-6 sm:p-8">
+                <div className="flex flex-col gap-2">
+                  <h2 className="text-lg font-bold text-heading sm:text-xl">
+                    {INSIGHTS_PAGE_COPY.contactTitle}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {INSIGHTS_PAGE_COPY.contactDescription}
+                  </p>
                 </div>
-                <Link
-                  href="/insights"
-                  className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}
-                >
-                  <AnimatedIcon icon={ArrowLeftIcon} size={15} />
-                  {INSIGHTS_PAGE_COPY.backToInsights}
-                </Link>
+
+                <div className="flex flex-col gap-3 text-sm">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-heading">
+                      {INSIGHTS_PAGE_COPY.relatedServicesLabel}:
+                    </span>
+                    {INSIGHTS_PAGE_COPY.relatedServices.map((service) => (
+                      <Link
+                        key={service.href}
+                        href={service.href}
+                        className="rounded-full border border-primary/25 bg-white px-3 py-1 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                      >
+                        {service.label}
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-heading">
+                      {INSIGHTS_PAGE_COPY.relatedLocationsLabel}:
+                    </span>
+                    {INSIGHTS_PAGE_COPY.relatedLocations.map((location) => (
+                      <Link
+                        key={location.href}
+                        href={location.href}
+                        className="rounded-full border border-primary/25 bg-white px-3 py-1 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                      >
+                        {location.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-primary/15 pt-5">
+                  <div className="flex shrink-0 flex-col gap-1 text-sm">
+                    <span className="font-semibold text-heading">{INSIGHTS_PAGE_COPY.writtenBy}</span>
+                    <span className="text-muted-foreground">
+                      {post.author} · {INSIGHTS_PAGE_COPY.updatedLabel}: {post.modifiedAt}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      href="/connect"
+                      className={cn(buttonVariants({ variant: "default" }), "shrink-0")}
+                    >
+                      {INSIGHTS_PAGE_COPY.contactAction}
+                    </Link>
+                    <Link
+                      href="/insights"
+                      className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}
+                    >
+                      <AnimatedIcon icon={ArrowLeftIcon} size={15} />
+                      {INSIGHTS_PAGE_COPY.backToInsights}
+                    </Link>
+                  </div>
+                </div>
               </div>
             </article>
           </div>

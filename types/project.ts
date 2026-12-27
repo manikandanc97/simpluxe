@@ -25,6 +25,11 @@ export interface Project {
   domain: string;
   serviceType: ServiceType;
   category: string;
+  businessType: string;
+  problem: string;
+  solution: string;
+  /** Render only when a real, owner-approved outcome is verified. */
+  outcome?: string;
   year: string;
   url: string;
   previewImage?: ProjectImage;

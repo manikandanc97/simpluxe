@@ -15,7 +15,7 @@ function WorkbenchHeroIntro() {
           </span>
         </h1>
 
-        <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p className="max-w-2xl text-base leading-relaxed text-sky-50 sm:text-lg">
           {HERO_CONTENT.description}
         </p>
       </div>
