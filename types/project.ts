@@ -9,6 +9,10 @@ interface ProjectImage {
   height: number;
 }
 
+export interface ProjectGalleryImage extends ProjectImage {
+  label: string;
+}
+
 interface ProjectShowcaseImages {
   desktop: ProjectImage;
   mobile: ProjectImage;
@@ -24,6 +28,7 @@ export interface Project {
   year: string;
   url: string;
   previewImage?: ProjectImage;
+  galleryImages?: ProjectGalleryImage[];
   showcaseImages?: ProjectShowcaseImages;
   result: string;
   stack: string[];

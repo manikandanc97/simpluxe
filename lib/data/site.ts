@@ -1,5 +1,7 @@
 
 
+import { cloudinaryImageUrl } from "@/lib/cloudinary";
+
 /** Brand headline fragments are shared by the hero and footer. */
 export const TAGLINE = {
   line1: "Keep It Simple.",
@@ -70,15 +72,30 @@ export const BUSINESS_ENTITY = {
 } as const;
 
 export const BRAND_LOGO = {
-  src: "/simpluxe-logo.png",
+  src: cloudinaryImageUrl({
+    publicId: "simpluxe/brand/simpluxe-logo.png",
+    version: "1798364491",
+  }),
   width: 720,
   height: 192,
 } as const;
 
 export const BRAND_MARK = {
-  src: "/simpluxe-mark.png",
+  src: cloudinaryImageUrl({
+    publicId: "simpluxe/brand/simpluxe-mark.png",
+    version: "1798364492",
+  }),
   width: 384,
   height: 384,
+} as const;
+
+export const BRAND_FAVICON = {
+  src: cloudinaryImageUrl({
+    publicId: "simpluxe/brand/favicon.png",
+    version: "1798364493",
+  }),
+  width: 96,
+  height: 96,
 } as const;
 
 export const SITE = {

@@ -9,7 +9,7 @@ import { AnalyticsProvider } from "@/components/providers/analytics-provider";
 import { CommandPalette } from "@/components/ui/command-palette";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 
-import { SITE } from "@/lib/data/site";
+import { BRAND_FAVICON, SITE } from "@/lib/data/site";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: {
-      url: "/favicon.png",
+      url: BRAND_FAVICON.src,
       type: "image/png",
-      sizes: "96x96",
+      sizes: `${BRAND_FAVICON.width}x${BRAND_FAVICON.height}`,
     },
   },
 };

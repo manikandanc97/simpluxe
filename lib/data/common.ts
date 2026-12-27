@@ -108,6 +108,7 @@ export const COMMON = {
   },
   technology: {
     nextjs: "Next.js",
+    nextjsApi: "Next.js API",
     nextjs16: "Next.js 16",
     react: "React",
     tailwind: "Tailwind CSS",

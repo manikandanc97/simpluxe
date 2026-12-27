@@ -2,6 +2,7 @@ import { ExternalLinkIcon } from "@animateicons/react/lucide/external-link-icon"
 import { LockIcon } from "@animateicons/react/lucide/lock-icon";
 import { type Project } from "@/types/project";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { ProjectGalleryPreview } from "@/components/work/project-gallery-preview";
 import { ProjectPreview } from "@/components/work/project-preview";
 import { cloudinaryImageUrl } from "@/lib/cloudinary";
 import { ThemeImage } from "@/components/ui/theme-image";
@@ -39,30 +40,40 @@ export function ProjectTemplateCard({ project, priority = false }: ProjectTempla
       </div>
 
       {/* ── Scroll Viewport ── */}
-      <div className="project-screenshot-window relative bg-slate-100">
-        {project.previewImage ? (
-          <ThemeImage
-            src={cloudinaryImageUrl(project.previewImage)}
-            alt={WORK_VIEW_COPY.previewAlt(project.name)}
-            width={project.previewImage.width}
-            height={project.previewImage.height}
-            priority={priority}
-            sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 384px"
-            variant="window"
-            containerClassName="w-full relative"
-            skeletonClassName="h-80 sm:h-88 top-0"
-            className="project-screenshot block h-auto w-full select-none"
-          />
-        ) : (
-          <ProjectPreview
+      {project.galleryImages?.length ? (
+        <div className="w-full bg-slate-50">
+          <ProjectGalleryPreview
             name={project.name}
-            category={project.category}
-            result={project.result}
-            stack={project.stack}
-            compact
+            images={project.galleryImages}
+            priority={priority}
           />
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="project-screenshot-window relative bg-slate-100">
+          {project.previewImage ? (
+            <ThemeImage
+              src={cloudinaryImageUrl(project.previewImage)}
+              alt={WORK_VIEW_COPY.previewAlt(project.name)}
+              width={project.previewImage.width}
+              height={project.previewImage.height}
+              priority={priority}
+              sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 384px"
+              variant="window"
+              containerClassName="w-full relative"
+              skeletonClassName="h-80 sm:h-88 top-0"
+              className="project-screenshot block h-auto w-full select-none"
+            />
+          ) : (
+            <ProjectPreview
+              name={project.name}
+              category={project.category}
+              result={project.result}
+              stack={project.stack}
+              compact
+            />
+          )}
+        </div>
+      )}
 
       {/* ── Bottom Bar: Verified project context + Link ── */}
       <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border-t border-surface-elevated">
@@ -73,7 +84,7 @@ export function ProjectTemplateCard({ project, priority = false }: ProjectTempla
           <p className="truncate text-xs text-muted-foreground">
             {project.category} · {project.year}
           </p>
-          <p className="truncate text-2xs font-medium text-primary">
+          <p className="text-2xs font-medium leading-relaxed text-primary">
             {project.stack.join(" · ")}
           </p>
         </div>
