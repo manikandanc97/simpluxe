@@ -1,15 +1,15 @@
 {
-  "commitSha": "e03da0676b4d28f03c5d735974bb3152f111d4b9",
-  "updatedAt": "2026-12-27T15:11:34.104Z",
+  "commitSha": "accb2a73087cf01c1a4c8cade0362c83317396a7",
+  "updatedAt": "2026-12-27T16:06:40.855Z",
   "lastSubmission": {
-    "totalUrls": 17,
+    "totalUrls": 1,
     "statuses": [
       200
     ]
   },
   "fingerprints": {
     "https://simpluxe.in": "a7b84cc7e0318cb92a06e0a23987f2fc01e445aebf10e3db45b4c9fe24b462e2",
-    "https://simpluxe.in/creations": "1643368fb7f3e0ff24f218c800635ee8984c482199a1ca3c579d4c1cd4525066",
+    "https://simpluxe.in/creations": "a391ae1b6cbf56f7f0171357bc54fbf136a4b439ff0bf9a789baeb38fb223a37",
     "https://simpluxe.in/expertise": "c0946caa55ae40c7da0d3fe8f503b78f8f41af35ee1ed2955e3fdd276d181425",
     "https://simpluxe.in/expertise/web-development": "a637f2beb625f8b7c6012f15bbdc75700df22caaefdcdeb9353810303298a540",
     "https://simpluxe.in/expertise/web-application-development": "bcc0d73ed89f6274d008bf76f5528034b558aac65007aba863777e2fc9285ebd",
